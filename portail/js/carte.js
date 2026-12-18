@@ -504,7 +504,7 @@ var MAPX = (function () {
 
   /* ---------------------------------------------------------------- changement de vue sur la page */
   function docTitle() {
-    const r = S.r, brand = T('brand'), map = T('h_map');
+    const r = S.r, brand = T('brand_title'), map = T('h_map');
     const t = r.v === 'state' ? `${byCode(r.c).n} (${r.c}) · ${map}` : r.v === 'mun' ? `${munNow(r.c).by[r.s].n} · ${byCode(r.c).n} · ${map}`
       : r.v === 'layer' ? `${L(LAYERS[r.a].name)} · ${map}` : map;
     document.title = sc(t + ' · ' + brand);
