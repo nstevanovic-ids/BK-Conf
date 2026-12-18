@@ -64,6 +64,107 @@ DATA_V_LINE = "const DATA_V='';"
 ROOT_FILES = ("favicon.ico", "apple-touch-icon.png")
 # Code qui n'a de sens qu'en ligne : le moteur MapLibre de la carte (le fichier unique garde la silhouette).
 GL_ONLY = ("carte-gl.js",)
+# Partage (ADR docs/decisions/2026-12-18-partage.md) : adresse publique, nom public, images d'aperçu
+# (scripts/gen_og.py), pages d'aperçu des adresses sans # et leurs descriptions, en anglais.
+SITE_URL = "https://balkanconfederation.com"
+BRAND = "Balkan Confederation"
+OG_DIR = PORTAIL / "images" / "og"
+PEOPLE_ADJ = {"slo": "Slovene", "hrv": "Croat", "srb": "Serb", "bos": "Bosniak",
+              "cng": "Montenegrin", "mkd": "Macedonian", "bul": "Bulgarian"}
+# Sections publiques : route, titre (celui de l'onglet du portail), description.
+SHARE_SECTIONS = (
+    ("states", "States & territories",
+     "The {states} States of the Balkan Confederation, {territorial} territorial States and {fed} confederal "
+     "territories, with their flags, chief towns and key figures."),
+    ("map", "Map of the Confederation",
+     "Interactive map of the Balkan Confederation: {states} States, {mun_conf} confederal autonomous "
+     "municipalities and {municipalities} municipalities."),
+    ("institutions", "Institutions of the Confederation",
+     "The institutions of the Balkan Confederation: the Kongres, the Narodni Sabor, the Konfederalno Veće, "
+     "the Ustavni Sud and the confederal bodies."),
+    ("council", "Konfederalno Veće",
+     "The Konfederalno Veće, the executive of the Balkan Confederation: seven councillors, one for each "
+     "constituent people."),
+    ("votes", "Votes and majorities",
+     "How the Balkan Confederation decides: the seven national delegations, the double key and every "
+     "majority, played case by case."),
+    ("security", "Security and Defence",
+     "Security and defence of the Balkan Confederation: the armed forces, the Žandarmerija, the "
+     "Konfederalni Istražni Biro and the intelligence agency."),
+    ("constitution", "Constitution",
+     "The Constitution of the Balkan Confederation: a preamble and {articles} articles in {titles} titles, in "
+     "English and in the three regional standards."),
+    ("journal", "Official Journal",
+     "The Official Journal of the Balkan Confederation: laws and revisions of the Constitution, by date."),
+    ("identity", "Language, alphabet & symbols",
+     "The common language, the alphabet and the symbols of the Balkan Confederation."),
+    ("alphabet", "South Slavic Latin alphabet, v3",
+     "The South Slavic Latin alphabet, version 3: 32 letters, with ě, ñ, ļ and ã, and its Cyrillic "
+     "counterpart."),
+    ("symbols", "Symbols & heraldry of the Confederation",
+     "The symbols of the Balkan Confederation: the winged lion, the civil flag, the State flag and the "
+     "motto Naš dom, Our home."),
+    ("autonomy", "Autonomous communities",
+     "The {autonomous} autonomous entities within the States of the Balkan Confederation."),
+    ("participation", "Confederal digital citizenship",
+     "Confederal digital citizenship: how to become a citizen of the Balkan Confederation and take part."),
+    ("register", "Become a citizen",
+     "Become a citizen of the Balkan Confederation: your State follows from your municipality of origin, "
+     "diaspora included."),
+)
+SHARE_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<meta name="theme-color" content="#1f2742">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{brand}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@balkangov">
+<script>location.replace('/'+location.search+'#/{route}');</script>
+</head>
+<body style="font:16px/1.5 Arial,sans-serif;background:#1f2742;color:#fff;padding:48px">
+<p><a href="/#/{route}" style="color:#DFCC68">{title}</a></p>
+</body>
+</html>
+"""
+# Adresse inconnue (Pages sert 404.html) : une route connue est rouverte avec #, le reste va à l'accueil.
+NOT_FOUND_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found · {brand}</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {{
+  var routes = {routes};
+  var p = location.pathname.replace(/^\\/+|\\/+$/g, '').replace(/^BK-Conf(\\/|$)/i, '').split('/');
+  var first = (p[0] || '').toLowerCase();
+  if (first === 'state' && p[1]) p[1] = p[1].toUpperCase();
+  var route = routes.indexOf(first) >= 0 ? [first].concat(p.slice(1)).join('/') : 'home';
+  location.replace('/' + location.search + '#/' + route);
+}})();
+</script>
+</head>
+<body style="font:16px/1.5 Arial,sans-serif;background:#1f2742;color:#fff;padding:48px">
+<p>Page not found. <a href="/" style="color:#DFCC68">{brand}, official portal</a></p>
+</body>
+</html>
+"""
 
 
 def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
@@ -189,6 +290,95 @@ def _copytree(src: Path, dst: Path) -> None:
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns("README.md", ".*"))
 
 
+def _attr(s: str) -> str:
+    return (s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def _article(a: str) -> str:
+    """'7bis' → '7 bis' (numéros d'articles du sommaire)."""
+    return re.sub(r"(\d)([a-z])", r"\1 \2", a)
+
+
+def share_pages() -> list:
+    """Pages d'aperçu des adresses sans # : (chemin, route, titre, description, image, texte alternatif)."""
+    etats = json.loads((DATA / "etats.json").read_text(encoding="utf-8"))
+    stats = json.loads((DATA / "stats.json").read_text(encoding="utf-8"))
+    core = json.loads((DATA / "constitution" / "core.json").read_text(encoding="utf-8"))
+    autonomes = json.loads((DATA / "entites-autonomes.json").read_text(encoding="utf-8"))
+    n = {
+        "territorial": sum(e["t"] == "T" for e in etats), "fed": sum(e["t"] == "F" for e in etats),
+        "mun_conf": sum(e["t"] == "M" for e in etats), "autonomous": len(autonomes),
+        "municipalities": f"{sum((s or {}).get('municipalities') or 0 for s in stats.values()):,}",
+        "articles": sum(len(t["a"]) for t in core["toc"]), "titles": len(core["toc"]),
+    }
+    n["states"] = n["territorial"] + n["fed"]
+    default = (f"{SITE_URL}/images/og/og-default.jpg", "Civil flag of the Balkan Confederation beside its name")
+    pages = []
+    for route, title, desc in SHARE_SECTIONS:
+        pages.append((route, route, f"{title} · {BRAND}", desc.format(**n), *default))
+    for t in core["toc"]:
+        name, first, last = t["name"][0], _article(t["a"][0]), _article(t["a"][-1])
+        pages.append((f"constitution/{t['id']}", f"constitution/{t['id']}",
+                      f"Title {t['num']} · {name} · Constitution · {BRAND}",
+                      f"Title {t['num']} of the Constitution of the Balkan Confederation, {name}: "
+                      f"Articles {first} to {last} ({len(t['a'])} articles).", *default))
+    pages.append(("constitution/preamble", "constitution/preamble", f"Preamble · Constitution · {BRAND}",
+                  "The preamble of the Constitution of the Balkan Confederation.", *default))
+    for e in etats:
+        c, s = e["c"], stats.get(e["c"]) or {}
+        pop = f"{s['population']:,} inhabitants" if s.get("population") else ""
+        mun = s.get("municipalities")
+        if e["t"] == "T":
+            desc = (f"{e['n']} ({c}), territorial State of the {PEOPLE_ADJ[e['p']]} people in the Balkan "
+                    f"Confederation. Chief town {e['ch']}"
+                    + (f"; {pop}" if pop else "")
+                    + (f", {mun} municipalit{'y' if mun == 1 else 'ies'}" if mun else "") + ".")
+        else:
+            kind = "confederal territory" if e["t"] == "F" else "confederal autonomous municipality"
+            role = (e["ch"].replace("&amp;", "and").replace("&", "and")).lower()
+            desc = f"{e['n']} ({c}), {kind} of the Balkan Confederation: {role}." + (f" {pop}." if pop else "")
+        og = OG_DIR / f"og-{c}.jpg"
+        if og.exists():
+            img = (f"{SITE_URL}/images/og/og-{c}.jpg", f"{e['n']}, {c}, with its flag")
+        else:
+            print(f"Aperçu : pas d'image pour {c} (scripts/gen_og.py), image par défaut", file=sys.stderr)
+            img = default
+        pages.append((f"state/{c}", f"state/{c}", f"{e['n']} · {BRAND}", desc, *img))
+    return pages
+
+
+def build_share(tpl: str) -> int:
+    """Pages d'aperçu des adresses sans #, 404.html, robots.txt et sitemap.xml dans _site/."""
+    if not (OG_DIR / "og-default.jpg").exists():
+        print("Image de partage absente : portail/images/og/og-default.jpg (scripts/gen_og.py)", file=sys.stderr)
+        return 1
+    block = re.search(r"const ROUTES=\{(.*?)\n\};", tpl, re.S)
+    routes = sorted(set(re.findall(r"'(\w+)':\[v", block.group(1))) | {"state"}) if block else []
+    if not routes:
+        print("Table ROUTES introuvable dans le gabarit", file=sys.stderr)
+        return 1
+    pages = share_pages()
+    for path, route, title, desc, image, alt in pages:
+        if path.split("/")[0] not in routes:
+            print(f"Page d'aperçu sans route du portail : {path}", file=sys.stderr)
+            return 1
+        out = SITE / path / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(SHARE_PAGE.format(title=_attr(title), desc=_attr(desc), url=f"{SITE_URL}/{path}/",
+                                         image=image, alt=_attr(alt), brand=BRAND, route=route),
+                       encoding="utf-8")
+    (SITE / "404.html").write_text(NOT_FOUND_PAGE.format(brand=BRAND, routes=json.dumps(routes)),
+                                   encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+                                     encoding="utf-8")
+    urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p[0]}/" for p in pages]   # Pages ajoute la barre finale
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    print(f"Partage → {len(pages)} pages d'aperçu, 404.html, robots.txt, sitemap.xml ({len(urls)} adresses)")
+    return 0
+
+
 def build_linked() -> int:
     """_site/ : gabarit, données de la liste blanche, fichiers, export du fichier unique."""
     tpl = TEMPLATE.read_text(encoding="utf-8")
@@ -232,6 +422,9 @@ def build_linked() -> int:
         _copytree(PORTAIL / d, SITE / d)
     for f in ROOT_FILES:
         shutil.copy2(PORTAIL / f, SITE / f)
+    rc = build_share(tpl)
+    if rc:
+        return rc
     rc = build_inline(SITE / "export" / "index.html", asset_base="../")
     if rc:
         return rc

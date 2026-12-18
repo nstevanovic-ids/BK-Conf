@@ -232,7 +232,7 @@ var VOTES = (function () {
     (nodes.find(n => n.s.c === sel) || nodes[0]).el.tabIndex = 0;
     if (sel) select(sel, pinned);
     writeHash();
-    document.title = (cyrOn() ? cyrText(L(PAGE) + ' · ' + T('brand'), LANG) : L(PAGE) + ' · ' + T('brand'));
+    document.title = (cyrOn() ? cyrText(L(PAGE) + ' · ' + T('brand_title'), LANG) : L(PAGE) + ' · ' + T('brand_title'));
     if (!reduced()) idle = (window.requestIdleCallback || setTimeout)(() => startSim(), { timeout: 1500 });
     if (mode !== 'map') (window.requestIdleCallback || setTimeout)(() => load('map.json').then(d => { MAP = MAP || d; }).catch(() => {}), { timeout: 4000 });
   }

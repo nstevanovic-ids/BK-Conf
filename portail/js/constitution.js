@@ -368,7 +368,7 @@ var CX = (function () {
   }
   const savePos = (l, id) => { let p = {}; try { p = JSON.parse(ls.get('bk-cx-pos') || '{}') || {}; } catch (e) {}
     if (p[l] !== id) { p[l] = id; ls.set('bk-cx-pos', JSON.stringify(p)); } };
-  function docTitle(s) { document.title = (s ? s + ' — ' : '') + sc(L`Constitution`) + ' · ' + sc(tk('brand')); }
+  function docTitle(s) { document.title = (s ? s + ' · ' : '') + sc(L`Constitution`) + ' · ' + sc(tk('brand_title')); }
 
   /* ---------------------------------------------------------------- montage */
   let off = null;
