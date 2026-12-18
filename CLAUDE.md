@@ -153,7 +153,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
   `build_carte.py --check` (empreinte des entrées) bloque le déploiement si elles sont périmées
 
 ## Branche de référence
-- **`main`** est la seule branche publiée (GitHub Pages, `.github/workflows/pages.yml`).
+- **`main`** est la seule branche publiée (GitHub Pages, `.github/workflows/pages.yml`),
+  sur le domaine **`balkanconfederation.com`** (IONOS ; ADR 2026-12-18-domaine.md). Le domaine se règle
+  dans *Settings > Pages* du dépôt et dans les DNS d'IONOS, jamais par un fichier `CNAME` (ignoré par
+  un déploiement Actions) ; chemins du portail toujours relatifs.
   Tout travail part de `main` dans une branche `claude/…`, puis revient par PR sur `main`.
 - `claude/jolly-fermi-wkwak0` (ancienne branche de déploiement) est alignée sur `main`
   le 2026-10-15 et n'est plus publiée.

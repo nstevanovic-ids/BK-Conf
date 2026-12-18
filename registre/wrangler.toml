@@ -14,9 +14,9 @@ migrations_dir = "migrations"
 
 [vars]
 # Adresse du portail : les liens des e-mails y renvoient (#/confirm/…, #/card/…).
-PORTAL_URL = "https://nstevanovic-ids.github.io/BK-Conf/"
+PORTAL_URL = "https://balkanconfederation.com/"
 # Origines autorisées à appeler l'API (CORS), séparées par des virgules.
-ALLOWED_ORIGINS = "https://nstevanovic-ids.github.io"
+ALLOWED_ORIGINS = "https://balkanconfederation.com"
 # Expéditeur vérifié chez Brevo (adresse sur votre domaine, SPF/DKIM configurés).
 MAIL_FROM = "registar@example.org"
 MAIL_FROM_NAME = "Konfederalni registar državļana"

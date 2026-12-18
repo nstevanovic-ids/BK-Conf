@@ -18,21 +18,22 @@ prototype : la carte est délivrée dans le navigateur, sans e-mail ni décompte
 
 ### 1. Un domaine pour l'expéditeur
 Les messageries refusent ou classent en spam un expéditeur `@gmail.com` envoyé par un
-service tiers. Il faut un domaine (10 € par an environ, par exemple via Cloudflare
-Registrar, dont les DNS sont alors déjà chez Cloudflare). L'adresse d'expédition sera
-`registar@<domaine>`.
+service tiers. Le domaine est `balkanconfederation.com` (enregistré chez IONOS le
+2026-12-18, DNS chez IONOS ; ADR 2026-12-18-domaine.md). L'adresse d'expédition sera
+`registar@balkanconfederation.com` ; les enregistrements Brevo (code, DKIM, DMARC) s'ajoutent
+dans les DNS d'IONOS, à côté de ceux de GitHub Pages.
 
 ### 2. Brevo
 1. Créer un compte (offre gratuite : 300 e-mails par jour).
 2. *Senders, Domains & Dedicated IPs* > *Domains* : ajouter le domaine et créer les
    enregistrements DNS proposés (code Brevo, DKIM, DMARC). Attendre la validation.
-3. *Senders* : ajouter `registar@<domaine>`.
+3. *Senders* : ajouter `registar@balkanconfederation.com`.
 4. *SMTP & API* > *API keys* : créer une clé. Elle devient le secret `BREVO_API_KEY`.
 
 ### 3. Cloudflare
 1. **D1** : *Workers & Pages* > *D1 SQL Database* > *Create*, nom `bk-registre`,
    juridiction **EU**. Copier l'identifiant de la base (Database ID).
-2. **Turnstile** : *Turnstile* > *Add widget*, domaine `nstevanovic-ids.github.io`, mode
+2. **Turnstile** : *Turnstile* > *Add widget*, domaine `balkanconfederation.com`, mode
    *Managed*. Noter la clé de site (publique) et la clé secrète.
 3. **Jeton d'API** : *My Profile* > *API Tokens* > *Create Token*, modèle
    « Edit Cloudflare Workers », puis ajouter la permission *Account > D1 > Edit*.
@@ -48,7 +49,7 @@ Registrar, dont les DNS sont alors déjà chez Cloudflare). L'adresse d'expédit
 | Secret | `TURNSTILE_SECRET` | clé secrète Turnstile |
 | Secret | `TOKEN_PEPPER` | 32 caractères aléatoires ou plus (générateur de mots de passe) |
 | Variable | `D1_DATABASE_ID` | identifiant de la base D1 |
-| Variable | `MAIL_FROM` | `registar@<domaine>` |
+| Variable | `MAIL_FROM` | `registar@balkanconfederation.com` |
 | Variable | `REGISTRE_ENABLED` | `true` |
 
 Puis *Actions* > *Deploy confederal register* > *Run workflow*. Le journal affiche
@@ -61,7 +62,7 @@ l'adresse du Worker, du type `https://bk-registre.<sous-domaine>.workers.dev`.
 {
  "api": "https://bk-registre.<sous-domaine>.workers.dev",
  "turnstileSiteKey": "<clé de site Turnstile>",
- "contact": "registar@<domaine>"
+ "contact": "registar@balkanconfederation.com"
 }
 ```
 
