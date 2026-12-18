@@ -38,7 +38,7 @@ Les noms propres gardent leur forme v3 (Krañska, Srěm, Naš dom).
 | Identifiant proposé, disponibilité à vérifier | `@BalkanskaKonf`, à défaut `@BalkanKonfed` | `balkanska.konfederacija` |
 | Photo de profil | lion ailé d'or sur azur #374078, 400 × 400 | idem, 320 × 320 au moins (affichée en cercle) |
 | Bannière | drapeau civil stylisé et « Naš dom », 1500 × 500 | — |
-| Lien | portail, `…/BK-Conf/?utm_source=x#/register` | portail, `…/BK-Conf/?utm_source=instagram#/register` |
+| Lien | `balkanconfederation.com/?utm_source=x#/register` | `balkanconfederation.com/?utm_source=instagram#/register` |
 
 **Bio** (X, 160 caractères au plus ; elle sert aussi sur Instagram) :
 

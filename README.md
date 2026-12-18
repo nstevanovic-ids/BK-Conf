@@ -4,8 +4,9 @@ Projet de conception d'une confédération balkanique fictive, qui couvre le dro
 constitutionnel, le design territorial, l'héraldique, la linguistique et un portail
 numérique.
 
-- **Portail publié** : <https://nstevanovic-ids.github.io/BK-Conf/>, déployé
-  automatiquement par GitHub Pages à chaque merge sur `main`.
+- **Portail publié** : <https://balkanconfederation.com/>, déployé
+  automatiquement par GitHub Pages à chaque merge sur `main` (domaine personnalisé,
+  ADR 2026-12-18-domaine.md ; l'ancienne adresse `nstevanovic-ids.github.io/BK-Conf/` y redirige).
 - **Bible du projet** : `CLAUDE.md`, lue à chaque session.
 
 ## Structure
