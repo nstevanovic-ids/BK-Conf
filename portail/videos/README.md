@@ -48,6 +48,20 @@ La vidéo brute n'est pas versionnée (≈ 20 Mo pour 15 s) : la conserver hors 
 | BZ-05 Zapadna Bosna | 2026-10-21, Grok Imagine | 14,4 s | Cathédrale du Christ-Sauveur (vue zénithale), mosquée Ferhadija, forteresse Kastel sur le Vrbas, rafting dans le canyon du Vrbas, monastère orthodoxe, moulins et cascades de Krupa na Vrbasu, drapeau de Zapadna Bosna au vent |
 | CG-06 Crna Gora | 2026-10-21, Grok Imagine | 14,4 s | Baie de Kotor au crépuscule, village côtier et promenade, vieille ville aux toits rouges vue du ciel, Perast et son campanile, vieille ville de Budva, drapeau de Crna Gora au vent sur les Bouches |
 | CM-07 Černomorska | 2026-10-21, Grok Imagine | 14,7 s | Phare de Varna à l'aube, cathédrale de la Dormition, plage et palmiers, rue de vieille ville aux maisons en bois, salines roses, flamants, crique boisée, drapeau de Černomorska au vent. Fondu de bouclage raccourci à 8 images (`--fade 0.333`) : le drapeau n'entre qu'à 13,8 s |
+| DA-08 Dalmacija | 2026-12-18, Grok Imagine | 14,4 s | Split et le palais de Dioclétien vus du ciel, cascades de Skradinski buk (Krka), Primošten sur sa presqu'île, l'Alka de Sinj, Zlatni rat à Bol, coucher de soleil sur la mer, drapeau de Dalmacija au vent. Montage de quatre sorties Grok (un clip complet et trois plans refaits en image vers vidéo) |
+| DJ-09 Južna Dobruxa | 2026-12-18, Grok Imagine | 14,4 s | Barques sur le Danube à Silistra, lac de Srebarna, champs de tournesol et de blé, Balčik vu de la mer, cap Kaliakra et sa forteresse, phare de Šabla, drapeau de Južna Dobruxa au vent sur les blés. Sept clips en image vers vidéo, sortis vers 640 × 448 et agrandis en 1280 × 720 : image plus douce que les autres films |
+
+### Photos sources (Wikimedia Commons)
+
+Les films de 2026-12 partent de photos sous licence libre, animées par Grok Imagine.
+
+- **DA-08** : palais de Dioclétien et Zlatni rat, dronepicr (CC BY 2.0) ; Skradinski buk,
+  Skot (CC BY-SA 4.0) ; Primošten, Carsten Steger (CC BY-SA 4.0) ; Alka de Sinj (`Akar 1.jpg`),
+  PJL (GFDL, CC BY 2.5) ; coucher de soleil à Zadar, MarioMagdic (CC BY 4.0).
+- **DJ-09** : Danube à Silistra, Adam Jones (CC BY-SA 2.0) ; lac de Srebarna, Ivelin Minkov
+  (CC BY-SA 3.0) ; champs de Tvarditsa (Šabla), Don kokone (domaine public) ; Balčik vu de la
+  mer (`Balchik Bulgaria aerial photo from the Black Sea.jpg`, Flickr, CC BY-SA 2.0) ; cap
+  Kaliakra, Diego Delso (CC BY-SA 4.0) ; phare de Šabla, MrPanyGoff (CC BY-SA 3.0).
 
 Le film de Baraña (BR-04, 2026-10-20) est retiré du portail le 2026-11-05 : l'État est fondu dans
 Slavonija (ADR 2026-11-05-passe-de-fondation.md). La vidéo brute reste hors dépôt.
