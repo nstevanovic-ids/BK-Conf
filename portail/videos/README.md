@@ -51,6 +51,7 @@ La vidéo brute n'est pas versionnée (≈ 20 Mo pour 15 s) : la conserver hors 
 | DA-08 Dalmacija | 2026-12-18, Grok Imagine | 14,4 s | Split et le palais de Dioclétien vus du ciel, cascades de Skradinski buk (Krka), Primošten sur sa presqu'île, l'Alka de Sinj, Zlatni rat à Bol, coucher de soleil sur la mer, drapeau de Dalmacija au vent. Montage de quatre sorties Grok (un clip complet et trois plans refaits en image vers vidéo) |
 | DJ-09 Južna Dobruxa | 2026-12-18, Grok Imagine | 14,4 s | Barques sur le Danube à Silistra, lac de Srebarna, champs de tournesol et de blé, Balčik vu de la mer, cap Kaliakra et sa forteresse, phare de Šabla, drapeau de Južna Dobruxa au vent sur les blés. Sept clips en image vers vidéo, sortis vers 640 × 448 et agrandis en 1280 × 720 : image plus douce que les autres films |
 | DR-10 Dubrovačka Republika | 2026-12-18, Grok Imagine | 14,4 s | Dubrovnik à l'aube vu des hauteurs, lacs de Mljet vus du ciel, danse folklorique de Konavle à Čilipi, Orebić au pied du Sveti Ilija, baie de Skrivena luka à Lastovo, port de Cavtat au couchant, escaliers des Jésuites à Dubrovnik au crépuscule, drapeau de Dubrovačka Republika au vent devant une place baroque. Huit clips en image vers vidéo, sortis vers 672 × 448 : image douce, comme DJ-09 |
+| GV-11 Vzhodna Goriška | 2026-12-18, Grok Imagine | 14,4 s | Saint-Georges de Piran au-dessus de la mer, rafting sur la Soča, vignes de Goriška Brda sous les Alpes juliennes, pont de Solkan sur la Soča, lipizzans au pré à Lipica, gorge de Škocjan, salines de Sečovlje au soir, drapeau de Vzhodna Goriška au vent sur une terrasse au-dessus d'une ville vénitienne au bord de la mer. Huit clips en image vers vidéo, sortis vers 672 × 448 : image douce |
 
 ### Photos sources (Wikimedia Commons)
 
@@ -69,6 +70,11 @@ Les films de 2026-12 partent de photos sous licence libre, animées par Grok Ima
   (`K00 149 Sveti Ilija.jpg`), Falk2 (CC BY-SA 4.0) ; Skrivena luka à Lastovo, Dijana Župan
   (CC BY-SA 4.0) ; Cavtat (`Cavtat 2014-09.JPG`), Zinneke (CC BY-SA 3.0) ; escaliers des
   Jésuites (`Escales a Dubrovnik.JPG`), Joanbanjo (CC BY-SA 3.0).
+- **GV-11** : Saint-Georges de Piran (`Cerkev svetega Jurija, Piran (St. George's Parish
+  Church, Piran).jpg`), Petar Milošević (CC BY-SA 4.0) ; rafting sur la Soča
+  (`Rafting river Soča 1.jpg`), malenki (CC BY-SA 3.0) ; Goriška Brda, neiljs (CC BY 2.0) ;
+  pont de Solkan (`PontediSalcano.jpg`), Tiesse (domaine public) ; Lipica, KLMircea
+  (CC BY-SA 2.0) ; Škocjan, Jakub Hałun (CC BY 4.0) ; salines de Sečovlje, Ekke (CC BY 2.0).
 
 Le film de Baraña (BR-04, 2026-10-20) est retiré du portail le 2026-11-05 : l'État est fondu dans
 Slavonija (ADR 2026-11-05-passe-de-fondation.md). La vidéo brute reste hors dépôt.

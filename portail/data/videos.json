@@ -52,5 +52,11 @@
   "sm": "videos/DR-10-480.mp4",
   "poster": "videos/DR-10.jpg",
   "dur": 14.38
+ },
+ "GV-11": {
+  "src": "videos/GV-11.mp4",
+  "sm": "videos/GV-11-480.mp4",
+  "poster": "videos/GV-11.jpg",
+  "dur": 14.38
  }
 }
