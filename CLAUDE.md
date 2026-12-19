@@ -173,7 +173,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   la bascule Lat / Ћир de l'en-tête ne touche que l'interface ; renvois et aperçus, barre collante portant le
   fil d'Ariane du portail, fil de lecture, j / k, bascule glyphe par glyphe ; gabarit commun du portail :
   `pagehead`, intitulés de section, préambule en panneau, titres en liste comme le Journal officiel, ni
-  chiffres romains ni numéros d'articles géants, ADR 2026-12-19-constitution-gabarit-commun.md) ; `js/marges.js` (instruments de marge des art. 1 bis,
+  chiffres romains ni numéros d'articles géants, ADR 2026-12-19-constitution-gabarit-commun.md ; dans les
+  textes, `…` entre accents graves reste en latin en cyrillique : alphabet, lettres citées, noms officiels
+  cités, ADR 2026-12-19-latin-garde.md) ; `js/marges.js` (instruments de marge des art. 1 bis,
   1 ter, 103, 109 b / 110 ter, 110, 111, 115 bis ; pas d'art. 132 avant sa révision) ; `js/regles.js`
   (moteur unique des votes et des sièges, aussi pour Institutions, la carte et la page des votes : règles,
   cas `SCENARIOS`, libellés `LIB` ; `node scripts/test_regles.js`, docs/lot1/MOTEUR.md) ; bibliothèques

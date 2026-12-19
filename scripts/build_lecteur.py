@@ -271,13 +271,16 @@ def link_text(raw, lang, ORDER, ART_TITLE, TITLES, CODES):
         i = e
     out.append(html.escape(raw[i:], quote=False))
     h = "".join(out)
+    # `…` : passage qui reste en latin dans un texte affiché en cyrillique (alphabet, lettres, noms
+    # officiels cités dans l'alphabet unifié), ADR 2026-12-19-latin-garde.md
+    h = re.sub(r"`([^`]+)`", r'<span class="cx-lt" translate="no">\1</span>', h)
     h = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", h)
     h = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", h)
     return h, cited
 
 
 def plain(raw):
-    return re.sub(r"\*+", "", raw)
+    return re.sub(r"[*`]+", "", raw)
 
 
 # ----------------------------------------------------------------- construction
