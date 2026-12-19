@@ -306,3 +306,5 @@
   .vo-rad label{width:44px;height:44px}
   .vo table{font-size:var(--fs-2)}
 }
+/* petits États : disque fidèle à la population, mais zone de prise de 24 px au moins autour (ADR 2026-12-19-lisibilite-mobile.md) */
+.vo-u::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,24px);height:max(100%,24px);transform:translate(-50%,-50%);border-radius:50%}

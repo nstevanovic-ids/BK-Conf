@@ -260,6 +260,9 @@ nav.primary a.active{color:#fff;border-bottom-color:var(--gold)}
 main{max-width:1240px;margin:0 auto;padding:0 28px 90px}
 .breadcrumb{font-size:var(--fs-1);color:var(--ink-3);padding:18px 0 0;font-weight:500}
 .breadcrumb a:hover{color:var(--gold-ink)}
+/* zones à toucher de 24 px au moins (WCAG 2.5.8) sans rien déplacer : marge intérieure compensée par une
+   marge négative (sans effet de mise en page sur un lien en ligne) ; ADR 2026-12-19-lisibilite-mobile.md */
+.breadcrumb a,.seeall,.pcard .arrow a,.steps .sa a,.secgrid .secarts a{padding-block:5px;margin-block:-5px}
 .breadcrumb b{color:var(--ink-2);font-weight:600}
 .eyebrow{font-size:var(--fs-1);letter-spacing:.2em;text-transform:uppercase;
   font-weight:700;color:var(--gold-ink);margin-bottom:9px}
@@ -994,7 +997,7 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   .emblem{width:34px;height:34px}
   .brand{min-width:0}
   .brand b{font-size:var(--fs-5);white-space:nowrap}
-  .brand span{font-size:.55rem;letter-spacing:.17em;margin-top:1px;white-space:nowrap}
+  .brand span{font-size:var(--fs-1);letter-spacing:.17em;margin-top:1px;white-space:nowrap}
   .searchbtn{margin-left:auto;width:44px;height:44px;min-width:0;padding:0;flex:none;
     justify-content:center;background:none;border:none;color:#fff}
   .searchbtn .sb-lab,.searchbtn .sb-kbd{display:none}

@@ -120,7 +120,7 @@ html[lang="sh-Cyrl"] .cx [lang]:not([lang="sh-Cyrl"]){font-feature-settings:norm
 .cx .cx-ah h3:focus{outline:none}
 .cx .cx-u{padding:.34em 0 .5em;text-wrap:pretty;hyphens:manual;position:relative;border-radius:2px;transition:background-color .25s}
 .cx .cx-u:has(>.cx-al){padding-left:1.9em}
-.cx .cx-u .cx-al{position:absolute;left:0;top:.62em;font:700 .62em/1 var(--text);color:var(--ink3);font-variant-numeric:tabular-nums;user-select:none}
+.cx .cx-u .cx-al{position:absolute;left:0;top:.5em;font:700 var(--fs-1)/1 var(--text);color:var(--ink3);font-variant-numeric:tabular-nums;user-select:none}
 .cx .cx-u.cx-li{padding-left:1.9em;padding-top:.12em;padding-bottom:.3em}
 .cx .cx-u.cx-li .cx-mk{position:absolute;left:0;color:var(--ink3);font-weight:700;font-variant-numeric:tabular-nums}
 .cx .cx-u.cx-sh{font-weight:700;padding-top:1em}
@@ -289,3 +289,5 @@ html[lang="sh-Cyrl"] .cx [lang]:not([lang="sh-Cyrl"]){font-feature-settings:norm
   .cx .cx-art.cx-arrive .cx-ah h3{animation:none;background:var(--hl);box-shadow:-.4em 0 0 var(--hl),.4em 0 0 var(--hl)}
 }
 @media print{.cx-bar,.cx .cx-mg{display:none}}
+/* zones à toucher de 24 px au moins dans le fil d'Ariane (ADR 2026-12-19-lisibilite-mobile.md) */
+.cx .cx-crumb a{padding-block:5px;margin-block:-5px}
