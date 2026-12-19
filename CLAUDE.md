@@ -342,7 +342,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   image d'ouverture de l'accueil peinte dès le HTML, nœud gardé par l'application (ADR 2026-12-19-images-legeres.md)
 - Contrastes (ADR 2026-12-19-contrastes.md) : texte au moins à 4,5:1 ; gris `--ink-3` #676c7c (sombre
   #959cb0) ; texte en or sur fond clair en `--gold-ink` #8a6610, `--gold` réservé aux filets et aplats,
-  `--gold-pale` au texte sur fond sombre
+  `--gold-pale` au texte sur fond sombre ; aucun texte d'interface sous 12 px, liens courts hors du texte à
+  24 px de zone à toucher au moins (marge compensée), disques des petits États avec zone de prise de 24 px
+  (ADR 2026-12-19-lisibilite-mobile.md)
 - Ne JAMAIS éditer les données à la main dans le HTML : éditer le JSON, puis rebuild
 
 ## Pipeline drapeaux
