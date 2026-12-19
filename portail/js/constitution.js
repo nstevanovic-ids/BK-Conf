@@ -159,10 +159,10 @@ var CX = (function () {
     return `<p class="cx-u">${multi ? `<span class="cx-al" translate="no" aria-hidden="true">${n}</span>` : ''}${h}</p>`;
   }
   function articleHTML(arts, cols, gi) {
-    const a0 = arts[0], id = a0.id, [n, sfx] = a0.num.split(' ');
+    const a0 = arts[0], id = a0.id;
     const R = a0.u.length, multi = a0.u.filter(u => u[0] === 'p').length > 1;
     let h = `<section class="cx-art cx-grid" id="${id}" data-i="${gi}">
-  <div class="cx-gut"><a class="cx-anum" href="${hashFor(id)}" translate="no" tabindex="-1" aria-hidden="true">${n}${sfx ? `<small>${sfx}</small>` : ''}</a></div>`;
+`;
     arts.forEach((a, i) => {
       const l = cols[i];
       h += `<div ${cellA(i, l, ' cx-ah')} style="grid-row:1"><p class="cx-k">${esc(lab('article', a.num, l))}</p><h3>${esc(a.name)}</h3></div>`;
@@ -189,12 +189,11 @@ var CX = (function () {
     'art-124': 'popular-initiative', 'art-147': 'amendment', 'art-149': 'amendment', 'art-150': 'entrenched' };
   const mountIns = el => need(INS_NEED).then(() => { if (el.isConnected) MARGES.mount(el); }).catch(() => {});
   function titleHTML(files, cols, tt, lay) {
-    const f0 = files[0], order = ORDER(), [rn, sfx] = tt.num.split(' ');
+    const f0 = files[0], order = ORDER();
     const ti = CORE.toc.indexOf(tt), prev = CORE.toc[ti - 1], next = CORE.toc[ti + 1], l0 = cols[0];
     let h = `<div class="cx-rd${lay.mg ? ' cx-has-mg' : ''}" data-n="1" style="--n:1">
   <div class="cx-sheet" id="cxSheet">
   <section class="cx-opener cx-grid" id="${tt.id}">
-    <div class="cx-gt" translate="no" aria-hidden="true">${rn}${sfx ? `<small>${sfx}</small>` : ''}</div>
     ${files.map((f, i) => `<div ${cellA(i, cols[i])} style="grid-row:1"><p class="cx-k">${esc(lab('title', tt.num, cols[i]))}</p><h1>${esc(f.name)}</h1>${cols[i] === 'fr'
       ? `<p class="cx-frw" lang="${esc(I18N.langs[LANG] ? I18N.langs[LANG].html : 'en')}">${ui(L`French working text. The versions in the three regional standards are equally authentic (Art. 151).`)}</p>` : ''}</div>`).join('')}
     <nav class="cx-tindex" style="grid-row:2"${ua(L`Articles of ${lab('title', tt.num, LANG)}`)}>${f0.ch.map(ch =>
@@ -222,9 +221,10 @@ var CX = (function () {
       <div class="cx-chips" role="radiogroup"${ua(L`Language`)}>${OPTS.map(([id, l, scr]) => { const on = id === optNow();
         const nm = l === 'fr' ? 'FR' : ((I18N.langs[l] || {}).name || l) + (PRIMARY[l] ? ' · ' + tk(scr === 'cyr' ? 'scr_cyr' : 'scr_lat') : '');
         return `<button type="button" role="radio" data-c="${id}" translate="no" aria-checked="${on}" tabindex="${on ? 0 : -1}"${PRIMARY[l] && scr !== PRIMARY[l] ? ' class="cx-alt"' : ''} title="${esc(nm)}" aria-label="${esc(nm)}">${OLAB[id]}</button>`; }).join('')}</div>
-      <span class="cx-cnt" id="cxCnt" translate="no"></span></div>` : '';
+</div>` : '';
     return `<div class="cx-bar" id="cxBar"><div class="cx-bar-i">
-    <a class="cx-loc" id="cxLoc" href="${hashFor('home')}"><b>${ui(L`Constitution`)}</b></a>${chips}</div>
+    <div class="cx-crumb"><a href="#/home">${ui(tk('nav_home'))}</a> &nbsp;›&nbsp; ${r.v === 'home' ? `<b>${ui(L`Constitution`)}</b></div>`
+      : `<a href="${hashFor('home')}">${ui(L`Constitution`)}</a> &nbsp;›&nbsp; <a class="cx-loc" id="cxLoc" href="${hashFor('home')}"></a></div>`}${chips}</div>
     <div class="cx-prog" id="cxProg" role="progressbar" aria-valuemin="0" aria-valuemax="${ORDER().length}" aria-valuenow="0"${ua(L`Constitution`)}>${CORE.toc.map(tt =>
       `<i style="flex:${tt.a.length};--k:${tt.a.length}"><b></b></i>`).join('')}</div>
     <nav class="cx-thread" id="cxThread" hidden></nav></div>`;
@@ -236,35 +236,34 @@ var CX = (function () {
     const lead = LANG === 'en'
       ? L`Consolidated text, version ${ver} of ${fmtD(c.iso)}: a preamble and ${fmtN(nArt)} articles in ${fmtN(c.toc.length)} titles. Official acts are published in the unified South Slavic Latin alphabet and in the three regional standards; this is the English text.`
       : L`Consolidated text, version ${ver} of ${fmtD(c.iso)}: a preamble and ${fmtN(nArt)} articles in ${fmtN(c.toc.length)} titles. The texts in the three regional standards are equally authentic (Art. 151); this is the official text in this standard.`;
+    const rng = tt => ui(`${lab('art', artNum('art-' + tt.a[0]), LANG)} ${TO[LANG]} ${artNum('art-' + tt.a[tt.a.length - 1])}`);
     return `<div class="cx-hm">
-  <section class="cx-cover">
-    <div class="cx-eyebrow">${ui(tk('h_fundamental'))}</div>
+  <section class="section pagehead cx-cover">
+    <div class="eyebrow">${ui(tk('h_fundamental'))}</div>
     <h1>${ui(tk('h_constitution_h1'))}</h1>
-    <p class="cx-lead">${ui(lead)}</p>
-    <span class="cx-motto cxl" ${cl}>${esc(pre.motto)}</span>
-    <div class="cx-acts"><a class="cx-btn cx-pri" href="${hashFor('art-1')}">${ui(L`Begin reading`)}</a>
-      ${pos && titleOf(pos) ? `<a class="cx-btn" href="${hashFor(pos)}">${ui(L`Continue →`)} <span class="cx-num">${ui(lab('art', artNum(pos), LANG))}</span></a>` : ''}
-      <a class="cx-btn" href="#/journal">${ui(L`Official Journal`)}</a></div>
+    <p class="lead">${ui(lead)}</p>
+    <p class="cx-motto cxl" ${cl}>${esc(pre.motto)}</p>
+    <div class="cx-acts"><a class="btn btn-primary" href="${hashFor('art-1')}">${ui(L`Begin reading`)}</a>
+      ${pos && titleOf(pos) ? `<a class="btn btn-ghost" href="${hashFor(pos)}">${ui(L`Continue →`)} <span class="cx-num">${ui(lab('art', artNum(pos), LANG))}</span></a>` : ''}
+      <a class="btn btn-ghost" href="#/journal">${ui(L`Official Journal`)}</a></div>
   </section>
-  <section class="cx-pre" id="preamble">
-    <h2>${ui(tk('h_preamble'))}</h2>
-    <div>${pre.paras.map((p, k) => `<p class="cx-pp cxl${k === pre.paras.length - 1 ? ' cx-last' : ''}" ${cl}>${esc(p)}</p>`).join('')}
+  <section class="section cx-pre" id="preamble">
+    <div class="h2row"><h2>${ui(tk('h_preamble'))}</h2></div>
+    <div class="panel cx-prebox">${pre.paras.map((p, k) => `<p class="cx-pp cxl${k === pre.paras.length - 1 ? ' cx-last' : ''}" ${cl}>${esc(p)}</p>`).join('')}
       <p class="cx-mot cxl" ${cl}>${esc(pre.motto)}</p></div>
   </section>
-  <section class="cx-toc" aria-labelledby="cxToc">
-    <h2 id="cxToc">${ui(tk('h_titles'))}</h2>
-    ${c.toc.map(tt => { const [rn, sfx] = tt.num.split(' '); return `<div class="cx-trow">
-      <a class="cx-rn" href="${hashFor(tt.id)}" translate="no"${ua(lab('title', tt.num, LANG))}>${rn}${sfx ? `<small>${sfx}</small>` : ''}</a>
-      <div><a class="cx-tn cxl" ${cl} href="${hashFor(tt.id)}">${esc(tt.name[i])}</a>
-        <div class="cx-rg">${ui(lab('art', artNum('art-' + tt.a[0]), LANG) + ' ' + TO[LANG])} <span translate="no">${esc(artNum('art-' + tt.a[tt.a.length - 1]))}</span> · ${ui(L`${fmtN(tt.a.length)} articles`)}</div></div>
-      <div class="cx-ticks">${tt.a.map(a => `<a href="${hashFor('art-' + a)}" data-pv tabindex="-1" class="${/[a-z]/.test(a) ? 'cx-b' : ''}${pos === 'art-' + a ? ' cx-here' : ''}"${ua(lab('art', artNum('art-' + a), LANG))}></a>`).join('')}</div>
-    </div>`; }).join('')}
+  <section class="section cx-toc" aria-labelledby="cxToc">
+    <div class="h2row"><h2 id="cxToc">${ui(tk('h_titles'))}</h2></div>
+    <div class="jlist">${c.toc.map(tt => `<a class="jrow cx-trow" href="${hashFor(tt.id)}">
+      <span class="jd" translate="no">${ui(lab('title', tt.num, LANG))}</span>
+      <span class="jt"><b class="cxl" ${cl}>${esc(tt.name[i])}</b><span>${rng(tt)}</span></span>
+      <span class="jcat">${ui(L`${fmtN(tt.a.length)} articles`)}</span></a>`).join('')}</div>
   </section></div>`;
   }
   function nfHTML(r) {
     return `<div class="cx-wrap cx-nf"><div class="cx-eyebrow">${ui(L`Constitution`)}</div>
     <h1>${ui(L`Not found`)}</h1><p class="cx-nfh" translate="no">${esc(decodeURIComponent(location.hash))}</p>
-    <p class="cx-acts"><button type="button" class="cx-btn cx-pri" id="cxNfs">${ui(tk('search'))}</button><a class="cx-btn" href="${hashFor('home')}">${ui(L`Constitution`)}</a></p></div>`;
+    <p class="cx-acts"><button type="button" class="btn btn-primary" id="cxNfs">${ui(tk('search'))}</button><a class="btn btn-ghost" href="${hashFor('home')}">${ui(L`Constitution`)}</a></p></div>`;
   }
   /* contenu de #app pour une adresse ; les données ont été chargées par prepare() */
   function html(h) {
@@ -446,7 +445,6 @@ var CX = (function () {
       setLoc(`<b>${ui(lab('title', tt.num, LANG))}</b> · ${ui(tt.name[li(LANG)])}${isArt ? ` · <b class="cx-la">${ui(lab('art', artNum(id), LANG))}</b>` : ''}`, hashFor(tt.id));
       const i = isArt ? order.indexOf(id) + 1 : order.indexOf('art-' + tt.a[0]);
       setProgress(i);
-      const cnt = $('cxCnt'); if (cnt) cnt.textContent = isArt ? `${i} / ${order.length}` : '';
       docTitle(isArt ? `${sc(lab('art', artNum(id), LANG))} · ${nameEl ? nameEl.textContent : ''}` : `${sc(lab('title', tt.num, LANG))} · ${sc(tt.name[li(LANG)])}`);
       const h = hashFor(id);
       if (location.hash !== h) history.replaceState(null, '', h);
@@ -573,7 +571,7 @@ var CX = (function () {
   function takeRef() { const r = S.ref; S.ref = null; return r && r.el && r.el.isConnected ? r : null; }
   function target() {
     const a = S.r && S.r.art && $(S.r.art); if (!a) return null;
-    return narrow() ? a.querySelector('.cx-ah .cx-k') : a.querySelector('.cx-anum');
+    return a.querySelector('.cx-ah .cx-k');
   }
 
   /* ---------------------------------------------------------------- aperçus */

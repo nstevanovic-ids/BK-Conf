@@ -168,8 +168,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
   article mis en avant ; une seule sélection, un texte dans une seule écriture, parmi EN · ZAP · SRE ·
   СРЕ · ИСТ · IST · FR, par défaut la langue de l'interface ; pas de lecture comparée ni de double
   ligne ; un texte s'ouvre toujours dans l'écriture première de son standard, sre latin, ist cyrillique,
-  la bascule Lat / Ћир de l'en-tête ne touche que l'interface ; renvois et aperçus, barre collante à la
-  place du fil d'Ariane, fil de lecture, j / k, bascule glyphe par glyphe) ; `js/marges.js` (instruments de marge des art. 1 bis,
+  la bascule Lat / Ћир de l'en-tête ne touche que l'interface ; renvois et aperçus, barre collante portant le
+  fil d'Ariane du portail, fil de lecture, j / k, bascule glyphe par glyphe ; gabarit commun du portail :
+  `pagehead`, intitulés de section, préambule en panneau, titres en liste comme le Journal officiel, ni
+  chiffres romains ni numéros d'articles géants, ADR 2026-12-19-constitution-gabarit-commun.md) ; `js/marges.js` (instruments de marge des art. 1 bis,
   1 ter, 103, 109 b / 110 ter, 110, 111, 115 bis ; pas d'art. 132 avant sa révision) ; `js/regles.js`
   (moteur unique des votes et des sièges, aussi pour Institutions, la carte et la page des votes : règles,
   cas `SCENARIOS`, libellés `LIB` ; `node scripts/test_regles.js`, docs/lot1/MOTEUR.md) ; bibliothèques
@@ -256,8 +258,8 @@ infrastructure numérique). Haute exigence de cohérence interne.
   retour d'une fiche : la grille des États revient à sa position, filtre conservé
   (ADR 2026-10-23-glissement-sections.md et 2026-10-24-etats-en-tete-mobile.md). Amendé pour les
   pages refondues (ADR 2026-11-23-mouvement-lecteur.md) : dans `#/constitution`, renvoi suivi vers un
-  autre titre = élément partagé (numéro d'article, `data-vt="ref"`), sans glissement ; renvoi dans le
-  titre = défilement et éclairage de l'article ; table des titres animée au défilement ; bascule
+  autre titre = élément partagé (surtitre de l'article, `data-vt="ref"`), sans glissement ; renvoi dans le
+  titre = défilement et éclairage de l'article ; bascule
   d'écriture glyphe par glyphe (fondu de 200 ms en mouvement réduit) ; dans `#/map`, pas de
   glissement entre ses adresses : vol de caméra (0,9 à 2,4 s), nom de l'entité en élément partagé
   (`data-vt="ca"`), arrivée depuis une autre page déjà cadrée, sans vol ; dans `#/votes`, pas de
