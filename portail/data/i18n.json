@@ -49,7 +49,6 @@
     "l_dashboard":    {"en": "Membership dashboard", "zap": "Pregled članstva", "sre": "Pregled članstva", "ist": "Pregled na členstvoto"},
     "f_portal":       {"en": "digital portal", "zap": "digitalni portal", "sre": "digitalni portal", "ist": "digitalen portal"},
     "f_capitals":     {"en": "Sarajevo · Beograd · Zagreb · Sofija", "zap": "Sarajevo · Beograd · Zagreb · Sofija", "sre": "Sarajevo · Beograd · Zagreb · Sofija", "ist": "Sarajevo · Beograd · Zagreb · Sofija"},
-    "f_stage":        {"en": "Portal shell · Stage 1", "zap": "Ogrodje portala · 1. faza", "sre": "Okvir portala · 1. faza", "ist": "Ramka na portala · etap 1"},
     "h_official_portal": {"en": "Official portal", "zap": "Uradni portal", "sre": "Službeni portal", "ist": "Oficialen portal"},
     "h_hero":         {"en": "The Balkan<br>Confederation", "zap": "Balkanska<br>konfederacija", "sre": "Balkanska<br>konfederacija", "ist": "Balkanskata<br>konfederacija"},
     "h_union":        {"en": "The union", "zap": "Zveza", "sre": "Savez", "ist": "Sãjuzãt"},
