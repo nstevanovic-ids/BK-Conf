@@ -5,6 +5,10 @@ Dépose ici les photos, **avec exactement le nom de fichier indiqué** (extensio
 absent ; dès que tu déposes l'image et pousses, elle apparaît sur le site (le
 workflow Pages copie ce dossier). Vise des JPEG optimisés (< ~400 Ko chacun).
 
+**Après chaque photo ajoutée ou remplacée** : `python scripts/encode_images.py`, qui écrit sa version
+légère `960/<nom>.webp` (960 px, WebP), servie aux petits écrans ; le build refuse une photo sans elle
+(ADR 2026-12-19-images-legeres.md).
+
 | Fichier | Catégorie | Sujet | Dimensions conseillées | Où |
 |---------|-----------|-------|------------------------|----|
 | `home-hero.jpg` | Paysage | Panorama balkanique / côte adriatique | 2400×1400 | Accueil — hero plein écran |

@@ -336,7 +336,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
 - Poids et robustesse (ADR 2026-12-19-poids-accueil.md) : image d'ouverture de l'accueil en priorité,
   préchargée ; variantes tournantes sans `src`, demandées une à une par `armRot` au moment d'entrer en
   scène, jamais en mouvement réduit ; liste des blasons publiés (`COA_HAS`) écrite au build, aucune
-  requête vers un blason absent
+  requête vers un blason absent ; chaque photo a sa version légère `images/960/<nom>.webp`
+  (`scripts/encode_images.py`, à relancer après une photo ajoutée ; le build refuse une photo sans elle),
+  proposée dans `srcset` ; fiche d'État : son seul drapeau, `data/flags/<CODE>.json` écrit au build ;
+  image d'ouverture de l'accueil peinte dès le HTML, nœud gardé par l'application (ADR 2026-12-19-images-legeres.md)
 - Contrastes (ADR 2026-12-19-contrastes.md) : texte au moins à 4,5:1 ; gris `--ink-3` #676c7c (sombre
   #959cb0) ; texte en or sur fond clair en `--gold-ink` #8a6610, `--gold` réservé aux filets et aplats,
   `--gold-pale` au texte sur fond sombre

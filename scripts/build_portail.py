@@ -459,6 +459,19 @@ def build_linked() -> int:
     tpl = tpl.replace(COA_LINE, coa_line())
     (SITE / "index.html").write_text(
         tpl.replace(DATA_V_LINE, f"const DATA_V='?v={h.hexdigest()[:10]}';"), encoding="utf-8")
+    # Un drapeau par fichier (data/flags/<CODE>.json) : la fiche d'État ne charge que le sien
+    # (ADR 2026-12-19-images-legeres.md) ; la grille et la page des symboles gardent state_flags.json.
+    fdir = SITE / "data" / "flags"
+    fdir.mkdir(parents=True, exist_ok=True)
+    for code, uri in json.loads((DATA / "state_flags.json").read_text(encoding="utf-8")).items():
+        (fdir / f"{code}.json").write_text(json.dumps(uri), encoding="utf-8")
+    # Chaque photo a sa version légère (scripts/encode_images.py), proposée dans srcset.
+    missing = [str(f.relative_to(PORTAIL)) for f in sorted((PORTAIL / "images").glob("*.jpg"))
+               + sorted((PORTAIL / "images" / "peoples").glob("*.jpg"))
+               if not (PORTAIL / "images" / "960" / f.relative_to(PORTAIL / "images").with_suffix(".webp")).exists()]
+    if missing:
+        print("photos sans version légère (lancer python scripts/encode_images.py) :", missing, file=sys.stderr)
+        return 1
     for d in ASSET_DIRS:
         _copytree(PORTAIL / d, SITE / d)
     for f in ROOT_FILES:
