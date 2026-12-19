@@ -177,7 +177,7 @@ def units_of(body):
         if b["t"] in ("p", "h"):
             u.append((b["t"], "", b["x"]))
         elif b["t"] == "ul":
-            u += [("li", "–", x) for x in b["items"]]
+            u += [("li", "•", x) for x in b["items"]]  # puce : le tiret est réservé aux intervalles
         else:
             u += [("li", f"{m}.", x) for m, x in b["items"]]
     return u
