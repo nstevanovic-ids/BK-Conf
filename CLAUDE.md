@@ -47,7 +47,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   l'istočni les traduisent (Skupščina narodov / Sãbranie na narodite, Konfederalni svet /
   Konfederalen sãvet, Ustavno sodišče / Konstitucionen sãd…), majuscule au premier mot,
   article défini en istočni ; table dans docs/alfabet/glossaire-trois-standards.md, ADR
-  2026-11-06-noms-officiels-traduits.md ;
+  2026-11-06-noms-officiels-traduits.md ; de même pour les standards : zahodni, osredñi, vzhodni
+  standard au zapadni, zapaden, centralen, iztočen standart à l'istočni, choix de langue
+  EN · ZAH · SRE · ИЗТ, codes internes zap, sre, ist inchangés (ADR 2026-12-19-noms-des-standards.md) ;
   coalitions d'États (initiative,
   référendum) : la moitié au plus d'un même peuple ; cf. ADR
   docs/decisions/2026-10-22-constitution-v4-4-institutions.md
@@ -165,8 +167,8 @@ infrastructure numérique). Haute exigence de cohérence interne.
 - `portail/index.html` = template (HTML + CSS + JS de rendu) ; code de page à part, chargé avec sa
   route (`need()`), classes préfixées `cx-` : `portail/js/constitution.js` et `css/constitution.css`
   (lecteur de la Constitution, repris de Codex : ouverture sur le préambule puis les onze titres, sans
-  article mis en avant ; une seule sélection, un texte dans une seule écriture, parmi EN · ZAP · SRE ·
-  СРЕ · ИСТ · IST · FR, par défaut la langue de l'interface ; pas de lecture comparée ni de double
+  article mis en avant ; une seule sélection, un texte dans une seule écriture, parmi EN · ZAH · SRE ·
+  СРЕ · ИЗТ · IZT · FR, par défaut la langue de l'interface ; pas de lecture comparée ni de double
   ligne ; un texte s'ouvre toujours dans l'écriture première de son standard, sre latin, ist cyrillique,
   la bascule Lat / Ћир de l'en-tête ne touche que l'interface ; renvois et aperçus, barre collante portant le
   fil d'Ariane du portail, fil de lecture, j / k, bascule glyphe par glyphe ; gabarit commun du portail :

@@ -672,9 +672,9 @@
    "ist": "Bãlgarska"
   },
   "Bulgarian and Macedonian are written only in Cyrillic: the istočni standard now opens in Cyrillic, with Latin as an option. The središñi still opens in Latin, and each standard remembers its own choice.": {
-   "zap": "Bolgarščina in makedonščina se pišeta samo v cirilici: istočni standard se zdaj odpre v cirilici, latinica pa ostane na voļo. Središñi se še naprej odpre v latinici, vsak standard pa si zapomni svojo izbiro.",
+   "zap": "Bolgarščina in makedonščina se pišeta samo v cirilici: vzhodni standard se zdaj odpre v cirilici, latinica pa ostane na voļo. Osredñi standard se še naprej odpre v latinici, vsak standard pa si zapomni svojo izbiro.",
    "sre": "Bugarski i makedonski pišu se samo ćirilicom: istočni standard se sada otvara na ćirilici, a latinica ostaje kao mogućnost. Središñi se i daļe otvara na latinici, a svaki standard pamti svoj izbor.",
-   "ist": "Bãlgarskijat i makedonskijat se pišat samo na kirilica: standartãt istočni veče se otvarja na kirilica, a latinicata ostava kato vãzmožnost. Standartãt središñi prodãlžava da se otvarja na latinica i vseki standart pomni sobstvenija si izbor."
+   "ist": "Bãlgarskijat i makedonskijat se pišat samo na kirilica: iztočnijat standart veče se otvarja na kirilica, a latinicata ostava kato vãzmožnost. Centralnijat standart prodãlžava da se otvarja na latinica i vseki standart pomni sobstvenija si izbor."
   },
   "Bulgarian communities": {
    "sre": "Bugarske zajednice",
@@ -777,14 +777,14 @@
    "sre": "Popis 2023"
   },
   "Central standard": {
-   "zap": "Središñi standard",
+   "zap": "Osredñi standard",
    "sre": "Središñi standard",
    "ist": "Centralen standart"
   },
   "Central standard (središñi)": {
    "sre": "središñi standard",
    "ist": "Centralen standart (središñi)",
-   "zap": "Središñi standard"
+   "zap": "Osredñi standard (središñi)"
   },
   "Chapter {0}": {
    "zap": "Razdelek {0}",
@@ -1582,14 +1582,14 @@
    "sre": "Broj stanovnika svake izborne jedinice děli se zajedničkim děliocem, u ovom slučaju {0}, i zaokružuje na najbliži cěli broj; dělilac se bira tako da se popuni svih 250 mandata, s najmañe 2 i najviše 20 mandata po državi i najmañe 1 za Brčko i Mostar. Podaci popisa isti su kao na stranicama država; Konfederalno Veće potvrđuje raspored mandata nakon svakog popisa ({1})."
   },
   "Eastern standard": {
-   "zap": "Istočni standard",
+   "zap": "Vzhodni standard",
    "sre": "Istočni standard",
    "ist": "Iztočen standart"
   },
   "Eastern standard (istočni)": {
    "sre": "istočni standard",
    "ist": "Iztočen standart (istočni)",
-   "zap": "Istočni standard"
+   "zap": "Vzhodni standard (istočni)"
   },
   "Economic capital": {
    "sre": "Ekonomski glavni grad",
@@ -1752,9 +1752,9 @@
    "ist": "Vsički členove prisãstvat. Obiknoveno mnozinstvo: poveče glasove „za“, otkolkoto „protiv“; vãzdãržalite se ne se brojat."
   },
   "Every page can now be read in the three standards (zapadni, središñi, istočni), and the central and eastern standards also in Cyrillic: the state pages, the institutions, security, the Official Journal, the alphabet and symbols, the citizen's journey and the search. Numbers and dates follow the language; a glossary fixes the shared terms.": {
-   "zap": "Vse strani je zdaj mogoče brati v treh standardih (zapadni, središñi, istočni), središñi in istočni standard pa tudi v cirilici: strani držav, institucije, varnost, Uradni list, abecedo in simbole, pot do državļanstva in iskañe. Števila in datumi sledijo jeziku, skupne izraze pa določa glosar.",
+   "zap": "Vse strani je zdaj mogoče brati v treh standardih (zahodnem, osredñem, vzhodnem), osredñi in vzhodni standard pa tudi v cirilici: strani držav, institucije, varnost, Uradni list, abecedo in simbole, pot do državļanstva in iskañe. Števila in datumi sledijo jeziku, skupne izraze pa določa glosar.",
    "sre": "Sve stranice sada se mogu čitati na tri standarda (zapadni, središñi, istočni), a središñi i istočni standard i na ćirilici: stranice država, institucije, sigurnost, Službeni glasnik, abeceda i simboli, put do državļanstva i pretraga. Brojevi i datumi prate jezik, a zajedničke izraze utvrđuje glosar.",
-   "ist": "Vsički stranici veče mogat da se četat v trite standarta (zapadni, središñi, istočni), a središñi i istočni standard – i na kirilica: stranicite na dãržavite, instituciite, sigurnostta, „Dãržaven vestnik“, azbukata i simvolite, pãtjat kãm graždanstvoto i tãrseneto. Čislata i datite sledvat ezika, a obštite termini se opredeļat ot rečnik."
+   "ist": "Vsički stranici veče mogat da se četat v trite standarta (zapaden, centralen i iztočen), a centralnijat i iztočnijat standart – i na kirilica: stranicite na dãržavite, instituciite, sigurnostta, „Dãržaven vestnik“, azbukata i simvolite, pãtjat kãm graždanstvoto i tãrseneto. Čislata i datite sledvat ezika, a obštite termini se opredeļat ot rečnik."
   },
   "Every State is a constituency. Seats follow the population, so that a delegate represents roughly the same number of inhabitants everywhere, within a floor that keeps the smallest States in the chamber.": {
    "zap": "Vsaka država je volilna enota. Sedeži sledijo številu prebivalcev, tako da delegat povsod predstavļa približno enako število prebivalcev, ob spodñi meji, ki tudi najmañšim državam zagotavļa mesto v domu.",
@@ -2252,9 +2252,9 @@
    "ist": "Emitira dinara. Petima upraviteli za sedem godini, ne poveče ot dvama ot edin i sãšt narod."
   },
   "Istočni opens in Cyrillic": {
-   "zap": "Istočni se odpre v cirilici",
+   "zap": "Vzhodni standard se odpre v cirilici",
    "sre": "Istočni se otvara na ćirilici",
-   "ist": "Standartãt istočni se otvarja na kirilica"
+   "ist": "Iztočnijat standart se otvarja na kirilica"
   },
   "joint sitting": {
    "zap": "skupna seja",
@@ -3959,7 +3959,7 @@
   "The central and eastern standards can now be read in Cyrillic: <span translate=\"no\" style=\"display:inline\">Lat / Ћир</span> beside the languages. The central standard uses the confederal Cyrillic read in its ekavian form, without the yat; the eastern standard follows Bulgarian conventions. The Latin of the unified alphabet remains the source.": {
    "sre": "Središñi i istočni standard sada se mogu čitati i na ćirilici, preko prekidača <span translate=\"no\" style=\"display:inline\">Lat / Ћир</span> pored izbora jezika. Središñi standard upotrebļava konfederalnu ćirilicu u ekavskom čitañu, bez jata; istočni standard poštuje bugarske konvencije. Izvor ostaje latinica jedinstvene abecede.",
    "ist": "Centralnijat i iztočnijat standart veče mogat da se četat i na kirilica: butonãt <span translate=\"no\" style=\"display:inline\">Lat</span> / Kir e do izbora na ezik. Centralnijat standart izpolzva konfederalnata kirilica v ekavski pročit, bez jat; iztočnijat standart sledva bãlgarskite pravopisni normi. Izhodnijat tekst ostava na latinicata na edinnata azbuka.",
-   "zap": "Središñi in istočni standard je zdaj mogoče brati tudi v cirilici: stikalo <span translate=\"no\" style=\"display:inline\">Lat / Ћир</span> je ob izbiri jezikov. Središñi standard uporabļa konfederalno cirilico v ekavskem brañu, brez jata; istočni standard sledi bolgarskim pravopisnim pravilom. Izhodišče ostaja latinica enotne abecede."
+   "zap": "Osredñi in vzhodni standard je zdaj mogoče brati tudi v cirilici: stikalo <span translate=\"no\" style=\"display:inline\">Lat / Ћир</span> je ob izbiri jezikov. Osredñi standard uporabļa konfederalno cirilico v ekavskem brañu, brez jata; vzhodni standard sledi bolgarskim pravopisnim pravilom. Izhodišče ostaja latinica enotne abecede."
   },
   "The Chief of the General Staff (načelnik Generalštaba), confirmed by two thirds of the Kongres and five delegations, for four years, renewable once.": {
    "zap": "Načelnik generalštaba, potrjen z dvotretjinsko večino Kongresa in s petimi delegacijami, za štiri leta, z možnostjo enkratnega ponovnega imenovaña.",
@@ -4127,12 +4127,12 @@
    "sre": "Institucije →"
   },
   "The Konfederalna Agencija za Vanredne Situacije, which directs civil defence, takes the acronym KAVS, drawn from its name, instead of ACGUB, which abbreviated a French title. Like the other acronyms, it follows the name in each standard: KAIR in zapadni, KAIS in istočni. Its missions do not change.": {
-   "zap": "Konfederalna agencija za izredne razmere, ki vodi civilno zaščito, dobi kratico KAIR, izpeļano iz svojega imena, namesto ACGUB, ki je krajšala francoski naziv. Kot druge kratice sledi imenu v vsakem standardu: KAVS v središñem, KAIS v istočnem. Ñene naloge se ne spremenijo.",
+   "zap": "Konfederalna agencija za izredne razmere, ki vodi civilno zaščito, dobi kratico KAIR, izpeļano iz svojega imena, namesto ACGUB, ki je krajšala francoski naziv. Kot druge kratice sledi imenu v vsakem standardu: KAVS v osredñem, KAIS v vzhodnem. Ñene naloge se ne spremenijo.",
    "sre": "Konfederalna Agencija za Vanredne Situacije, koja rukovodi civilnom zaštitom, dobija skraćenicu KAVS, izvedenu iz svog imena; ranije je nosila skraćenicu ACGUB, izvedenu iz francuskog naziva. Kao i ostale skraćenice, prati ime u svakom standardu: KAIR na zapadnom, KAIS na istočnom. Ñeni zadaci ostaju isti.",
    "ist": "Konfederalnata agencija za izvãnredni situacii, kojato rãkovodi graždanskata zaštita, polučava sãkraštenieto KAIS, obrazuvano ot nejnoto ime, vmesto ACGUB, koeto sãkraštavaše frensko naimenovanie. Kakto drugite sãkraštenija, to sledva imeto vãv vseki standart: KAVS i KAIR v drugite dva standarta. Zadačite na agencijata ne se promeñat."
   },
   "The Konfederalni Istražni Ured becomes the Konfederalni Istražni Biro (KIB). In Bulgarian and Macedonian, уред means a device; biro is understood in all three standards (biro, бюро, биро). Its competences, its seat in Zagreb and its emblem, the scales and the sword, do not change.": {
-   "zap": "Konfederalni preiskovalni biro (KPB) se v središñem standardu ne imenuje več ured, temveč biro. V bolgarščini in makedonščini уред pomeni napravo; biro se razume v vseh treh standardih (biro, бюро, биро). Ñegove pristojnosti, sedež v Zagrebu in emblem, tehtnica in meč, se ne spremenijo.",
+   "zap": "Konfederalni preiskovalni biro (KPB) se v osredñem standardu ne imenuje več ured, temveč biro. V bolgarščini in makedonščini уред pomeni napravo; biro se razume v vseh treh standardih (biro, бюро, биро). Ñegove pristojnosti, sedež v Zagrebu in emblem, tehtnica in meč, se ne spremenijo.",
    "sre": "Konfederalni Istražni Ured postaje Konfederalni Istražni Biro (KIB). Na bugarskom i makedonskom уред znači uređaj; biro se razumě u sva tri standarda (biro, бюро, биро). Ñegove nadležnosti, sědište u Zagrebu i amblem, vaga i mač, ostaju isti.",
    "ist": "Konfederalni Istražni Ured stava Konfederalni Istražni Biro (KIB), na iztočnija standart Konfederalno bjuro za razsledvane (KBR). Na bãlgarski i makedonski уред označava aparat; biro se razbira i v trite standarta (biro, бюро, биро). Kompetenciite mu, sedališteto v Zagreb i emblemata mu (vezni i meč) ne se promeñat."
   },
@@ -4179,7 +4179,7 @@
   "The letters <span translate=\"no\" style=\"display:inline\">ñ</span> and <span translate=\"no\" style=\"display:inline\">ļ</span> now apply to every official word, not only to place names: the card reads <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> and <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, the feminine forms are <span translate=\"no\" style=\"display:inline\">Srpkiña</span> and <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, and the central standard is the <span translate=\"no\" style=\"display:inline\">središñi</span> standard (Constitution v4.11, Art. 128). Names of persons are never rewritten.": {
    "sre": "Slova <span translate=\"no\" style=\"display:inline\">ñ</span> i <span translate=\"no\" style=\"display:inline\">ļ</span> sada važe za svaku službenu rěč, a ne samo za toponime: na karti stoji <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> i <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, ženski oblici su <span translate=\"no\" style=\"display:inline\">Srpkiña</span> i <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, a naziv standarda piše se <span translate=\"no\" style=\"display:inline\">središñi</span> standard (Ustav v4.11, čl. 128). Imena osoba nikad se ne měñaju.",
    "ist": "Bukvite <span translate=\"no\" style=\"display:inline\">ñ</span> i <span translate=\"no\" style=\"display:inline\">ļ</span> veče se prilagat vãv vsjaka oficialna duma, a ne samo v imenata na mesta: na kartata piše <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> i <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, ženskite formi sa <span translate=\"no\" style=\"display:inline\">Srpkiña</span> i <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, a centralnijat standart se nariča <span translate=\"no\" style=\"display:inline\">središñi</span> standart (Konstitucija v4.11, čl. 128). Imenata na licata nikoga ne se promeñat.",
-   "zap": "Črki <span translate=\"no\" style=\"display:inline\">ñ</span> in <span translate=\"no\" style=\"display:inline\">ļ</span> zdaj veļata za vse uradne besede, ne le za zemļepisna imena: na izkaznici piše <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> in <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, ženski obliki sta <span translate=\"no\" style=\"display:inline\">Srpkiña</span> in <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, ime središñega standarda pa se piše <span translate=\"no\" style=\"display:inline\">središñi</span> (Ustava v4.11, čl. 128). Osebna imena se nikoli ne prepisujejo."
+   "zap": "Črki <span translate=\"no\" style=\"display:inline\">ñ</span> in <span translate=\"no\" style=\"display:inline\">ļ</span> zdaj veļata za vse uradne besede, ne le za zemļepisna imena: na izkaznici piše <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> in <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, ženski obliki sta <span translate=\"no\" style=\"display:inline\">Srpkiña</span> in <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, ime osredñega standarda pa se piše <span translate=\"no\" style=\"display:inline\">središñi</span> (Ustava v4.11, čl. 128). Osebna imena se nikoli ne prepisujejo."
   },
   "The lion · honour": {
    "sre": "Lav · čast",
@@ -4202,14 +4202,14 @@
    "ist": "Imenata na organite v trite standarta"
   },
   "The national language is the <b>južnoslovenski jezik</b>, expressed through three standards of equal standing: western (Slovene speech), central (Štokavian speech) and eastern (Bulgaro-Macedonian speech). The jat’ <b translate=\"no\">ě</b> is realised freely (e / je / ije / i / ja) according to the reader’s standard. The Cyrillic alphabet remains in free use.": {
-   "zap": "Nacionalni jezik je <b>južnoslovanski jezik</b>, ki se izraža v treh enakopravnih standardih: zapadnem (slovenski govori), središñem (štokavski govori) in istočnem (bolgarsko-makedonski govori). Jat <b translate=\"no\">ě</b> se bere prosto (e / je / ije / i / ja), po standardu bralca. Cirilica ostaja v prosti rabi.",
+   "zap": "Nacionalni jezik je <b>južnoslovanski jezik</b>, ki se izraža v treh enakopravnih standardih: zahodnem (slovenski govori), osredñem (štokavski govori) in vzhodnem (bolgarsko-makedonski govori). Jat <b translate=\"no\">ě</b> se bere prosto (e / je / ije / i / ja), po standardu bralca. Cirilica ostaja v prosti rabi.",
    "sre": "Nacionalni jezik je <b>južnoslovenski jezik</b>, koji se ostvaruje kroz tri ravnopravna standarda: zapadni (slovenački govori), središñi (štokavski govori) i istočni (bugarsko-makedonski govori). Jat <b translate=\"no\">ě</b> ostvaruje se slobodno (e / je / ije / i / ja), u skladu sa standardom u kojem se tekst čita. Ćirilica ostaje u slobodnoj upotrebi.",
    "ist": "Nacionalnijat ezik e <b>južnoslavjanskijat ezik</b>, kojto se izrazjava črez tri ravnopravni standarta: zapaden (slovenski govori), centralen (štokavski govori) i iztočen (bãlgaro-makedonski govori). Jatãt <b translate=\"no\">ě</b> se izgovarja svobodno (e / je / ije / i / ja) spored standarta na čitateļa. Kirilicata ostava v svobodna upotreba."
   },
   "The official names of the confederal organs are now translated into each standard. The središñi keeps the reference names, also used in English; the zapadni and istočni texts give them in their own language: Skupščina narodov and Sãbranie na narodite for the Narodni Sabor, Konfederalni svet and Konfederalen sãvet for the Konfederalno Veće, Ustavno sodišče and Konstitucionen sãd for the Ustavni Sud. In istočni, Narodno sãbranie, the name of the parliament of Bulgaria, was set aside.": {
-   "zap": "Uradna imena konfederalnih organov se odslej prevajajo v vsak standard. Središñi ohrani referenčna imena, ki se uporabļajo tudi v angleščini; zapadni in istočni jih navajata v svojem jeziku: Skupščina narodov in Sãbranie na narodite za Narodni Sabor, Konfederalni svet in Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče in Konstitucionen sãd za Ustavni Sud. Za istočni standard ime Narodno sãbranie, ki je ime bolgarskega parlamenta, ni bilo izbrano.",
+   "zap": "Uradna imena konfederalnih organov se odslej prevajajo v vsak standard. Osredñi standard ohrani referenčna imena, ki se uporabļajo tudi v angleščini; zahodni in vzhodni jih navajata v svojem jeziku: Skupščina narodov in Sãbranie na narodite za Narodni Sabor, Konfederalni svet in Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče in Konstitucionen sãd za Ustavni Sud. Za istočni standard ime Narodno sãbranie, ki je ime bolgarskega parlamenta, ni bilo izbrano.",
    "sre": "Službena imena konfederalnih organa odsad se prevode na svaki standard. Središñi zadržava referentna imena, koja se koriste i na engleskom; zapadni i istočni ih navode na svom jeziku: Skupščina narodov i Sãbranie na narodite za Narodni Sabor, Konfederalni svet i Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče i Konstitucionen sãd za Ustavni Sud. Za istočni nije izabrano ime Narodno sãbranie, naziv parlamenta Bugarske.",
-   "ist": "Oficialnite imena na konfederalnite organi veče se preveždat na vseki standart. Standartãt središñi zapazva referentnite imena, koito se izpolzvat i na anglijski; standartite zapadni i istočni gi davat na svoja ezik: Skupščina narodov i Sãbranie na narodite za Narodni Sabor, Konfederalni svet i Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče i Konstitucionen sãd za Ustavni Sud. Za standarta istočni ne e izbrano imeto Narodno sãbranie, koeto e imeto na parlamenta na Bãlgarija."
+   "ist": "Oficialnite imena na konfederalnite organi veče se preveždat na vseki standart. Centralnijat standart zapazva referentnite imena, koito se izpolzvat i na anglijski; zapadnijat i iztočnijat standart gi davat na svoja ezik: Skupščina narodov i Sãbranie na narodite za Narodni Sabor, Konfederalni svet i Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče i Konstitucionen sãd za Ustavni Sud. Za standarta istočni ne e izbrano imeto Narodno sãbranie, koeto e imeto na parlamenta na Bãlgarija."
   },
   "The plain of Plovdiv joins Thrace, which two States now share: Trakija (TR-41) in the west, around Plovdiv, and Tunxa (TU-42) in the east, around Stara Zagora, named after its river. The province of Ruse joins Istočna Mizija and the eastern Rhodopes join Rodopi; every Bulgarian State now has its seat within its own borders. The Confederation counts 50 States, 46 of them territorial; Vrhbosna, Istočen Vardar, Zapaden Vardar and Zagorje take the codes VB-43, VI-44, VZ-45 and ZA-46.": {
    "zap": "Plovdivska ravnina se pridruži Trakiji, ki si jo zdaj delita dve državi: Trakija (TR-41) na zahodu, okoli Plovdiva, in Tunxa (TU-42) na vzhodu, okoli Stare Zagore, imenovana po svoji reki. Oblast Ruse se pridruži državi Istočna Mizija, vzhodni Rodopi pa državi Rodopi; vsaka bolgarska država ima zdaj sedež znotraj svojih meja. Konfederacijo sestavļa 50 držav, od tega 46 teritorialnih; Vrhbosna, Istočen Vardar, Zapaden Vardar in Zagorje dobijo kode VB-43, VI-44, VZ-45 in ZA-46.",
@@ -4357,9 +4357,9 @@
    "sre": "Godišñi izvěštaj navodi, po resorima, broj odluka donesenih konsenzusom i većinom glasova."
   },
   "The zapadni, središñi and istočni texts of the Constitution are published and are equally authentic with the English text (Art. 151). The reader follows the chosen standard, in Latin or in Cyrillic, with the same 192 articles and cross-references.": {
-   "zap": "Besedila Ustave v zapadnem, središñem in istočnem standardu so objavļena in so enako verodostojna kot angleško besedilo (čl. 151). Bralnik sledi izbranemu standardu, v latinici ali v cirilici, z istimi 192 členi in sklici.",
+   "zap": "Besedila Ustave v zahodnem, osredñem in vzhodnem standardu so objavļena in so enako verodostojna kot angleško besedilo (čl. 151). Bralnik sledi izbranemu standardu, v latinici ali v cirilici, z istimi 192 členi in sklici.",
    "sre": "Tekstovi Ustava na zapadnom, središñem i istočnom standardu objavļeni su i jednako su věrodostojni kao engleski tekst (čl. 151). Čitač prati izabrani standard, na latinici ili na ćirilici, s istih 192 člana i upućivañima.",
-   "ist": "Tekstovete na Konstitucijata v zapadni, središñi i istočni standard sa publikuvani i sa ednakvo avtentični s anglijskija tekst (čl. 151). Četecãt sledva izbranija standart, na latinica ili na kirilica, sãs sãštite 192 člena i prepratki."
+   "ist": "Tekstovete na Konstitucijata v zapadnija, centralnija i iztočnija standart sa publikuvani i sa ednakvo avtentični s anglijskija tekst (čl. 151). Četecãt sledva izbranija standart, na latinica ili na kirilica, sãs sãštite 192 člena i prepratki."
   },
   "They prevent war, defend the country and support the civil authorities in exceptional situations. Their deployment requires the authorisation of the Kongres.": {
    "zap": "Preprečujejo vojno, branijo deželo in podpirajo civilne oblasti v izrednih razmerah. Za ñihovo uporabo je potrebno dovoļeñe Kongresa.",
@@ -4627,17 +4627,17 @@
    "ist": "Dobre došli, graždanino. Kartata vi e izpratena na {0}."
   },
   "Western standard": {
-   "zap": "Zapadni standard",
+   "zap": "Zahodni standard",
    "sre": "Zapadni standard",
    "ist": "Zapaden standart"
   },
   "Western standard (zapadni)": {
    "sre": "zapadni standard",
    "ist": "Zapaden standart (zapadni)",
-   "zap": "Zapadni standard"
+   "zap": "Zahodni standard (zapadni)"
   },
   "Western, central or eastern standard for the wording of the card. Language belongs to the document, not to its holder.": {
-   "zap": "Zapadni, središñi ali istočni standard za besedilo izkaznice. Jezik pripada dokumentu, ne ñegovemu imetniku.",
+   "zap": "Zahodni, osredñi ali vzhodni standard za besedilo izkaznice. Jezik pripada dokumentu, ne ñegovemu imetniku.",
    "sre": "Zapadni, središñi ili istočni standard za tekst karte. Jezik je svojstvo dokumenta, a ne osobe na koju dokument glasi.",
    "ist": "Zapaden, centralen ili iztočen standart za teksta na kartata. Ezikãt prinadleži na dokumenta, a ne na negovija pritežatel."
   },
