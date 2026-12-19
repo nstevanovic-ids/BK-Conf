@@ -64,10 +64,11 @@ const DATA_V='';   // version des données et du code, posée par scripts/build_
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f2742">
 <style>
-/* Typefaces (SIL Open Font License, see fonts/OFL-*.txt), self-hosted variable fonts
-   subset to Latin + Latin Extended A/B, IPA, Greek and Cyrillic (incl. extended).
-   Text: Arimo (wght 400–700). Titles and key figures: Sofia Sans Extra Condensed
-   (wght 400–800). The inline build embeds both as base64 for a self-contained file. */
+/* Typefaces (SIL Open Font License, see fonts/OFL-*.txt), self-hosted variable fonts.
+   Text: Arimo (wght 400–700), Latin + Latin Extended A/B, IPA, Greek and Cyrillic (incl. extended).
+   Titles and key figures: Sofia Sans Extra Condensed (wght 400–800), Latin and Cyrillic; the full
+   font has neither ѣ nor IPA (checked 2026-12-19), so Arimo, second in the stack, draws them.
+   The inline build embeds every face as base64 for a self-contained file. */
 @font-face{font-family:'Arimo';font-style:normal;font-weight:400 700;font-display:swap;
   src:url('fonts/arimo.woff2') format('woff2')}
 @font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:400 800;font-display:swap;
@@ -76,6 +77,10 @@ const DATA_V='';   // version des données et du code, posée par scripts/build_
 /* Arimo italique, téléchargé seulement là où du texte est en italique (ADR 2026-12-18-typographie.md). */
 @font-face{font-family:'Arimo';font-style:italic;font-weight:400 700;font-display:swap;
   src:url('fonts/arimo-italic.woff2') format('woff2')}
+/* Bande de lecture automatique de la carte citoyenne : IBM Plex Mono (OFL), réduite aux 37 signes d'une
+   bande MRZ (A–Z, 0–9, <), 4 Ko ; repli assumé à la place de l'OCR-B (ADR 2026-12-19-bande-mrz.md). */
+@font-face{font-family:'BK MRZ';font-style:normal;font-weight:400;font-display:swap;
+  src:url('fonts/mrz.woff2') format('woff2')}
 /* ============================================================
    BALKANSKA KONFEDERACIJA, OFFICIAL PORTAL
    Design system: institutional / Swiss-cold / documentary
@@ -3366,7 +3371,7 @@ function cardBack(c){
     <text x="692" y="250" font-size="10" fill="${CK.ink2}" font-style="italic">Naš dom</text>`}
     <rect y="318" width="856" height="222" fill="#ffffff" opacity=".6"/>
     <line x1="0" y1="318" x2="856" y2="318" stroke="${CK.line}" stroke-width=".8"/>
-    ${mrz.map((l,i)=>`<text x="40" y="${388+i*54}" style="font-family:'OCR B','OCR-B',Consolas,'Courier New',monospace" font-size="38" fill="${CK.ink}" textLength="776" lengthAdjust="spacing">${l.replace(/</g,'&lt;')}</text>`).join('')}`);
+    ${mrz.map((l,i)=>`<text x="40" y="${388+i*54}" style="font-family:'BK MRZ',monospace" font-size="38" fill="${CK.ink}" textLength="776" lengthAdjust="spacing">${l.replace(/</g,'&lt;')}</text>`).join('')}`);
 }
 /* Verification QR (register cards) : the public verification page of the portal,
    number and card issue, never personal data. */
@@ -3391,7 +3396,8 @@ async function cardFontCSS(){
     for(const sh of document.styleSheets){
       let rs;try{rs=sh.cssRules;}catch(e){continue;}
       for(const r of rs){
-        if(!(r instanceof CSSFontFaceRule)||!/Arimo/i.test(r.style.getPropertyValue('font-family'))
+        const fam=r instanceof CSSFontFaceRule?r.style.getPropertyValue('font-family').replace(/["']/g,'').trim():'';
+        if(!(r instanceof CSSFontFaceRule)||!/^(Arimo|BK MRZ)$/.test(fam)
           ||r.style.getPropertyValue('unicode-range')||r.style.getPropertyValue('font-style')==='italic')continue;
         const m=/url\(\s*["']?([^"')]+)["']?\s*\)/.exec(r.style.getPropertyValue('src'));if(!m)continue;
         let u=m[1];
@@ -3399,7 +3405,7 @@ async function cardFontCSS(){
           const b=await (await fetch(u)).blob();
           u=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b);});
         }
-        css+=`@font-face{font-family:'Arimo';font-style:${r.style.getPropertyValue('font-style')||'normal'};font-weight:${r.style.getPropertyValue('font-weight')||'normal'};src:url(${u}) format('woff2')}`;
+        css+=`@font-face{font-family:'${fam}';font-style:${r.style.getPropertyValue('font-style')||'normal'};font-weight:${r.style.getPropertyValue('font-weight')||'normal'};src:url(${u}) format('woff2')}`;
       }
     }
   }catch(e){css='';}
