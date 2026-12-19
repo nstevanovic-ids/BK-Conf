@@ -61,6 +61,13 @@ VENDOR = ("d3-array.min.js", "d3-geo.min.js", "d3-dispatch.min.js", "d3-quadtree
 BOOT_LINE = "need([...DATA_CORE,...txL()]).then(boot,dataFail);   // build inline : remplacé par les données"
 # Version des données (paramètre ?v= des fetch) posée dans le gabarit publié.
 DATA_V_LINE = "const DATA_V='';"
+COA_LINE = "const COA_HAS=null;"
+
+
+def coa_line() -> str:
+    """Blasons publiés (images/coa-<CODE>.webp) : la fiche d'État ne demande que ceux-là."""
+    codes = sorted(f.stem[4:] for f in (PORTAIL / "images").glob("coa-*.webp"))
+    return "const COA_HAS=" + json.dumps(codes) + ";"
 ROOT_FILES = ("favicon.ico", "apple-touch-icon.png")
 # Code qui n'a de sens qu'en ligne : le moteur MapLibre de la carte (le fichier unique garde la silhouette).
 GL_ONLY = ("carte-gl.js",)
@@ -171,6 +178,10 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
     """Fichier unique. asset_base préfixe les liens restés relatifs (images, films, icône) :
     '' pour un fichier posé à côté de images/ et videos/, '../' pour _site/export/."""
     src = TEMPLATE.read_text(encoding="utf-8")
+    if src.count(COA_LINE) != 1:
+        print(f"ligne absente du gabarit : {COA_LINE}", file=sys.stderr)
+        return 1
+    src = src.replace(COA_LINE, coa_line())
     peuples = json.loads((DATA / "peuples.json").read_text())
     states = json.loads((DATA / "etats.json").read_text())
     aut = json.loads((DATA / "entites-autonomes.json").read_text())
@@ -441,9 +452,11 @@ def build_linked() -> int:
     for d in CODE_DIRS:   # le code de page porte la même version que les données
         for fp in sorted((PORTAIL / d).glob("*")):
             h.update(f"{d}/{fp.name}".encode() + b"\0" + fp.read_bytes())
-    if tpl.count(DATA_V_LINE) != 1:
-        print(f"ligne absente du gabarit : {DATA_V_LINE}", file=sys.stderr)
-        return 1
+    for line in (DATA_V_LINE, COA_LINE):
+        if tpl.count(line) != 1:
+            print(f"ligne absente du gabarit : {line}", file=sys.stderr)
+            return 1
+    tpl = tpl.replace(COA_LINE, coa_line())
     (SITE / "index.html").write_text(
         tpl.replace(DATA_V_LINE, f"const DATA_V='?v={h.hexdigest()[:10]}';"), encoding="utf-8")
     for d in ASSET_DIRS:

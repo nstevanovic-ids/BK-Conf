@@ -25,7 +25,7 @@ html[lang="sh-Cyrl"] .cx [lang]:not([lang="sh-Cyrl"]){font-feature-settings:norm
 .cx-crumb{flex:1;min-width:0;font:500 var(--fs-1)/1.2 var(--text);color:var(--ink3);white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis;padding:14px 0}
 .cx-crumb a{text-decoration:none}
-.cx-crumb a:hover{color:var(--gold)}
+.cx-crumb a:hover{color:var(--gold-ink)}
 .cx-crumb b,.cx-loc b{color:var(--ink2);font-weight:600}
 .cx-texts{display:flex;align-items:center;gap:10px;flex:none}
 .cx-texts .cx-lb{font:700 var(--fs-1)/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
@@ -96,7 +96,7 @@ html[lang="sh-Cyrl"] .cx [lang]:not([lang="sh-Cyrl"]){font-feature-settings:norm
 .cx .cxl{position:relative}
 /* ouverture d'un titre : en-tête du portail, sommaire en panneau */
 .cx .cx-opener{padding:34px 0 0;align-items:end}
-.cx .cx-opener .cx-cell .cx-k{font:700 var(--fs-1)/1.2 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.cx .cx-opener .cx-cell .cx-k{font:700 var(--fs-1)/1.2 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:9px}
 .cx .cx-opener .cx-cell h1{font-size:var(--fs-8);font-weight:700;line-height:1.2;text-wrap:balance}
 .cx .cx-opener .cx-frw{margin-top:.9em;font-size:var(--fs-2);line-height:1.4;color:var(--ink3);max-width:30rem}
 .cx .cx-tindex{grid-column:1 / -1;margin:26px 0 0;padding:20px 28px;background:var(--white);border:1px solid var(--line-2);border-radius:4px;
@@ -108,7 +108,7 @@ html[lang="sh-Cyrl"] .cx [lang]:not([lang="sh-Cyrl"]){font-feature-settings:norm
 .cx .cx-tindex a:hover{color:var(--hot)}
 .cx .cx-brk{padding:clamp(40px,7vh,72px) 0 0}
 .cx .cx-brk .cx-cell h2{font-size:var(--fs-7);text-wrap:balance}
-.cx .cx-brk .cx-cell .cx-k{font:700 var(--fs-1)/1.2 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5em}
+.cx .cx-brk .cx-cell .cx-k{font:700 var(--fs-1)/1.2 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:.5em}
 .cx .cx-brk.cx-sec .cx-cell h2{font-size:var(--fs-6);font-weight:600;color:var(--ink2)}
 .cx .cx-brk::before{content:'';grid-column:1 / -1;grid-row:1;height:1px;background:var(--rule2);transform:translateY(-22px)}
 /* article */

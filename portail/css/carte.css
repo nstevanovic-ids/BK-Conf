@@ -18,7 +18,7 @@
   --ca-sea:#0b0f17;--ca-land:#171c28;--ca-landline:#262c3b;--ca-coast:#2c3448;
   --c0:#242b4a;--c1:#323e72;--c2:#46559e;--c3:#6878c8;--c4:#a3afee;--cn:#2a2e39;
   --ca-line:rgba(233,235,243,.14);--ca-line2:rgba(233,235,243,.07);--ca-paper:#1d2230;--ca-card:#161a24;
-  --ca-ink:#e9ebf3;--ca-ink2:#aab1c4;--ca-ink3:#7c849b;--ca-blue:#a3afee;--ca-red:#E0907F;--ca-gold:#DFCC68;
+  --ca-ink:#e9ebf3;--ca-ink2:#aab1c4;--ca-ink3:#959cb0;--ca-blue:#a3afee;--ca-red:#E0907F;--ca-gold:#DFCC68;
   --ca-edge:#0b0f17;--ca-halo:#0b0f17;--ca-labdk:#0b0f17;--ca-halodk:rgba(233,235,243,.7);
   --ca-hx:#1d2230;--ca-sh:0 1px 2px rgba(0,0,0,.3),0 14px 44px rgba(0,0,0,.5)}
 html.ca-on main#app{padding-bottom:0}

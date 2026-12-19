@@ -531,10 +531,10 @@
    "ist": "Avtonomni obštnosti",
    "sre": "Autonomne zajednice"
   },
-  "Autonomous communities within the states are listed on the <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold)\">Autonomous communities</a> page.": {
-   "sre": "Autonomne zajednice unutar država navedene su na stranici <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold)\">Autonomne zajednice</a>.",
-   "ist": "Avtonomnite obštnosti v dãržavite sa izbroeni na stranicata <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold)\">Avtonomni obštnosti</a>.",
-   "zap": "Avtonomne skupnosti v državah so navedene na strani <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold)\">Avtonomne skupnosti</a>."
+  "Autonomous communities within the states are listed on the <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold-ink)\">Autonomous communities</a> page.": {
+   "sre": "Autonomne zajednice unutar država navedene su na stranici <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold-ink)\">Autonomne zajednice</a>.",
+   "ist": "Avtonomnite obštnosti v dãržavite sa izbroeni na stranicata <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold-ink)\">Avtonomni obštnosti</a>.",
+   "zap": "Avtonomne skupnosti v državah so navedene na strani <a href=\"#/autonomy\" style=\"font-weight:600;color:var(--gold-ink)\">Avtonomne skupnosti</a>."
   },
   "Azure and or horizontal; on the chief, three crowned leopard heads, the historic arms of the Kingdom of Dalmatia, surmounted by the radiant sun of the Adriatic.": {
    "zap": "Vodoravno modro in zlato; v zgorñem delu tri kronane leopardje glave, zgodovinski grb Kraļestva Dalmacije, nad ñimi sijoče jadransko sonce.",
@@ -4666,10 +4666,10 @@
    "sre": "Uz smañeno kretañe krugovi se ne prevlače: izaberite krug, a zatim ga postavite klikom ili strelicama.",
    "ist": "Pri namaleno dviženie krãgovete ne se vlačat: izberete krãg i go postavete s štrakvane ili sãs strelkite."
   },
-  "within <a href=\"#/state/{0}\" style=\"color:var(--gold);font-weight:600\">{1}</a>": {
-   "sre": "u državi <a href=\"#/state/{0}\" style=\"color:var(--gold);font-weight:600\">{1}</a>",
-   "ist": "v ramkite na <a href=\"#/state/{0}\" style=\"color:var(--gold);font-weight:600\">{1}</a>",
-   "zap": "v državi <a href=\"#/state/{0}\" style=\"color:var(--gold);font-weight:600\">{1}</a>"
+  "within <a href=\"#/state/{0}\" style=\"color:var(--gold-ink);font-weight:600\">{1}</a>": {
+   "sre": "u državi <a href=\"#/state/{0}\" style=\"color:var(--gold-ink);font-weight:600\">{1}</a>",
+   "ist": "v ramkite na <a href=\"#/state/{0}\" style=\"color:var(--gold-ink);font-weight:600\">{1}</a>",
+   "zap": "v državi <a href=\"#/state/{0}\" style=\"color:var(--gold-ink);font-weight:600\">{1}</a>"
   },
   "Without consensus, a decision needs four councillors whose peoples hold a majority of enrolled citizens, or five councillors.": {
    "zap": "Brez soglasja so za odločitev potrebni glasovi štirih svetnikov, katerih narodi predstavļajo večino vpisanih državļanov, ali glasovi petih svetnikov.",
