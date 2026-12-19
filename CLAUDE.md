@@ -331,6 +331,13 @@ infrastructure numérique). Haute exigence de cohérence interne.
   Préchargement dès le `<head>` selon l'adresse (polices, socle, code, sommaire et titre du lecteur ;
   index de la carte, chiffres et code de la carte),
   bloc retiré du fichier unique ; `#app` vide réserve la hauteur de l'écran (pas de saut du pied de page)
+- Poids et robustesse (ADR 2026-12-19-poids-accueil.md) : image d'ouverture de l'accueil en priorité,
+  préchargée ; variantes tournantes sans `src`, demandées une à une par `armRot` au moment d'entrer en
+  scène, jamais en mouvement réduit ; liste des blasons publiés (`COA_HAS`) écrite au build, aucune
+  requête vers un blason absent
+- Contrastes (ADR 2026-12-19-contrastes.md) : texte au moins à 4,5:1 ; gris `--ink-3` #676c7c (sombre
+  #959cb0) ; texte en or sur fond clair en `--gold-ink` #8a6610, `--gold` réservé aux filets et aplats,
+  `--gold-pale` au texte sur fond sombre
 - Ne JAMAIS éditer les données à la main dans le HTML : éditer le JSON, puis rebuild
 
 ## Pipeline drapeaux
