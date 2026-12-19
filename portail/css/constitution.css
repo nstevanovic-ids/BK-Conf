@@ -165,11 +165,11 @@ html[lang="bg"] .cx .cx-cover h1,html[lang="sh-Cyrl"] .cx .cx-cover h1{line-heig
 .cx .cx-cell.cx-ok .cx-u,.cx .cx-cell.cx-on .cx-u{background:var(--hl);box-shadow:-.5em 0 0 var(--hl),.5em 0 0 var(--hl)}
 .cx .cx-cell.cx-ko .cx-u{color:var(--ink2)}
 .cx .cx-cell.cx-ko::before{content:'';position:absolute;left:-.62em;top:.5em;bottom:.6em;width:3px;background:var(--ko);border-radius:2px}
-.cx .cx-cell[data-mk]::after{content:attr(data-mk);display:table;margin:.1em 0 .7em;padding:.32em .6em;border-radius:3px;
+.cx .cx-cell>.cx-bd{display:table;margin:.1em 0 .7em;padding:.32em .6em;border-radius:3px;
   font:700 var(--fs-1)/1.2 var(--text);letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cx .cx-cell.cx-ok[data-mk]::after,.cx .cx-cell.cx-on[data-mk]::after{background:var(--ink);color:var(--paper)}
-.cx .cx-cell.cx-ko[data-mk]::after{color:var(--ko);box-shadow:inset 0 0 0 1.5px var(--ko)}
-.cx .cx-cell.cx-na[data-mk]::after{color:var(--ink3);box-shadow:inset 0 0 0 1px var(--rule2)}
+.cx .cx-cell.cx-ok>.cx-bd,.cx .cx-cell.cx-on>.cx-bd{background:var(--ink);color:var(--paper)}
+.cx .cx-cell.cx-ko>.cx-bd{color:var(--ko);box-shadow:inset 0 0 0 1.5px var(--ko)}
+.cx .cx-cell.cx-na>.cx-bd{color:var(--ink3);box-shadow:inset 0 0 0 1px var(--rule2)}
 .cx .cx-art.cx-arrive .cx-ah h3{animation:cx-arrive 1.6s ease-out}
 @keyframes cx-arrive{0%,35%{background:var(--hl);box-shadow:-.4em 0 0 var(--hl),.4em 0 0 var(--hl)}100%{background:transparent;box-shadow:none}}
 /* marge : renvois inverses, instruments */

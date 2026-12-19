@@ -19,7 +19,7 @@ var MARGES = (function () {
   const pname = k => sc(L(PEUPLES[k].en));
   const fmtNd = (n, d) => Number(n).toLocaleString(L_LOC[LANG] || 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
   const fmtP = (x, d = 1) => fmtNd(x * 100, d) + (LANG === 'en' ? '%' : ' %');
-  const sign = ok => ok ? '✓' : '✕';
+  const sign = ok => ico(ok ? 'ok' : 'ko');
   const as = (...keys) => `<p class="cx-as"><b>${t(L`Assumption`)}</b>${keys.map(k => t(L(assume(k)))).join(' ')}</p>`;
   /* renvoi vers la page des votes (#/votes), réglée sur la règle de l'instrument ; pour les délégations ou
      les conseillers, la composition montrée (chaque peuple pour ou contre, États et délégation compris) */
@@ -29,7 +29,7 @@ var MARGES = (function () {
     C.order.forEach(k => REGLES.setGroup(C, v, k, st[k] ? 'f' : 'a')); REGLES.setGroup(C, v, 'fed', 'f'); REGLES.setGroup(C, v, 'mun', 'f');
     return REGLES.typeById(type).slug + '/v-' + REGLES.encode(C, v).replace(/^vote-[a-z]+-/, '');
   };
-  const reset = () => `<button type="button" class="cx-rs" aria-label="${t(L`Back`)}"><span aria-hidden="true">↺</span></button>`;
+  const reset = () => `<button type="button" class="cx-rs" aria-label="${t(L`Back`)}">${ico('back')}</button>`;
   const stLine = c => { const s = byCode(c) || { n: c }; return `<a class="cx-sl" href="#/state/${c}" translate="no">${c}</a> <strong>${t(s.n)}</strong>`; };
 
   /* ---------------------------------------------------------------- marques sur le texte
@@ -40,7 +40,8 @@ var MARGES = (function () {
       const a = CORE.anc[key]; if (!a) return;
       document.querySelectorAll(`${scope(a[0])} .cx-cell[data-u="${a[1]}"]`).forEach(c => {
         c.classList.remove('cx-ok', 'cx-ko', 'cx-na', 'cx-on'); if (cls) c.classList.add('cx-' + cls);
-        if (mk) c.dataset.mk = mk; else delete c.dataset.mk;
+        c.querySelector(':scope > .cx-bd')?.remove(); delete c.dataset.mk;
+        if (mk) c.insertAdjacentHTML('beforeend', `<span class="cx-bd" translate="no">${mk}</span>`);
       });
     };
   }
@@ -53,7 +54,7 @@ var MARGES = (function () {
 
   /* ---------------------------------------------------------------- art. 110 et 111 : cinq sur sept, double clé */
   function switches(C, state) {
-    return `<div class="cx-legend" aria-hidden="true" translate="no">✕ ◂ ▸ ✓</div>
+    return `<div class="cx-legend" aria-hidden="true" translate="no">${ico('ko')} ${ico('left')} ${ico('right')} ${ico('ok')}</div>
   <div class="cx-rows">${C.order.map(k => `<button type="button" class="cx-sw" role="switch" aria-checked="${!!state[k]}" data-k="${k}">
     <span class="cx-kn"></span><span class="cx-nm">${esc(pname(k))}<i style="--w:${(C.reg[k] / C.regTotal * 100).toFixed(1)}%"></i></span>
     <span class="cx-pc">${fmtP(C.reg[k] / C.regTotal)}</span></button>`).join('')}</div>`;
@@ -90,7 +91,7 @@ var MARGES = (function () {
       ${switches(C, st)}${as('reg', 'exc')}${reset()}${vo(voCode(C, 'council', st))}`;
       // art. 111 al. 3 : consensus ; al. 4 : quatre et la majorité des inscrits, ou cinq ; al. 5 : trente jours
       mark('111.consensus', R.consensus ? 'ok' : 'ko', `7 / 7 ${sign(R.consensus)}`);
-      mark('111.quatre', R.consensus ? 'na' : R.adoptee ? 'ok' : 'ko', R.consensus ? '–' : `${R.n} + ${fmtP(R.part)} ${sign(R.quatre)} · ${R.n} ≥ 5 ${sign(R.cinq)}`);
+      mark('111.quatre', R.consensus ? 'na' : R.adoptee ? 'ok' : 'ko', R.consensus ? '·' : `${R.n} + ${fmtP(R.part)} ${sign(R.quatre)} · ${R.n} ≥ 5 ${sign(R.cinq)}`);
       mark('111.suspension', R.suspendue ? 'on' : 'na', `${R.contre} ≥ 3 ${sign(R.suspendue)}`);
     };
     wire(el, st, init, draw); draw();
@@ -198,7 +199,7 @@ var MARGES = (function () {
       const A = REGLES.alarme({ voix: st.v, jour: st.day }), K = REGLES.conciliation({ pour: st.com, membre: st.mem }), two = REGLES.kongresDeuxTiers(st.kg);
       const raised = A.levee, comp = raised && K.adopte;
       q('.cx-ih').innerHTML = `<div class="cx-big ${raised ? 'cx-ok' : 'cx-ko'}">${st.v} / 10<small translate="no">≥ ⅔ ${sign(A.voix)} · ${st.day} ≤ 30 ${sign(A.delai)}</small></div>
-      <div class="cx-big ${!raised ? '' : comp ? 'cx-ok' : two.ok ? 'cx-ok' : 'cx-ko'}">${!raised ? '–' : comp ? st.com + ' / 14' : st.kg + ' / 250'}<small translate="no">${!raised ? '' : comp ? '≥ 8 ' + sign(true) : '≥ 167 ' + sign(two.ok)}</small></div>`;
+      <div class="cx-big ${!raised ? '' : comp ? 'cx-ok' : two.ok ? 'cx-ok' : 'cx-ko'}">${!raised ? '·' : comp ? st.com + ' / 14' : st.kg + ' / 250'}<small translate="no">${!raised ? '' : comp ? '≥ 8 ' + sign(true) : '≥ 167 ' + sign(two.ok)}</small></div>`;
       q('#cxAlMem').textContent = pname(st.k);
       el.querySelectorAll('.cx-pk7 button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === st.k));
       for (const i of el.querySelectorAll('input[type=range]')) { const f = i.dataset.f; i.nextElementSibling.textContent = st[f];

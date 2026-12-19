@@ -229,7 +229,7 @@ var MAPX = (function () {
     <h1 class="ca-name">${esc(s.n)}</h1>
     <div class="ca-code"><span class="tag indigo" translate="no">${c}</span><span>${fed ? esc(chLab(s)) : gloss(pu.en, pu.name)}</span></div>
     <dl class="ca-figs">${kd(esc(modeName(m)), esc(valLab(v, m)), rk ? esc(L`Rank ${fmtN(rk[0])} of ${fmtN(rk[1])}`) : '')}
-      ${kd(esc(L`Municipalities`), nm != null ? fmtN(nm) : '—', esc(out))}</dl>
+      ${nm != null ? kd(esc(L`Municipalities`), fmtN(nm), esc(out)) : ''}</dl>
     <a class="ca-open" href="#/state/${c}">${L`Open state page`}<span aria-hidden="true">→</span></a>
     ${d ? `<h2>${L`Municipalities`}</h2><ul class="ca-list ca-mun" id="caMun">${munListHTML(c)}</ul>` : ''}`;
   }
@@ -690,7 +690,7 @@ var MAPX = (function () {
   };
   let RC = null;
   const ctxR = () => RC || (RC = REGLES.contexte(STATES, STATS, PEUPLES));
-  const sign = ok => `<span aria-hidden="true">${ok ? '✓' : '✕'}</span>`;
+  const sign = ok => ico(ok ? 'ok' : 'ko');
   const pctN = (x, d = 1) => (x * 100).toLocaleString(L_LOC[LANG] || 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }) + (LANG === 'en' ? '%' : ' %');
   const artHref = id => { const t = (typeof cIndex === 'function' && CORE) ? cIndex()[id] : null; return t ? `#/constitution/${t}/${id}` : '#/constitution'; };
   const layerHead = (art, name) => `<a class="ca-back" href="#/map">‹ ${esc(T('f_conf'))}</a>
@@ -739,8 +739,8 @@ var MAPX = (function () {
         <div>${pctN(R.part)}<small>&gt; 50 % ${sign(maj)} · ${L`Registered citizens`}</small></div></div>
       <div class="ca-tg" role="group" aria-label="${esc(L`Constituent peoples`)}">${C.order.map(k => `<button type="button" role="switch" data-k="${k}" aria-checked="${!!S110[k]}">
         ${esc(L(PEUPLES[k].en))} ${sign(S110[k])}<small>${pctN(C.reg[k] / C.regTotal)}</small></button>`).join('')}</div>
-      <div class="ca-vd ${R.cle ? 'ok' : 'ko'}" role="status"><b aria-hidden="true">${R.cle ? '✓' : '✕'}</b><div>${R.cle ? L`Adopted` : L`Not adopted`}</div></div>
-      <p class="ca-row"><button type="button" class="ca-rs" data-rs aria-label="${esc(L`Back`)}"><span aria-hidden="true">↺</span></button></p>`;
+      <div class="ca-vd ${R.cle ? 'ok' : 'ko'}" role="status"><b aria-hidden="true">${ico(R.cle ? 'ok' : 'ko')}</b><div>${R.cle ? L`Adopted` : L`Not adopted`}</div></div>
+      <p class="ca-row"><button type="button" class="ca-rs" data-rs aria-label="${esc(L`Back`)}">${ico('back')}</button></p>`;
     },
     act(e) {
       const b = e.target.closest('[data-k]');
@@ -753,8 +753,8 @@ var MAPX = (function () {
       for (const k of C.order) head[k] = STATES.filter(s => s.t === 'T' && s.p === k).sort((a, b) => (st(b.c).population || 0) - (st(a.c).population || 0))[0];
       return { cls: c => { const s = byCode(c); return s.t !== 'T' ? 'i-na' : S110[s.p] ? 'i-on' : 'i-off'; }, names: false,
         pick: c => { const s = byCode(c); if (s.t !== 'T') return false; S110[s.p] = S110[s.p] ? 0 : 1; return true; },
-        labels: () => C.order.map(k => ({ pt: CARTE.e[head[k].c].pt, v: [['ca-pk' + (S110[k] ? '' : ' off'), `${esc(sc(L(PEUPLES[k].en)))}<i>${S110[k] ? '✓' : '✕'}</i>`, 'c']] })),
-        tip: c => { const s = byCode(c); return `<b>${esc(sc(s.n))}<code translate="no">${c}</code></b><span>${s.t !== 'T' ? '—' : esc(sc(L(PEUPLES[s.p].en))) + ' · ' + pctN(C.reg[s.p] / C.regTotal)}</span>`; } };
+        labels: () => C.order.map(k => ({ pt: CARTE.e[head[k].c].pt, v: [['ca-pk' + (S110[k] ? '' : ' off'), `${esc(sc(L(PEUPLES[k].en)))}<i>${ico(S110[k] ? 'ok' : 'ko')}</i>`, 'c']] })),
+        tip: c => { const s = byCode(c); return `<b>${esc(sc(s.n))}<code translate="no">${c}</code></b>${s.t !== 'T' ? '' : `<span>${esc(sc(L(PEUPLES[s.p].en))) + ' · ' + pctN(C.reg[s.p] / C.regTotal)}</span>`}`; } };
     },
   };
 

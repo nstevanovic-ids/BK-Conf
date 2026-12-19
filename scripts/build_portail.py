@@ -256,7 +256,7 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
     # Embed the OFL font files (Arimo, Sofia Sans Extra Condensed) as base64 so the
     # single file is fully self-contained (font url(fonts/...) -> data URI).
     fonts_dir = PORTAIL / "fonts"
-    # Toutes les faces du gabarit : Arimo romain et italique, Sofia, signes (symboles, flèches).
+    # Toutes les faces du gabarit : Arimo romain et italique, Sofia.
     woffs = sorted(set(re.findall(r"url\('fonts/([\w.-]+\.woff2)'\) format\('woff2'\)", src)))
     for need in ("arimo.woff2", "sofia-sans-extra-condensed.woff2"):
         if need not in woffs:
@@ -384,6 +384,27 @@ def build_share(tpl: str) -> int:
     return 0
 
 
+# Aucun cadratin (—) dans un texte public (ADR 2026-12-19-tirets-et-signes.md) : ni dans les données
+# publiées, ni dans les chaînes du gabarit et du code de page (commentaires exceptés). Le demi-cadratin (–)
+# reste aux intervalles, aux scores et aux noms de routes.
+def check_tirets() -> int:
+    bad = []
+    files = [DATA / f for f in DATA_FILES] + [fp for d in DATA_DIRS for fp in sorted((DATA / d).rglob("*.json"))]
+    for fp in files:
+        n = fp.read_text(encoding="utf-8").count("\u2014")
+        if n:
+            bad.append(f"{fp.relative_to(ROOT)} ({n})")
+    for fp in [TEMPLATE] + sorted((PORTAIL / "js").glob("*.js")):
+        s = re.sub(r"/\*.*?\*/|<!--.*?-->", "", fp.read_text(encoding="utf-8"), flags=re.S)
+        n = re.sub(r"(?m)^\s*//.*$", "", s).count("\u2014")
+        if n:
+            bad.append(f"{fp.relative_to(ROOT)} ({n})")
+    if bad:
+        print("Cadratin (—) dans un texte public :", ", ".join(bad), file=sys.stderr)
+        return 1
+    return 0
+
+
 def build_linked() -> int:
     """_site/ : gabarit, données de la liste blanche, fichiers, export du fichier unique."""
     tpl = TEMPLATE.read_text(encoding="utf-8")
@@ -400,6 +421,8 @@ def build_linked() -> int:
     missing += [f for f in ROOT_FILES if not (PORTAIL / f).exists()]
     if missing:
         print("Fichiers manquants :", ", ".join(missing), file=sys.stderr)
+        return 1
+    if check_tirets():
         return 1
 
     if SITE.exists():
@@ -446,6 +469,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--inline", action="store_true", help="fichier unique à la racine du dépôt")
     args = ap.parse_args()
+    if args.inline and check_tirets():
+        return 1
     return build_inline() if args.inline else build_linked()
 
 

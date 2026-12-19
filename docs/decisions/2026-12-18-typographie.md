@@ -4,6 +4,8 @@
 Accepté le 2026-12-18 par l'auteur (« go pour la typo »), après l'audit du portail (axe
 « Typographie et polices », 11/20). Amende l'ADR 2026-10-23-typographie.md, dont les deux familles
 restent : Arimo pour le texte, Sofia Sans Extra Condensed pour les titres.
+Point 4 remplacé le 2026-12-19 par l'ADR 2026-12-19-tirets-et-signes.md : les signes sont dessinés en
+SVG, les polices de signes retirées.
 
 ## Constats de l'audit
 - 42 tailles distinctes en Arimo et 39 en Sofia sur 24 pages, dont 29 entre 10 et 16 px : chaque

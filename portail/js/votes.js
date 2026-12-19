@@ -23,7 +23,8 @@ var VOTES = (function () {
   const D3F = ['vendor/d3-dispatch.min.js', 'vendor/d3-quadtree.min.js', 'vendor/d3-timer.min.js', 'vendor/d3-force.min.js'];
   const O3 = ['f', 'x', 'a'];                          // colonnes : pour, abstention, contre
   const NEXT = { f: 'a', a: 'x', x: 'f' };
-  const MARK = { pass: '✓', fail: '✕', hold: '‖', wait: '…' };
+  // signe du verdict ; ico() du gabarit est lu à l'appel (le fichier unique charge ce code avant le gabarit)
+  const MARK = v => ({ pass: ico('ok'), fail: ico('ko'), hold: '‖', wait: '…' })[v];
   const PAGE = N('Votes and majorities');
   const LEAD = N('Place the States, the national delegations and the councillors, and see which majority the Constitution requires: each threshold cites its article, and every assumption is stated.');
   const RM = N('With reduced motion, the discs are not dragged: select one, then place it by clicking or with the arrow keys.');
@@ -594,20 +595,20 @@ var VOTES = (function () {
   function gaugeSet(el, g, on) {                         // mise à jour en place : rien n'est reconstruit
     const live = on && g.when !== false;
     el.dataset.ok = live ? (g.ok ? 1 : 0) : ''; el.classList.toggle('vo-wait', !live);
-    el.querySelector('.vo-g-st i').textContent = live ? (g.ok ? '✓' : g.soft ? '–' : '✕') : '';
+    el.querySelector('.vo-g-st i').innerHTML = live ? ico(g.ok ? 'ok' : g.soft ? 'na' : 'ko') : '';
     el.querySelector('.vo-g-st .vo-vh').textContent = live ? (g.ok ? L`Met` : L`Not met`) : '';
     const bar = el.querySelector('.vo-g-bar');
     const W = (f, a, t) => { if (!bar) return; bar.children[0].style.width = (live ? f : 0) + '%'; bar.children[1].style.width = (live ? a : 0) + '%'; bar.children[2].style.left = t + '%'; };
     if (g.kind === 'bar') {
       const fmt = g.unit === 'inhabitants' ? fmtM : fmtN, need = g.need == null ? (g.f + g.a) / 2 : g.need;
       W(g.f / g.total * 100, g.a / g.total * 100, live ? need / g.total * 100 : 50);
-      setR(el, 'f', live ? fmt(g.f) : '–'); setR(el, 'x', live ? fmt(g.x) : '–'); setR(el, 'a', live ? fmt(g.a) : '–');
+      setR(el, 'f', live ? fmt(g.f) : '·'); setR(el, 'x', live ? fmt(g.x) : '·'); setR(el, 'a', live ? fmt(g.a) : '·');
       setR(el, 'need', live ? (g.need == null ? '> ' + fmt((g.f + g.a) / 2) : '≥ ' + fmt(g.need)) : '');
     } else if (g.kind === 'count' && g.list) {
       el.querySelectorAll('.vo-chip').forEach((c, i) => { c.dataset.on = live && g.list[i].on ? 1 : 0; if (live && g.list[i].off) c.dataset.off = 1; else delete c.dataset.off; });
-      setR(el, 'v', live ? String(g.value) : '–');
-    } else if (g.kind === 'count') { W(g.value / g.total * 100, 0, g.need / g.total * 100); setR(el, 'v', live ? String(g.value) : '–'); }
-    else if (g.kind === 'share') { W(g.value * 100, 0, 50); setR(el, 'v', live ? pct(g.value) : '–');
+      setR(el, 'v', live ? String(g.value) : '·');
+    } else if (g.kind === 'count') { W(g.value / g.total * 100, 0, g.need / g.total * 100); setR(el, 'v', live ? String(g.value) : '·'); }
+    else if (g.kind === 'share') { W(g.value * 100, 0, 50); setR(el, 'v', live ? pct(g.value) : '·');
       setR(el, 'x', live && g.topP ? `${g.top} / ${g.n} · ${L(PEUPLES[g.topP].en)}` : ''); }
     else if (g.kind === 'alarm') el.querySelectorAll('.vo-chip').forEach((c, i) => { c.dataset.al = live && g.list[i].on ? 1 : 0; c.lastElementChild.textContent = live ? g.list[i].n + '/10' : ''; });
   }
@@ -630,7 +631,7 @@ var VOTES = (function () {
       if (cyrOn()) cyrApply(panelEl);
     }
     const done = st.done, v = done ? E.verdict : 'wait', pv = $('voPv');
-    pv.dataset.v = v; pv.querySelector('.vo-pv-m').textContent = MARK[v];
+    pv.dataset.v = v; pv.querySelector('.vo-pv-m').innerHTML = MARK(v);
     const word = pv.querySelector('strong'), w = verdictWord(t, v);
     if (word.dataset.w !== v + key) { word.dataset.w = v + key; word.textContent = w; if (cyrOn()) cyrApply(word); }
     const line = panelEl.querySelector('.vo-pv-l'), lk = done && E.line ? E.line.k : '';
@@ -640,7 +641,7 @@ var VOTES = (function () {
     const ps = panelEl.querySelector('.vo-pstep');
     if (play) {
       const groups = t.steps, i = play.i, gs = i >= 1 && i <= groups.length ? groups[i - 1].map(id => E.gauges.find(g => g.id === id)).filter(g => g && g.when !== false) : [];
-      const cap = i === 0 ? '' : i > groups.length ? `<span aria-hidden="true">${MARK[E.verdict]}</span> ${esc(verdictWord(t, E.verdict))}` : gs.map(g => `<span aria-hidden="true">${g.ok ? '✓' : g.soft ? '–' : '✕'}</span><span class="vo-vh">${esc(g.ok ? L`Met` : L`Not met`)} :</span> ${esc(orgOf(g))} <span>${reqText(g)}</span>`).join(' · ');
+      const cap = i === 0 ? '' : i > groups.length ? `<span aria-hidden="true">${MARK(E.verdict)}</span> ${esc(verdictWord(t, E.verdict))}` : gs.map(g => `<span aria-hidden="true">${ico(g.ok ? 'ok' : g.soft ? 'na' : 'ko')}</span><span class="vo-vh">${esc(g.ok ? L`Met` : L`Not met`)} :</span> ${esc(orgOf(g))} <span>${reqText(g)}</span>`).join(' · ');
       ps.hidden = false;
       ps.innerHTML = `<span class="vo-ps-n">${esc(L('Step {0} of {1}', Math.max(1, i), play.n))}</span><span class="vo-ps-c">${cap}</span>
       <span class="vo-ps-b"><button type="button" data-stp="-1"${i <= 1 ? ' disabled' : ''}>← ${esc(L`Previous`)}</button><button type="button" data-stp="1"${i >= play.n ? ' disabled' : ''}>${esc(L`Next`)} →</button></span>`;
