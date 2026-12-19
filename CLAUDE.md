@@ -265,7 +265,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   (`data-vt="ca"`), arrivée depuis une autre page déjà cadrée, sans vol ; dans `#/votes`, pas de
   glissement entre ses adresses : les disques rejoignent leur camp ou la place de leur État (d3-force),
   sièges du Veće en éléments partagés (`data-vt="vo"`), cas joués pas à pas, arrivée composée sans
-  mouvement ; en mouvement réduit, grille stable et fondu de 140 ms, glisser désactivé et dit
+  mouvement ; en mouvement réduit, grille stable et fondu de 140 ms, glisser désactivé et dit ; le lion et le nom
+  de l'en-tête ramènent à l'accueil (en haut de page si l'on y est déjà) : au clic, le lion se dresse sur le
+  soleil d'or à 36 rais (0,7 s ; soleil seul en fondu en mouvement réduit), ADR 2026-12-19-lion-accueil.md
 - En-tête mobile (≤ 760 px de large ou ≤ 520 px de haut) : une barre de 56 px (emblème,
   nom, loupe, burger) ; navigation, langues, Register et thème dans le menu plein écran
 - Interface dans les trois standards : `portail/data/i18n.json` (en, zap, sre, ist) ; phase 1 :
