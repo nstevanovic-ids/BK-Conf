@@ -64,7 +64,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   textiles bordant la bande blanche (constitution art. 7 bis)
 - Soleil à 7 rais réservé au sceau (distinct du soleil à 36 rais du drapeau d'État)
 - Devise confédérale : **Naš dom** (Notre maison / Our home), identique dans les trois
-  standards ; cf. ADR docs/decisions/2026-10-15-devise-nas-dom.md
+  standards ; cf. ADR docs/decisions/2026-10-15-devise-nas-dom.md ; jamais de glose dans les trois
+  standards (ni « Geslo Konfederacije » ni traduction), « Our home » en anglais seulement
+  (ADR 2026-12-19-devise-sans-glose.md)
 - Couleurs : #99402F gueules · #374078 azur · #FFFFFF argent · #DFCC68 or
 - INTERDIT : étoile/mullet à 5 branches (associations SFRJ petokraka proscrites)
 

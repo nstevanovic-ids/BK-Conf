@@ -1820,7 +1820,7 @@ function vHome(){
       <p class="lead">${L`A confederation of fifty-two states and seven constituent South Slavic
       peoples, united in a Balkan union founded on the equality of states and on direct
       democracy.`}</p>
-      <div class="motto">${L`“Naš dom” · Our home.`}</div>
+      <div class="motto">${LANG==='en'?'“Naš dom” · Our home.':'„Naš dom“'}</div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#/states">${L`Explore the states`}
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
@@ -1946,7 +1946,7 @@ function vHome(){
       <svg class="crest" viewBox="0 0 100 100" id="homeCrest"
         style="width:76px;height:76px;margin:0 auto 12px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.4))"></svg>
       <div class="band-q" style="margin:0 auto;max-width:26ch">Naš dom.</div>
-      <p class="band-sub" style="margin:14px auto 0">${L`Our home.`}</p>
+      ${LANG==='en'?'<p class="band-sub" style="margin:14px auto 0">Our home.</p>':''}
     </div>
   </section>`;
 }
