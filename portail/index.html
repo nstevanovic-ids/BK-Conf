@@ -4579,7 +4579,8 @@ const SB_PAGES=[
  [N('Verify a card'),N('Check the status of a citizen card'),'#/verify'],
  [N('Dashboard'),N('Confederal indicators'),'#/dashboard'],
 ];
-function fmtN(n){return Number(n).toLocaleString(L_LOC[LANG]||'en-GB');}
+const _NF={};   // un formateur par langue, créé une fois (toLocaleString en recrée un à chaque appel)
+function fmtN(n){const l=L_LOC[LANG]||'en-GB';return (_NF[l]||(_NF[l]=new Intl.NumberFormat(l))).format(Number(n));}
 /* Signes de l'interface en SVG au trait (ADR 2026-12-19-tirets-et-signes.md) : ok ✓, ko ✕, na –, back ↺,
    down ▾, left ◂, right ▸, diamond ◇. Déclaration de fonction : utilisable avant sa ligne (VSTAT, LAW_MARK). */
 function ico(k,cls){
