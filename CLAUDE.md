@@ -246,7 +246,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   gabarit), aucune police de signes ; champs et `kbd` dans la police du site (ADR 2026-12-18-typographie.md
   et 2026-12-19-tirets-et-signes.md)
 - Tirets : aucun cadratin (—) dans un texte public, Constitution et traductions comprises ; demi-cadratin
-  (–) réservé aux intervalles, aux scores et aux noms de routes ; puce « • », valeur en attente « · » ;
+  (–) réservé aux intervalles de dates ou de nombres, aux scores et aux noms de routes (intervalle d'articles en
+  toutes lettres : « Art. 1 to 7 bis ») ; puce « • », valeur en attente « · » ; dans le lecteur, Sofia aux titres
+  et aux chiffres seulement ;
   `build_portail.py` refuse un cadratin (ADR 2026-12-19-tirets-et-signes.md)
 - Transitions : un seul glissement, 620 ms, sans fondu, en-tête immobile ; vertical entre
   les sections de la navigation, horizontal entre les pages d'une même section (fiches

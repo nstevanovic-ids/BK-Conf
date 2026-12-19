@@ -78,6 +78,8 @@ var CX = (function () {
     root.querySelectorAll('[data-ua]').forEach(e => e.setAttribute('aria-label', sc(e.dataset.ua)));
   }
   const artNum = id => id.replace('art-', '').replace(/(\d+)([a-z]+)/, '$1 $2');
+  // intervalle d'articles en toutes lettres, sans tiret (ADR 2026-12-19-tirets-et-signes.md)
+  const TO = { en: 'to', zap: 'do', sre: 'do', ist: 'do', fr: 'à' };
   const titleOf = aid => CORE.toc.find(t => t.a.includes(aid.replace('art-', '')));
   const ORDER = () => S.order || (S.order = CORE.toc.flatMap(t => t.a.map(a => 'art-' + a)));
   const li = l => LANGS.indexOf(l);
@@ -254,7 +256,7 @@ var CX = (function () {
     ${c.toc.map(tt => { const [rn, sfx] = tt.num.split(' '); return `<div class="cx-trow">
       <a class="cx-rn" href="${hashFor(tt.id)}" translate="no"${ua(lab('title', tt.num, LANG))}>${rn}${sfx ? `<small>${sfx}</small>` : ''}</a>
       <div><a class="cx-tn cxl" ${cl} href="${hashFor(tt.id)}">${esc(tt.name[i])}</a>
-        <div class="cx-rg">${ui(lab('art', artNum('art-' + tt.a[0]), LANG))} – <span translate="no">${esc(artNum('art-' + tt.a[tt.a.length - 1]))}</span> · ${ui(L`${fmtN(tt.a.length)} articles`)}</div></div>
+        <div class="cx-rg">${ui(lab('art', artNum('art-' + tt.a[0]), LANG) + ' ' + TO[LANG])} <span translate="no">${esc(artNum('art-' + tt.a[tt.a.length - 1]))}</span> · ${ui(L`${fmtN(tt.a.length)} articles`)}</div></div>
       <div class="cx-ticks">${tt.a.map(a => `<a href="${hashFor('art-' + a)}" data-pv tabindex="-1" class="${/[a-z]/.test(a) ? 'cx-b' : ''}${pos === 'art-' + a ? ' cx-here' : ''}"${ua(lab('art', artNum('art-' + a), LANG))}></a>`).join('')}</div>
     </div>`; }).join('')}
   </section></div>`;
@@ -585,7 +587,7 @@ var CX = (function () {
       h = `<div class="cx-k">${esc(cv(lab('article', e[0], l)))}</div><h4>${esc(cv(e[1]))}</h4><p>${esc(cv(e[2]))}</p>`;
     } else if ((m = /^#\/constitution\/(title-[0-9a-z]+)/.exec(href))) {
       const tt = CORE.toc.find(x => x.id === m[1]); if (!tt) return;
-      h = `<div class="cx-k">${esc(cv(lab('title', tt.num, l)))}</div><h4>${esc(cv(tt.name[li(l)]))}</h4><p>${esc(cv(lab('art', artNum('art-' + tt.a[0]), l)))} – ${esc(artNum('art-' + tt.a[tt.a.length - 1]))}</p>`;
+      h = `<div class="cx-k">${esc(cv(lab('title', tt.num, l)))}</div><h4>${esc(cv(tt.name[li(l)]))}</h4><p>${esc(cv(lab('art', artNum('art-' + tt.a[0]), l) + ' ' + TO[l]))} ${esc(artNum('art-' + tt.a[tt.a.length - 1]))}</p>`;
     } else if ((m = /^#\/state\/([A-Z]{2}-\d{2})/.exec(href))) {
       const s = byCode(m[1]); if (!s) return;
       const type = { T: N('Territorial state'), F: N('Confederal territory'), M: N('Confederal autonomous municipality') }[s.t];

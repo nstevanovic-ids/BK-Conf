@@ -80,19 +80,21 @@ html[lang="sh-Cyrl"] .cx [lang]:not([lang="sh-Cyrl"]){font-feature-settings:norm
   letter-spacing:-.005em;max-width:9em;margin:.18em 0 .3em;text-wrap:balance}
 html[lang="bg"] .cx .cx-cover h1,html[lang="sh-Cyrl"] .cx .cx-cover h1{line-height:.96}
 .cx .cx-cover .cx-lead{max-width:40rem;color:var(--ink2);font-size:var(--fs-4);line-height:1.6}
-.cx .cx-cover .cx-motto{display:block;font:800 var(--fs-7)/1 var(--disp);color:var(--hot);letter-spacing:.03em;margin-top:22px}
+.cx .cx-cover .cx-motto{display:block;font:700 var(--fs-5)/1.4 var(--text);color:var(--hot);margin-top:22px}
 .cx .cx-cover .cx-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .cx .cx-pre{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,34rem) minmax(0,1fr);gap:0 clamp(18px,3vw,48px);
   padding:clamp(40px,8vh,96px) 0;scroll-margin-top:calc(var(--top) + var(--bar) + 20px)}
-.cx .cx-pre h2{font-size:var(--fs-7);text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding-top:.35em}
+/* intitulés de section comme les autres surtitres du portail : Arimo, capitales espacées ; Sofia reste aux titres et aux chiffres */
+.cx .cx-pre h2,.cx .cx-toc h2{font:700 var(--fs-1)/1.2 var(--text);text-transform:uppercase;letter-spacing:.14em;color:var(--ink3)}
+.cx .cx-pre h2{padding-top:.5em}
 .cx .cx-pre .cx-pp{font-size:var(--fs-6);line-height:1.62;margin-bottom:1.05em;text-wrap:pretty}
-.cx .cx-pre .cx-pp:first-child{font:700 clamp(1.9rem,4.2vw,2.9rem)/1.04 var(--disp);margin-bottom:.7em;text-wrap:balance}
+.cx .cx-pre .cx-pp:first-child{font-weight:700;text-wrap:balance}
 .cx .cx-pre .cx-pp.cx-last{font-weight:700}
-.cx .cx-pre .cx-mot{font:800 clamp(2.2rem,5vw,3.4rem)/1 var(--disp);color:var(--hot);margin-top:.9em}
+.cx .cx-pre .cx-mot{font:700 var(--fs-6)/1.4 var(--text);color:var(--hot);margin-top:.9em}
 @media (max-width:1000px){.cx .cx-pre{grid-template-columns:minmax(0,1fr)}.cx .cx-pre h2{margin-bottom:18px}}
 /* la table des onze titres, un trait par article */
 .cx .cx-toc{border-top:2px solid var(--ink);margin-bottom:clamp(48px,9vh,110px)}
-.cx .cx-toc h2{font-size:var(--fs-7);text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:18px 0 6px}
+.cx .cx-toc h2{padding:18px 0 6px}
 .cx .cx-trow{display:grid;grid-template-columns:clamp(5.2rem,13vw,11rem) minmax(0,1fr) minmax(0,24rem);gap:0 clamp(14px,2.4vw,36px);
   align-items:end;padding:clamp(14px,2.2vw,26px) 0;border-bottom:1px solid var(--rule);position:relative}
 .cx .cx-trow .cx-rn{font:800 clamp(3.6rem,9vw,7.6rem)/.8 var(--disp);letter-spacing:-.01em;color:var(--ink);text-decoration:none;

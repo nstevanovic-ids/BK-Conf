@@ -30,7 +30,7 @@ par l'audit du 18 décembre (axe « Rédaction : tirets », 12/20). Remplace le 
      de la Constitution retrouvent leur verbe (« tozi v Sarajevo se oboznačava kato KPSI-S », « a BK-95
      oboznačava… »).
    L'annexe de transition du texte français de travail (hors lecteur) garde ses cadratins.
-2. **Demi-cadratin (–)** réservé aux intervalles (« Art. 1 – 7 bis », « 1804–1813 »), aux scores et aux
+2. **Demi-cadratin (–)** réservé aux intervalles de dates ou de nombres (« 1804–1813 »), aux scores et aux
    noms de routes. Puce des listes de la Constitution : « • ». Valeur en attente : « · », comme les
    données en attente des fiches d'États. Case sans objet : ligne omise (communes d'une ville-État) ou
    champ vide (narodnost non déclarée sur la carte citoyenne).
@@ -42,7 +42,12 @@ par l'audit du 18 décembre (axe « Rédaction : tirets », 12/20). Remplace le 
    La coche des étapes de l'inscription est une image CSS. Les polices de signes sont retirées
    (`symboles.woff2`, `fleches.woff2`, `OFL-Noto.txt`) : le portail n'affiche plus que Arimo et
    Sofia Sans Extra Condensed.
-5. Les étiquettes d'état sous les alinéas du lecteur (« 5 / 7 ✓ ») sont un élément `.cx-bd` et non
+5. **Module Constitution** : un intervalle d'articles s'écrit en toutes lettres (« Art. 1 to 7 bis »,
+   « do » en zapadni, središñi et istočni, « à » en français), sans demi-cadratin. Sofia Sans Extra
+   Condensed y reste aux titres (couverture, titres, articles) et aux chiffres ; la devise, la première
+   phrase du préambule et les intitulés « Preamble » et « Titles » passent en Arimo, comme sur le reste du
+   portail. Deux demi-cadratins employés comme tiret dans le texte istočni deviennent des virgules.
+6. Les étiquettes d'état sous les alinéas du lecteur (« 5 / 7 ✓ ») sont un élément `.cx-bd` et non
    plus un `::after` lu dans `data-mk`, pour porter ces signes.
 
 ## Conséquences
