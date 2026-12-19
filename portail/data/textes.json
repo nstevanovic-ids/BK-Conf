@@ -477,9 +477,9 @@
    "ist": "Taka, kakto šte bãdat izpisani na kartata vi. Imenata, napisani na kirilica, se transkribirat v edinnata latinska azbuka; imenata na latinica se zapazvat točno kakto sa vãvedeni."
   },
   "As the child's parent or legal guardian (by filiation or adoption), I declare that he becomes a citizen of the Balkan Confederation (Art. 37, 38). I may amend or withdraw this declaration at any time.": {
-   "zap": "Kot starš ali zakoniti skrbnik otroka (po poreklu ali s posvojitvijo) izjavļam, da otrok postane državļan Balkanske konfederacije (čl. 37, 38). To izjavo lahko kadar koli spremenim ali prekličem.",
-   "sre": "Kao roditeļ ili zakonski starateļ děteta (po porěklu ili usvojeñu) izjavļujem da ono postaje državļanin Balkanske konfederacije (čl. 37, 38). Ovu izjavu mogu izměniti ili povući u svako doba.",
-   "ist": "Kato roditel ili zakonen nastojnik na deteto (po proizhod ili osinovjavane) deklariram, če to stava graždanin na Balkanskata konfederacija (čl. 37, 38). Moga da promeña ili ottegļa tazi deklaracija po vsjako vreme."
+   "zap": "Kot starš ali zakoniti skrbnik otroka (po poreklu ali s posvojitvijo) izjavļam, da otrok postane državļan Balkanske Konfederacije (čl. 37, 38). To izjavo lahko kadar koli spremenim ali prekličem.",
+   "sre": "Kao roditeļ ili zakonski starateļ děteta (po porěklu ili usvojeñu) izjavļujem da ono postaje državļanin Balkanske Konfederacije (čl. 37, 38). Ovu izjavu mogu izměniti ili povući u svako doba.",
+   "ist": "Kato roditel ili zakonen nastojnik na deteto (po proizhod ili osinovjavane) deklariram, če to stava graždanin na Balkanskata Konfederacija (čl. 37, 38). Moga da promeña ili ottegļa tazi deklaracija po vsjako vreme."
   },
   "Assembly / institution / ceremony": {
    "zap": "Skupščina / institucija / slovesnost",
@@ -897,9 +897,9 @@
    "zap": "Civilna zastava"
   },
   "Civil flag of the Balkan Confederation": {
-   "sre": "Građanska zastava Balkanske konfederacije",
-   "ist": "Graždansko zname na Balkanskata konfederacija",
-   "zap": "Civilna zastava Balkanske konfederacije"
+   "sre": "Građanska zastava Balkanske Konfederacije",
+   "ist": "Graždansko zname na Balkanskata Konfederacija",
+   "zap": "Civilna zastava Balkanske Konfederacije"
   },
   "Civil flag of the Confederation under direct confederal jurisdiction, dashed border marks the autonomous municipal status.": {
    "zap": "Civilna zastava Konfederacije za občino pod neposredno konfederalno jurisdikcijo; črtkana obroba označuje status avtonomne občine.",
@@ -922,9 +922,9 @@
    "zap": "Grb"
   },
   "Coat of arms of the Balkan Confederation": {
-   "sre": "Grb Balkanske konfederacije",
-   "ist": "Gerb na Balkanskata konfederacija",
-   "zap": "Grb Balkanske konfederacije"
+   "sre": "Grb Balkanske Konfederacije",
+   "ist": "Gerb na Balkanskata Konfederacija",
+   "zap": "Grb Balkanske Konfederacije"
   },
   "Coat of arms of {0}": {
    "zap": "Grb: {0}",
@@ -1177,9 +1177,9 @@
    "zap": "Soglasje zavrñeno"
   },
   "Consolidated Constitution of the Balkan Confederation, v4": {
-   "sre": "Objediñeni tekst Ustava Balkanske konfederacije, v4",
-   "ist": "Konsolidiran tekst na Konstitucijata na Balkanskata konfederacija, v4",
-   "zap": "Prečiščeno besedilo Ustave Balkanske konfederacije, v4"
+   "sre": "Objediñeni tekst Ustava Balkanske Konfederacije, v4",
+   "ist": "Konsolidiran tekst na Konstitucijata na Balkanskata Konfederacija, v4",
+   "zap": "Prečiščeno besedilo Ustave Balkanske Konfederacije, v4"
   },
   "Consolidated draft of the Confederal Constitution, v2": {
    "sre": "Objediñeni nacrt Ustava Konfederacije, v2",
@@ -1232,9 +1232,9 @@
    "sre": "Ustav"
   },
   "Constitution of the Balkan Confederation, v4.1: full text": {
-   "sre": "Ustav Balkanske konfederacije, v4.1: potpuni tekst",
-   "ist": "Konstitucija na Balkanskata konfederacija, v4.1: pãlen tekst",
-   "zap": "Ustava Balkanske konfederacije, v4.1: celotno besedilo"
+   "sre": "Ustav Balkanske Konfederacije, v4.1: potpuni tekst",
+   "ist": "Konstitucija na Balkanskata Konfederacija, v4.1: pãlen tekst",
+   "zap": "Ustava Balkanske Konfederacije, v4.1: celotno besedilo"
   },
   "Constitution v4.12: the Bulgarian States redrawn": {
    "zap": "Ustava v4.12: nove meje bolgarskih držav",
@@ -2117,9 +2117,9 @@
    "ist": "Davam sãglasie tezi danni da bãdat obrabotvani ot konfederalnija registãr za posočenite po-dolu celi."
   },
   "I declare that I join the Balkan Confederation of my own free will and that the information above is accurate.": {
-   "zap": "Izjavļam, da se Balkanski konfederaciji pridružujem po svoji svobodni voļi in da so zgorñi podatki točni.",
-   "sre": "Izjavļujem da Balkanskoj konfederaciji pristupam po svojoj slobodnoj voļi i da su gore navedeni podaci tačni.",
-   "ist": "Deklariram, če se prisãediñavam kãm Balkanskata konfederacija po svoja svobodna voļa i če posočenite po-gore danni sa verni."
+   "zap": "Izjavļam, da se Balkanski Konfederaciji pridružujem po svoji svobodni voļi in da so zgorñi podatki točni.",
+   "sre": "Izjavļujem da Balkanskoj Konfederaciji pristupam po svojoj slobodnoj voļi i da su gore navedeni podaci tačni.",
+   "ist": "Deklariram, če se prisãediñavam kãm Balkanskata Konfederacija po svoja svobodna voļa i če posočenite po-gore danni sa verni."
   },
   "I explicitly consent to the recording of my enrolment in {0}.": {
    "zap": "Izrecno privolim, da se zabeleži moj vpis v {0}.",
@@ -3732,9 +3732,9 @@
    "zap": "Državna zastava"
   },
   "State flag of the Balkan Confederation": {
-   "sre": "Državna zastava Balkanske konfederacije",
-   "ist": "Dãržavno zname na Balkanskata konfederacija",
-   "zap": "Državna zastava Balkanske konfederacije"
+   "sre": "Državna zastava Balkanske Konfederacije",
+   "ist": "Dãržavno zname na Balkanskata Konfederacija",
+   "zap": "Državna zastava Balkanske Konfederacije"
   },
   "State not found.": {
    "zap": "Države ni mogoče najti.",
@@ -3902,9 +3902,9 @@
    "sre": "Oružane snage i Konfederalna Žandarmerija, čija Granična Straža čuva spoļne granice, kao i civilna zaštita."
   },
   "The Balkan Confederation is a house one enters by choice and remains in by consent. Confederal citizenship is declarative: it is requested online in five steps and takes effect when the citizen card is issued (Art. 37). It opens the right to take part in confederal consultations and votes.": {
-   "zap": "Balkanska konfederacija je dom, v katerega se vstopa po izbiri in v katerem se ostaja s soglasjem. Konfederalno državļanstvo je deklarativno: zañ se zaprosi po spletu v petih korakih, veļati pa začne z izdajo državļanske izkaznice (čl. 37). Daje pravico do sodelovaña v konfederalnih posvetovañih in glasovañih.",
-   "sre": "Balkanska konfederacija je dom u koji se ulazi po izboru i u kojem se ostaje po pristanku. Konfederalno državļanstvo je deklarativno: traži se preko interneta u pet koraka i počiñe važiti izdavañem državļanske karte (čl. 37). Ono daje pravo na participaciju u konfederalnim konsultacijama i glasañima.",
-   "ist": "Balkanskata konfederacija e dom, v kojto se vliza po izbor i v kojto se ostava po sãglasie. Konfederalnoto graždanstvo e deklarativno: zajavjava se onlajn v pet stãpki i poražda dejstvie s izdavaneto na graždanskata karta (čl. 37). To dava pravo na učastie v konfederalnite dopitvanija i glasuvanija."
+   "zap": "Balkanska Konfederacija je dom, v katerega se vstopa po izbiri in v katerem se ostaja s soglasjem. Konfederalno državļanstvo je deklarativno: zañ se zaprosi po spletu v petih korakih, veļati pa začne z izdajo državļanske izkaznice (čl. 37). Daje pravico do sodelovaña v konfederalnih posvetovañih in glasovañih.",
+   "sre": "Balkanska Konfederacija je dom u koji se ulazi po izboru i u kojem se ostaje po pristanku. Konfederalno državļanstvo je deklarativno: traži se preko interneta u pet koraka i počiñe važiti izdavañem državļanske karte (čl. 37). Ono daje pravo na participaciju u konfederalnim konsultacijama i glasañima.",
+   "ist": "Balkanskata Konfederacija e dom, v kojto se vliza po izbor i v kojto se ostava po sãglasie. Konfederalnoto graždanstvo e deklarativno: zajavjava se onlajn v pet stãpki i poražda dejstvie s izdavaneto na graždanskata karta (čl. 37). To dava pravo na učastie v konfederalnite dopitvanija i glasuvanija."
   },
   "The Balkan Education Area, school mobility and the common history core, universities, research, sport and the confederal heritage; culture remains with the States.": {
    "zap": "Balkanski izobraževalni prostor, šolska mobilnost in skupno jedro zgodovine, univerze, raziskave, šport in konfederalna dediščina; kultura ostaja v pristojnosti držav.",

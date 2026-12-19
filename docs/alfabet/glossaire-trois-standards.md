@@ -14,9 +14,11 @@ les règles de choix des mots de `interface-trois-standards.md`, qui restent en 
    l'ijekavien *je* ou *ije* (*vrěme*, *město*, *děte*, *Predsědništvo*), en préférant un mot
    sans yat quand il existe ;
 5. alphabet v3 partout : ñ, ļ, x, ã ; la marque suit la langue de l'interface (*Balkan Confederation*
-   en anglais, *Balkanska konfederacija* dans les trois standards, minuscule au second mot comme le veut
-   l'orthographe de chaque langue ; *Балканска конфедерация* en istočni cyrillique) ; la devise *Naš dom*
-   ne se traduit pas (ADR 2026-12-19-marque-selon-langue.md).
+   en anglais, *Balkanska Konfederacija* dans les trois standards ; *Балканска Конфедерация* en istočni
+   cyrillique) ; la devise *Naš dom* ne se traduit pas (ADR 2026-12-19-marque-selon-langue.md) ;
+6. *Konfederacija* prend toujours la majuscule, dans le nom comme seule, à toutes les formes et dans les
+   deux écritures (*Balkanske Konfederacije*, *Balkanskata Konfederacija*, *Конфедерацията*), même là où
+   l'orthographe de la langue mettrait une minuscule (ADR 2026-12-19-konfederacija-majuscule.md).
 
 ## Règles d'écriture
 
@@ -38,7 +40,7 @@ les règles de choix des mots de `interface-trois-standards.md`, qui restent en 
 
 | EN | zapadni | središñi | istočni (bulgare) |
 |---|---|---|---|
-| Balkan Confederation | Balkanska konfederacija | Balkanska konfederacija | Balkanskata konfederacija (Балканската конфедерация) |
+| Balkan Confederation | Balkanska Konfederacija | Balkanska Konfederacija | Balkanskata Konfederacija (Балканската Конфедерация) |
 | the Confederation | Konfederacija | Konfederacija | Konfederacijata (Конфедерацията) |
 | confederal | konfederalni | konfederalni | konfederalen (конфедерален) |
 | State (member state) | država | država | dãržava (държава) |

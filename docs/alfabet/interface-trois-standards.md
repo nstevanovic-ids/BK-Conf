@@ -37,7 +37,7 @@ mémorisé dans le navigateur. La source de vérité est `portail/data/i18n.json
 
 | EN | ZAP | SRE | IST |
 |---|---|---|---|
-| Official portal of the Balkan Confederation | Uradni portal Balkanske konfederacije | Službeni portal Balkanske konfederacije | Oficialen portal na Balkanskata konfederacija |
+| Official portal of the Balkan Confederation | Uradni portal Balkanske Konfederacije | Službeni portal Balkanske Konfederacije | Oficialen portal na Balkanskata Konfederacija |
 | Balkan Confederation | Naš dom | Naš dom | Naš dom |
 | Home | Domov | Početna | Načalo |
 | States | Države | Države | Dãržavi |
@@ -118,7 +118,7 @@ standard*) suivent la règle 5 (ADR 2026-10-25-alphabet-v3-mots-courants.md).
 | EN | ZAP | SRE | IST |
 |---|---|---|---|
 | Official portal | Uradni portal | Službeni portal | Oficialen portal |
-| The Balkan Confederation | Balkanska konfederacija | Balkanska konfederacija | Balkanskata konfederacija |
+| The Balkan Confederation | Balkanska Konfederacija | Balkanska Konfederacija | Balkanskata Konfederacija |
 | The union | Zveza | Savez | Sãjuzãt |
 | A confederation of states, a home for peoples. | Konfederacija držav, dom za narode. | Konfederacija država, dom za narode. | Konfederacija ot dãržavi, dom za narodite. |
 | The land | Dežela | Zemļa | Zemjata |
@@ -151,7 +151,7 @@ standard*) suivent la règle 5 (ADR 2026-10-25-alphabet-v3-mots-courants.md).
 | Safeguards | Varovalke | Garancije | Garancii |
 | In a state of emergency | V izrednem stañu | U vanrednom stañu | Pri izvãnredno položenie |
 | Fundamental law | Temeļni zakon | Temeļni zakon | Osnoven zakon |
-| Constitution of the Balkan Confederation | Ustava Balkanske konfederacije | Ustav Balkanske konfederacije | Konstitucija na Balkanskata konfederacija |
+| Constitution of the Balkan Confederation | Ustava Balkanske Konfederacije | Ustav Balkanske Konfederacije | Konstitucija na Balkanskata Konfederacija |
 | Titles | Poglavja | Glave | Glavi |
 | Preamble | Preambula | Preambula | Preambjul |
 | Records | Uradne objave | Službene objave | Oficialni publikacii |

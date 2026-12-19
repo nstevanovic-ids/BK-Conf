@@ -114,7 +114,7 @@ Chaque standard garde le choix de son lecteur.
 | x | џ | дж |
 | ñ, ļ | њ, љ | ня, ню, нь ; ля, лю, ль |
 | j final ou devant consonne | ј | й |
-| Exemples | Службени портал Балканске конфедерације · Деца млађа од 18 година | Официален портал на Балканската конфедерация · Съюзът · Проверете пощата си |
+| Exemples | Службени портал Балканске Конфедерације · Деца млађа од 18 година | Официален портал на Балканската Конфедерация · Съюзът · Проверете пощата си |
 
 **Un texte cyrillique lu en ekavien n'a pas de yat** (décision du 2026-10-25). La lettre ѣ
 reste celle des textes confédéraux unifiés : insignes, édition cyrillique du Journal
