@@ -31,7 +31,8 @@ const norm = s => s.replace(/\.\.\/(images|videos)\//g, '$1/')
   .replace(/(<div class="ca-zoom" id="caZoom" role="group") hidden=""/, '$1')
   .replace(/<h2>[^<]*<\/h2><ul class="ca-list ca-mun" id="caMun">[\s\S]*?<\/ul>/, '')
   // galerie des peuples, mélangée à chaque chargement (images/peoples/<clé>-<n>.jpg)
-  .replace(/images\/peoples\/[a-z]+-\d+\.jpg/g, 'images/peoples/X.jpg');
+  .replace(/images\/peoples\/[a-z]+-\d+\.jpg/g, 'images/peoples/X.jpg')
+  .replace(/images\/960\/peoples\/[a-z]+-\d+\.webp/g, 'images/960/peoples/X.webp');
 
 async function snap(pg) {
   try { await pg.waitForLoadState('networkidle', {timeout: 10000}); } catch (e) {}
