@@ -242,9 +242,14 @@ infrastructure numérique). Haute exigence de cohérence interne.
   compris) et l'API : Sofia n'a ni ѣ ni l'API, Arimo les prend en second dans la pile des titres
   (ADR 2026-10-23-typographie.md). Échelle de tailles `--fs-1` à `--fs-10` (12 · 13 · 14 · 16 · 18 ·
   20 · 24 · 32 · 40 · 48 px) : toute taille fixe en est une, grands titres en `clamp()`, SVG hors
-  échelle ; pas d'italique dans l'interface ; signes ✓ ✕ ▾ ◂ ▸ ◇ ⌘ ↺ ↵ en Noto réduits
-  (`symboles.woff2`, `fleches.woff2`), déclarés comme faces d'Arimo par `unicode-range`, mêmes
-  descripteurs que le romain ; champs et `kbd` dans la police du site (ADR 2026-12-18-typographie.md)
+  échelle ; pas d'italique dans l'interface ; signes ✓ ✕ – ↺ ▾ ◂ ▸ ◇ ⌘ ↵ en SVG au trait (`ico()` du
+  gabarit), aucune police de signes ; champs et `kbd` dans la police du site (ADR 2026-12-18-typographie.md
+  et 2026-12-19-tirets-et-signes.md)
+- Tirets : aucun cadratin (—) dans un texte public, Constitution et traductions comprises ; demi-cadratin
+  (–) réservé aux intervalles de dates ou de nombres, aux scores et aux noms de routes (intervalle d'articles en
+  toutes lettres : « Art. 1 to 7 bis ») ; puce « • », valeur en attente « · » ; dans le lecteur, Sofia aux titres
+  et aux chiffres seulement ;
+  `build_portail.py` refuse un cadratin (ADR 2026-12-19-tirets-et-signes.md)
 - Transitions : un seul glissement, 620 ms, sans fondu, en-tête immobile ; vertical entre
   les sections de la navigation, horizontal entre les pages d'une même section (fiches
   d'États, titres de la constitution, sous-pages) ; rien d'autre ne s'anime à l'arrivée ;
