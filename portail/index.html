@@ -216,7 +216,19 @@ html[lang="sh-Cyrl"] body{font-feature-settings:"ss01"}
 
 .masthead{max-width:1240px;margin:0 auto;display:flex;align-items:center;
   gap:16px;padding:16px 28px 14px}
-.emblem{width:44px;height:44px;flex:none}
+/* le lion et le nom ramènent à l'accueil ; au clic, une lumière d'or s'allume derrière le lion et
+   s'éteint, le lion ne bouge pas (ADR 2026-12-19-lion-accueil.md) */
+.homelink{display:flex;align-items:center;gap:inherit;min-width:0;color:inherit;text-decoration:none;
+  border-radius:3px}
+.homelink:focus-visible{outline:2px solid var(--gold-pale);outline-offset:4px}
+.lion{position:relative;flex:none;display:block;line-height:0}
+.lionglow{position:absolute;inset:-40%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle closest-side,rgba(223,204,104,.42),rgba(223,204,104,.14) 55%,rgba(223,204,104,0))}
+.emblem{position:relative;width:44px;height:44px;flex:none}
+.lion.lit .lionglow{animation:lionGlow .9s ease}
+.lion.lit .emblem{animation:lionLit .9s ease}
+@keyframes lionGlow{0%,100%{opacity:0}35%{opacity:1}}
+@keyframes lionLit{0%,100%{filter:none}35%{filter:drop-shadow(0 0 5px rgba(223,204,104,.75))}}
 .brand{display:flex;flex-direction:column;line-height:1.12}
 .brand b{font-family:var(--font-display);font-size:var(--fs-6);font-weight:700;
   letter-spacing:.005em;color:#fff}
@@ -1299,11 +1311,13 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
     </div>
   </div>
   <div class="masthead">
-    <svg class="emblem" id="hdEmblem" viewBox="0 0 100 100"></svg>
-    <div class="brand">
-      <b data-i18n="brand">Balkan Confederation</b>
-      <span data-i18n="brand_sub">Naš dom</span>
-    </div>
+    <a class="homelink" id="homeLink" href="#/home" aria-label="Home" data-i18n-aria="nav_home">
+      <span class="lion"><span class="lionglow" aria-hidden="true"></span><svg class="emblem" id="hdEmblem" viewBox="0 0 100 100" aria-hidden="true"></svg></span>
+      <span class="brand">
+        <b data-i18n="brand">Balkan Confederation</b>
+        <span data-i18n="brand_sub">Naš dom</span>
+      </span>
+    </a>
     <button class="searchbtn" id="searchBtn" onclick="openSearch()" aria-label="Search the portal" data-i18n-aria="search">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -4429,6 +4443,20 @@ function animateFigs(){
 }
 document.getElementById('hdEmblem').innerHTML=
   emblemSVG().replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+/* le lion ramène à l'accueil, une lumière s'allume derrière lui ; déjà sur l'accueil : retour en haut
+   (ADR 2026-12-19-lion-accueil.md) */
+(()=>{
+  const a=document.getElementById('homeLink'), lion=a.querySelector('.lion');
+  lion.addEventListener('animationend',e=>{if(e.target.classList.contains('lionglow'))lion.classList.remove('lit');});
+  a.addEventListener('click',e=>{
+    lion.classList.remove('lit'); void lion.offsetWidth; lion.classList.add('lit');
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(/^(#\/?(home)?)?$/.test(location.hash)){
+      e.preventDefault();
+      window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+    }
+  });
+})();
 document.getElementById('langsel').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b||!(I18N.langs||{})[b.dataset.l])return;
   if(b.dataset.l===LANG)return;
