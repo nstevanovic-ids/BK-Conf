@@ -256,11 +256,16 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
     # Embed the OFL font files (Arimo, Sofia Sans Extra Condensed) as base64 so the
     # single file is fully self-contained (font url(fonts/...) -> data URI).
     fonts_dir = PORTAIL / "fonts"
-    for woff in ("arimo.woff2", "sofia-sans-extra-condensed.woff2"):
+    # Toutes les faces du gabarit : Arimo romain et italique, Sofia, signes (symboles, flèches).
+    woffs = sorted(set(re.findall(r"url\('fonts/([\w.-]+\.woff2)'\) format\('woff2'\)", src)))
+    for need in ("arimo.woff2", "sofia-sans-extra-condensed.woff2"):
+        if need not in woffs:
+            sys.exit(f"police absente du template : {need}")
+    for woff in woffs:
         fp = fonts_dir / woff
         ref = f"url('fonts/{woff}') format('woff2')"
-        if not fp.exists() or ref not in src:
-            sys.exit(f"police absente du dépôt ou du template : {woff}")
+        if not fp.exists():
+            sys.exit(f"police absente du dépôt : {woff}")
         b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
         src = src.replace(ref, f"url(data:font/woff2;base64,{b64}) format('woff2')")
     # Favicon inliné en data URI : le fichier unique reste self-contained (file://).

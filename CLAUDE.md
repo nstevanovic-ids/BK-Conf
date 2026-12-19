@@ -236,10 +236,15 @@ infrastructure numérique). Haute exigence de cohérence interne.
   (boucle sans couture, deux tailles, sans son). La fiche d'un État filmé s'ouvre sur un
   bandeau vidéo plein écran, juste la vidéo : ni son, ni bouton (titre en surimpression) ; cf. ADR 2026-10-18-films-etats.md et
   portail/videos/README.md. Vidéos brutes hors dépôt
-- Typographie : texte en Arimo, titres (h1–h4, marque, grands chiffres) en Sofia Sans
-  Extra Condensed ; polices OFL auto-hébergées dans `portail/fonts/`, intégrées en base64
-  par le build inline. Toute police doit couvrir č ć đ ě ļ ñ, le cyrillique (ѣ compris)
-  et l'API (ADR 2026-10-23-typographie.md)
+- Typographie : texte en Arimo (romain et vraie italique), titres (h1–h4, marque, grands chiffres)
+  en Sofia Sans Extra Condensed ; polices OFL auto-hébergées dans `portail/fonts/`, intégrées en
+  base64 par le build inline. Toute pile de polices doit couvrir č ć đ ě ļ ñ, le cyrillique (ѣ
+  compris) et l'API : Sofia n'a ni ѣ ni l'API, Arimo les prend en second dans la pile des titres
+  (ADR 2026-10-23-typographie.md). Échelle de tailles `--fs-1` à `--fs-10` (12 · 13 · 14 · 16 · 18 ·
+  20 · 24 · 32 · 40 · 48 px) : toute taille fixe en est une, grands titres en `clamp()`, SVG hors
+  échelle ; pas d'italique dans l'interface ; signes ✓ ✕ ▾ ◂ ▸ ◇ ⌘ ↺ ↵ en Noto réduits
+  (`symboles.woff2`, `fleches.woff2`), déclarés comme faces d'Arimo par `unicode-range`, mêmes
+  descripteurs que le romain ; champs et `kbd` dans la police du site (ADR 2026-12-18-typographie.md)
 - Transitions : un seul glissement, 620 ms, sans fondu, en-tête immobile ; vertical entre
   les sections de la navigation, horizontal entre les pages d'une même section (fiches
   d'États, titres de la constitution, sous-pages) ; rien d'autre ne s'anime à l'arrivée ;
