@@ -306,7 +306,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   titres de la Constitution, 54 entités : `/state/<CODE>/`), qui renvoie vers la route `#/…`, plus
   `404.html`, `robots.txt` et `sitemap.xml` ; images `portail/images/og/` (1200 × 630) par
   `scripts/gen_og.py`, à relancer en local après un nouveau film, un drapeau ou des chiffres changés ;
-  titres d'onglet en « · Balkan Confederation » (clé `brand_title` d'i18n.json)
+  titres d'onglet en « · Balkan Confederation » (clé `brand_title` d'i18n.json) ; nom de l'en-tête et du pied
+  de page dans la langue de l'interface (clé `brand` : Balkan Confederation, Balkanska konfederacija), devise
+  « Naš dom » dessous (ADR 2026-12-19-marque-selon-langue.md)
 - `scripts/build_portail.py` = assemble `_site/`, le site publié sur Pages (build lié) : gabarit tel
   quel, JSON de la liste blanche `DATA_FILES` (jamais les GeoJSON sources ; le build échoue si la
   liste et les `fetch()` du gabarit divergent), polices, `vendor/`, images, films ; plus le fichier
