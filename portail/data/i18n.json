@@ -2,9 +2,9 @@
   "_": "Libellés de l'interface dans les trois standards régionaux (alphabet v3) : en-tête, navigation, pied de page, titres et intertitres (clés data-i18n). Le texte des pages est dans textes.json (ADR 2026-10-26-traduction-pages.md). Règles et choix : docs/alfabet/interface-trois-standards.md.",
   "langs": {
     "en":  {"lab": "EN",  "html": "en",      "name": "English"},
-    "zap": {"lab": "ZAP", "html": "sl",      "name": "zapadni standard"},
+    "zap": {"lab": "ZAH", "html": "sl",      "name": "zahodni standard"},
     "sre": {"lab": "SRE", "html": "sh",      "name": "središñi standard"},
-    "ist": {"lab": "IST", "html": "bg-Latn", "name": "istočni standard"}
+    "ist": {"lab": "ИЗТ", "html": "bg-Latn", "name": "iztočen standart"}
   },
   "t": {
     "topline":        {"en": "Official portal of the Balkan Confederation", "zap": "Uradni portal Balkanske Konfederacije", "sre": "Službeni portal Balkanske Konfederacije", "ist": "Oficialen portal na Balkanskata Konfederacija"},

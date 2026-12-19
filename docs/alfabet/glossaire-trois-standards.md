@@ -30,8 +30,14 @@ les règles de choix des mots de `interface-trois-standards.md`, qui restent en 
   Srěm*). Au zapadni et au središñi, ils se déclinent (*Kongresa*, *u Sarajevu*, *v
   Sarajevu*). À l'istočni, ils restent invariables quand la graphie bulgare ne redonne pas la
   forme officielle lettre pour lettre.
-- **Les trois standards** ont des noms officiels invariables : *zapadni standard*, *središñi
-  standard*, *istočni standard* (Constitution, art. 128).
+- **Les trois standards** se nomment dans chaque standard comme les organes (ADR
+  2026-12-19-noms-des-standards.md) : le središñi garde les noms de référence, cités aussi en
+  anglais et en français (*zapadni*, *središñi*, *istočni standard*, Constitution, art. 128) ;
+  le zapadni dit *zahodni*, *osredñi*, *vzhodni standard* ; l'istočni *zapaden*, *centralen*,
+  *iztočen standart*, avec l'article dans une phrase (*iztočnijat standart*). L'article 128 de
+  chaque texte donne le nom de référence entre parenthèses. Dans le choix de langue du portail,
+  chaque standard paraît sous son propre nom : EN · ZAH · SRE · ИЗТ (lecteur : ИЗТ en cyrillique,
+  IZT en latin).
 - **Guillemets** „…“ ; virgule décimale ; espaces et points de milliers selon la langue (le
   portail les pose lui-même).
 - **Pas de guillemet droit** " dans une traduction : il casserait un attribut HTML.
@@ -75,6 +81,9 @@ les règles de choix des mots de `interface-trois-standards.md`, qui restent en 
 | South Slavic | južnoslovanski | južnoslovenski | južnoslavjanski (южнославянски) |
 | the national language (južnoslovenski jezik) | južnoslovanski jezik | južnoslovenski jezik | južnoslavjanski ezik (южнославянски език) |
 | regional standard | regionalni standard | regionalni standard | regionalen standart (регионален стандарт) |
+| western standard (zapadni standard) | zahodni standard | zapadni standard | zapaden standart (западен стандарт) |
+| central standard (središñi standard) | osredñi standard | središñi standard | centralen standart (централен стандарт) |
+| eastern standard (istočni standard) | vzhodni standard | istočni standard | iztočen standart (източен стандарт) |
 | alphabet | abeceda | abeceda | azbuka (азбука) |
 | letter | črka | slovo | bukva (буква) |
 | Latin script / Cyrillic | latinica / cirilica | latinica / ćirilica | latinica / kirilica (латиница / кирилица) |

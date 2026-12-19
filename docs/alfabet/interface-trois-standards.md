@@ -220,7 +220,9 @@ standards, et passe en cyrillique pour le središñi et l'istočni.
     « consolidated » ; *uređaj* pour « browser » ; dates en chiffres, sans noms de mois ;
   - *nacionalni* pour ce qui touche la nation entière, *narodni* réservé aux peuples
     constitutifs et aux registres nationaux ;
-  - les trois standards gardent leurs noms officiels invariables (*zapadni standard*…) ;
+  - les trois standards se nomment dans chaque standard, comme les organes : *zahodni*, *osredñi*,
+    *vzhodni standard* au zapadni, *zapaden*, *centralen*, *iztočen standart* à l'istočni, noms de
+    référence au središñi ; choix de langue EN · ZAH · SRE · ИЗТ (ADR 2026-12-19-noms-des-standards.md) ;
   - noms officiels des institutions et organes traduits dans chaque standard (ADR
     2026-11-06-noms-officiels-traduits.md, table dans le glossaire) ; leur glose anglaise ne
     s'affiche qu'en anglais ;

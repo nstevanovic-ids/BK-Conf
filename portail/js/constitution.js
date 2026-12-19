@@ -94,7 +94,8 @@ var CX = (function () {
   const optOf = id => OPTS.find(o => o[0] === id);
   const optId = (l, sc) => (OPTS.find(o => o[1] === l && o[2] === sc) || OPTS.find(o => o[1] === l))[0];
   const optNow = () => optId(S.text, mode(S.text));
-  const OLAB = { en: 'EN', zap: 'ZAP', sre: 'SRE', 'sre-cyr': 'СРЕ', ist: 'ИСТ', 'ist-lat': 'IST', fr: 'FR' };
+  /* chaque standard sous son propre nom (ADR 2026-12-19-noms-des-standards.md) */
+  const OLAB = { en: 'EN', zap: 'ZAH', sre: 'SRE', 'sre-cyr': 'СРЕ', ist: 'ИЗТ', 'ist-lat': 'IZT', fr: 'FR' };
 
   /* ---------------------------------------------------------------- colonnes et adresses */
   /* un seul texte à la fois (la lecture comparée est retirée) : celui de la langue de l'interface, ou
@@ -219,7 +220,8 @@ var CX = (function () {
     const chips = r.v === 'reader' ? `<div class="cx-texts">
       <span class="cx-lb">${ui(L`Language`)}</span>
       <div class="cx-chips" role="radiogroup"${ua(L`Language`)}>${OPTS.map(([id, l, scr]) => { const on = id === optNow();
-        const nm = l === 'fr' ? 'FR' : ((I18N.langs[l] || {}).name || l) + (PRIMARY[l] ? ' · ' + tk(scr === 'cyr' ? 'scr_cyr' : 'scr_lat') : '');
+        const own = (I18N.langs[l] || {}).name || l;
+        const nm = l === 'fr' ? 'FR' : (scr === 'cyr' ? toCyr(own, l) : own) + (PRIMARY[l] ? ' · ' + tk(scr === 'cyr' ? 'scr_cyr' : 'scr_lat') : '');
         return `<button type="button" role="radio" data-c="${id}" translate="no" aria-checked="${on}" tabindex="${on ? 0 : -1}"${PRIMARY[l] && scr !== PRIMARY[l] ? ' class="cx-alt"' : ''} title="${esc(nm)}" aria-label="${esc(nm)}">${OLAB[id]}</button>`; }).join('')}</div>
 </div>` : '';
     return `<div class="cx-bar" id="cxBar"><div class="cx-bar-i">
