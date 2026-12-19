@@ -25,6 +25,10 @@ var CAGL = (function () {
       GEO && GEO.states ? GEO : fetch('data/geo.json' + DATA_V).then(r => { if (!r.ok) throw new Error('geo.json'); return r.json(); }),
     ]);
     if (!container.isConnected) throw new Error('page quittée');
+    /* le moteur se met en place par étapes courtes : la page reste réactive entre deux (ADR 2026-12-19-carte-par-etapes.md) */
+    const breathe = () => new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
+    const alive = () => { if (!container.isConnected) throw new Error('page quittée'); };
+    await breathe(); alive();
     const q = geo.q, brS = CARTE.breaks.state;
 
     /* ---------- couleurs : jetons de .ca ---------- */
@@ -58,6 +62,7 @@ var CAGL = (function () {
       for (const k in p) p[k] = Math.max(8, Math.round(p[k]));
       return p;
     }
+    await breathe(); alive();
     const B = CARTE.bounds;
     const map = new ml.Map({
       container, attributionControl: false, keyboard: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
@@ -69,6 +74,7 @@ var CAGL = (function () {
     const gsrc = n => map.getSource(n) || { setData() {} };
     const cv = map.getCanvas(); cv.tabIndex = -1; cv.removeAttribute('aria-label'); cv.removeAttribute('role');
     await new Promise((res, rej) => { map.once('load', res); map.once('error', e => rej(e.error || e)); });
+    await breathe(); if (!container.isConnected) { map.remove(); throw new Error('page quittée'); }
 
     /* seuils sémantiques relatifs au cadrage d'ensemble : ils valent pour 375 px comme pour 1440 px */
     let Z0, ZA, ZB, Z1, Z2;
@@ -98,6 +104,7 @@ var CAGL = (function () {
     map.addSource('occ', { type: 'geojson', data: fc(geo.occupied.map(o => poly(o.g))) });
     map.addSource('states', { type: 'geojson', data: fc(feats), promoteId: 'c', tolerance: 0.25 });
     for (const s of ['sel', 'cur', 'hov', 'mask']) map.addSource(s, { type: 'geojson', data: EMPTY });
+    await breathe(); if (!container.isConnected) { map.remove(); throw new Error('page quittée'); }
     const lineW = (a, b) => ['interpolate', ['linear'], ['zoom'], 4, a, 10, b];
     const desk = () => !ctx.mobile();
     [
@@ -229,6 +236,18 @@ var CAGL = (function () {
       if (!s) { const el = mkEl(cls, h); s = [el.offsetWidth, el.offsetHeight]; el.remove(); sizeCache.set(k, s); }
       return s;
     }
+    /* mesure groupée : les tailles inconnues d'un coup, une seule mise en page au lieu d'une par libellé
+       (ADR 2026-12-19-carte-par-etapes.md) */
+    function measure(list) {
+      const todo = [], seen = new Set();
+      for (const [cls, h] of list) { const k = cls + '|' + h; if (!sizeCache.has(k) && !seen.has(k)) { seen.add(k); todo.push([k, cls, h]); } }
+      if (!todo.length) return;
+      const frag = document.createDocumentFragment();
+      const els = todo.map(([, cls, h]) => { const el = document.createElement('div'); el.className = 'lb ' + cls; el.innerHTML = h; frag.appendChild(el); return el; });
+      labelsEl.appendChild(frag);
+      els.forEach((el, i) => sizeCache.set(todo[i][0], [el.offsetWidth, el.offsetHeight]));
+      els.forEach(el => el.remove());
+    }
     const e = s => esc(ctx.sc(s));
     function variants(it) {
       if (it.kind === 'st') {
@@ -271,6 +290,7 @@ var CAGL = (function () {
       const put = (it, free) => { const p = map.project(it.pt); if (!vis(p)) return false; if (tryPlace(it, p, free)) { next.add(it); return true; } return false; };
       const P = ctx.people();
       const keep = s => !P || (P === 'fed' ? s.t !== 'T' : s.p === P);
+      measure(ST.flatMap(it => variants(it)));
       ST.filter(it => it.s.t === 'F' && keep(it.s)).forEach(it => put(it));
       ST.filter(it => it.s.t === 'M' && keep(it.s)).forEach(it => { if (z > Z0 + 0.4 || desk()) put(it); });
       if (level === 0) ST.filter(it => it.s.t === 'T' && keep(it.s)).sort((a, b) => (b.s.c === R.c) - (a.s.c === R.c) || (ctx.valOf(b.s.c, 'pop') || 0) - (ctx.valOf(a.s.c, 'pop') || 0)).forEach(it => put(it));
@@ -290,6 +310,7 @@ var CAGL = (function () {
         }
         const selS = R.v === 'mun' ? R.s : null, curS = cursor && cursor.s;
         cand.sort((a, b) => ((b.m.s === selS && b.m.c === R.c) - (a.m.s === selS && a.m.c === R.c)) || ((b.m.s === curS) - (a.m.s === curS)) || ((b.m.c === R.c) - (a.m.c === R.c)) || b.m.p - a.m.p);
+        measure(cand.slice(0, 420).flatMap(it => variants({ ...it, rich: true })));
         let n = 0, tests = 0;
         const cap = desk() ? 90 : 22;
         for (const it of cand) {

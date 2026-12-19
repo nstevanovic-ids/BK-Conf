@@ -184,7 +184,8 @@ infrastructure numérique). Haute exigence de cohérence interne.
   classes `ca-`, `css/carte.css`) et `portail/js/carte-gl.js` (`CAGL`, moteur MapLibre,
   `vendor/maplibre-gl/`, importé par `import()` sur `#/map` seulement, au repos après le premier rendu
   ou au premier geste ; jamais dans le fichier unique, où la carte reste en SVG). Premier rendu :
-  silhouette SVG des 54 entités ; zoom Confédération → État → commune ; routes `#/map`,
+  silhouette SVG des 54 entités ; moteur mis en place par étapes, libellés mesurés d'un coup (ADR
+  2026-12-19-carte-par-etapes.md) ; zoom Confédération → État → commune ; routes `#/map`,
   `#/map/<code>`, `#/map/<code>/<commune>`, `#/map/art-103` et `#/map/art-110` (couches
   institutionnelles par `REGLES`, liens vers l'article ; pas de péréquation avant la révision de
   l'art. 132) ; sous-route sans redessin (`MAPX.inplace`) ; la carte renvoie à la fiche d'État,

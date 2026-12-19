@@ -300,22 +300,31 @@ var MAPX = (function () {
   function placeLabels(box, items, origin, boxes) {
     const hit = a => boxes.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
     box.innerHTML = '';
-    for (const it of items) {
-      for (const [cls, h, anchor] of it.v) {
-        const el = document.createElement('div'); el.className = 'lb ' + cls; el.innerHTML = h; if (it.c) el.dataset.c = it.c;
-        box.appendChild(el);
-        const w = el.offsetWidth, ht = el.offsetHeight, g = mobile() ? 4 : 3, x0 = anchor === 'l' ? it.x - 6 : it.x - w / 2;
+    /* toutes les variantes posées d'un coup, mesurées en une seule mise en page, puis placées
+       (ADR 2026-12-19-carte-par-etapes.md) */
+    const frag = document.createDocumentFragment();
+    const cand = items.map(it => [it, it.v.map(([cls, h, anchor]) => {
+      const el = document.createElement('div'); el.className = 'lb ' + cls; el.innerHTML = h; if (it.c) el.dataset.c = it.c;
+      frag.appendChild(el); return [el, anchor];
+    })]);
+    box.appendChild(frag);
+    const sz = cand.map(([, vs]) => vs.map(([el]) => [el.offsetWidth, el.offsetHeight]));
+    const g = mobile() ? 4 : 3;
+    cand.forEach(([it, vs], i) => {
+      let done = false;
+      vs.forEach(([el, anchor], j) => {
+        if (done) { el.remove(); return; }
+        const [w, ht] = sz[i][j], x0 = anchor === 'l' ? it.x - 6 : it.x - w / 2;
         const b = [x0 - g, it.y - ht / 2 - g + 1, x0 + w + g, it.y + ht / 2 + g - 1];
         if (it.free || !hit(b)) {
           if (!it.free) boxes.push(b);
           el.style.transform = anchor === 'l' ? `translate(${Math.round(it.x - 5)}px,${Math.round(it.y)}px) translate(0,-50%)`
             : `translate(${Math.round(it.x)}px,${Math.round(it.y)}px) translate(-50%,-50%)`;
           el.classList.add('on');
-          break;
-        }
-        el.remove();
-      }
-    }
+          done = true;
+        } else el.remove();
+      });
+    });
   }
   function svLabels() {
     const svg = $('caSvg'), box = $('caSvl'), stage = $('caStage');
