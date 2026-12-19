@@ -30,13 +30,13 @@ var VOTES = (function () {
   const RM = N('With reduced motion, the discs are not dragged: select one, then place it by clicking or with the arrow keys.');
   /* chiffre de chaque cas, à côté de son nom */
   const TAG = {
-    'consent-given': E => `${fmtN(E.t.K.f)} – ${fmtN(E.t.K.a)}`,
+    'consent-given': E => `${fmtN(E.t.K.f)}–${fmtN(E.t.K.a)}`,
     'two-peoples': E => `${E.t.yes.length} / 7`,
     'five-delegations': E => `${E.t.yes.length} / 7 · ${pct(E.t.regYes / C.regTotal)}`,
     alarm: E => { const g = E.gauges.find(x => x.id === 'alarm'), on = g.list.find(x => x.on); return `${E.t.alarm.length} × ${on ? on.n : 0} / 10`; },
     'six-of-seven': E => `${E.t.yes.length} / 7`,
     'nine-of-twelve': E => { const g = E.gauges.find(x => x.id === 'half'); return `${g.top} / ${E.t.coalStates}`; },
-    'four-councillors': E => `${E.t.cv.f.length} – ${E.t.cv.a.length}`,
+    'four-councillors': E => `${E.t.cv.f.length}–${E.t.cv.a.length}`,
   };
 
   let C = null;                                        // contexte du moteur (sièges, registres)
