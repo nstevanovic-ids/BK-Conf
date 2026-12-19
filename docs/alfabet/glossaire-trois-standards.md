@@ -13,8 +13,10 @@ les règles de choix des mots de `interface-trois-standards.md`, qui restent en 
 4. pas de yat au zapadni ni à l'istočni ; au središñi, ě là où le serbe ekavien a *e* et
    l'ijekavien *je* ou *ije* (*vrěme*, *město*, *děte*, *Predsědništvo*), en préférant un mot
    sans yat quand il existe ;
-5. alphabet v3 partout : ñ, ļ, x, ã ; la marque *Balkanska Konfederacija* et la devise *Naš dom*
-   ne se traduisent pas.
+5. alphabet v3 partout : ñ, ļ, x, ã ; la marque suit la langue de l'interface (*Balkan Confederation*
+   en anglais, *Balkanska konfederacija* dans les trois standards, minuscule au second mot comme le veut
+   l'orthographe de chaque langue ; *Балканска конфедерация* en istočni cyrillique) ; la devise *Naš dom*
+   ne se traduit pas (ADR 2026-12-19-marque-selon-langue.md).
 
 ## Règles d'écriture
 
