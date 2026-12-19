@@ -216,35 +216,19 @@ html[lang="sh-Cyrl"] body{font-feature-settings:"ss01"}
 
 .masthead{max-width:1240px;margin:0 auto;display:flex;align-items:center;
   gap:16px;padding:16px 28px 14px}
-/* le lion et le nom ramènent à l'accueil ; au clic, le lion se dresse sur le soleil d'or à 36 rais
-   du drapeau d'État (ADR 2026-12-19-lion-accueil.md) */
+/* le lion et le nom ramènent à l'accueil ; au clic, une lumière d'or s'allume derrière le lion et
+   s'éteint, le lion ne bouge pas (ADR 2026-12-19-lion-accueil.md) */
 .homelink{display:flex;align-items:center;gap:inherit;min-width:0;color:inherit;text-decoration:none;
   border-radius:3px}
 .homelink:focus-visible{outline:2px solid var(--gold-pale);outline-offset:4px}
 .lion{position:relative;flex:none;display:block;line-height:0}
-.lionsun{position:absolute;inset:-30%;border-radius:50%;pointer-events:none;opacity:0;
-  background:repeating-conic-gradient(from -2deg,#DFCC68 0deg 4deg,transparent 4deg 10deg);
-  -webkit-mask:radial-gradient(circle closest-side,transparent 56%,#000 62%,#000 86%,transparent 100%);
-          mask:radial-gradient(circle closest-side,transparent 56%,#000 62%,#000 86%,transparent 100%)}
-.emblem{position:relative;width:44px;height:44px;flex:none;transform-origin:50% 70%}
-@media(prefers-reduced-motion:no-preference){
-  .lion.roar .emblem{animation:lionRoar .7s cubic-bezier(.3,.7,.3,1)}
-  .lion.roar .lionsun{animation:lionSun .8s cubic-bezier(.2,.7,.3,1)}
-}
-@media(prefers-reduced-motion:reduce){.lion.roar .lionsun{animation:lionSunFade .28s ease}}
-@keyframes lionRoar{
-  0%{transform:none}
-  30%{transform:scale(1.15) rotate(-7deg)}
-  55%{transform:scale(.97) rotate(3deg)}
-  78%{transform:scale(1.03) rotate(-1deg)}
-  100%{transform:none}
-}
-@keyframes lionSun{
-  0%{opacity:0;transform:scale(.55) rotate(0)}
-  30%{opacity:1;transform:scale(1) rotate(8deg)}
-  100%{opacity:0;transform:scale(1.18) rotate(30deg)}
-}
-@keyframes lionSunFade{0%,100%{opacity:0}45%{opacity:.85}}
+.lionglow{position:absolute;inset:-40%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle closest-side,rgba(223,204,104,.42),rgba(223,204,104,.14) 55%,rgba(223,204,104,0))}
+.emblem{position:relative;width:44px;height:44px;flex:none}
+.lion.lit .lionglow{animation:lionGlow .9s ease}
+.lion.lit .emblem{animation:lionLit .9s ease}
+@keyframes lionGlow{0%,100%{opacity:0}35%{opacity:1}}
+@keyframes lionLit{0%,100%{filter:none}35%{filter:drop-shadow(0 0 5px rgba(223,204,104,.75))}}
 .brand{display:flex;flex-direction:column;line-height:1.12}
 .brand b{font-family:var(--font-display);font-size:var(--fs-6);font-weight:700;
   letter-spacing:.005em;color:#fff}
@@ -1328,7 +1312,7 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   </div>
   <div class="masthead">
     <a class="homelink" id="homeLink" href="#/home" aria-label="Home" data-i18n-aria="nav_home">
-      <span class="lion"><span class="lionsun" aria-hidden="true"></span><svg class="emblem" id="hdEmblem" viewBox="0 0 100 100" aria-hidden="true"></svg></span>
+      <span class="lion"><span class="lionglow" aria-hidden="true"></span><svg class="emblem" id="hdEmblem" viewBox="0 0 100 100" aria-hidden="true"></svg></span>
       <span class="brand">
         <b data-i18n="brand">Balkan Confederation</b>
         <span data-i18n="brand_sub">Naš dom</span>
@@ -4459,13 +4443,13 @@ function animateFigs(){
 }
 document.getElementById('hdEmblem').innerHTML=
   emblemSVG().replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
-/* le lion ramène à l'accueil et se dresse sur son soleil ; déjà sur l'accueil : retour en haut
+/* le lion ramène à l'accueil, une lumière s'allume derrière lui ; déjà sur l'accueil : retour en haut
    (ADR 2026-12-19-lion-accueil.md) */
 (()=>{
   const a=document.getElementById('homeLink'), lion=a.querySelector('.lion');
-  lion.addEventListener('animationend',e=>{if(e.target.classList.contains('lionsun'))lion.classList.remove('roar');});
+  lion.addEventListener('animationend',e=>{if(e.target.classList.contains('lionglow'))lion.classList.remove('lit');});
   a.addEventListener('click',e=>{
-    lion.classList.remove('roar'); void lion.offsetWidth; lion.classList.add('roar');
+    lion.classList.remove('lit'); void lion.offsetWidth; lion.classList.add('lit');
     if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     if(/^(#\/?(home)?)?$/.test(location.hash)){
       e.preventDefault();

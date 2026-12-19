@@ -9,7 +9,8 @@ petite animation du lion quand on clique dessus »). Amende l'ADR 2026-10-23-gli
 - Le lion ailé de l'en-tête et le nom qui le suit forment un seul lien vers `#/home` (nom accessible :
   clé `nav_home` d'i18n.json). Le menu mobile se ferme comme pour tout lien de l'en-tête. Déjà sur
   l'accueil, le clic ramène en haut de la page.
-- Au clic, le lion se dresse (0,7 s : agrandi et incliné, puis rebond) sur le soleil d'or à 36 rais du
-  drapeau d'État (art. 7 bis), qui paraît, tourne d'un quart de rai et s'efface (0,8 s). Or canonique
-  #DFCC68 ; l'en-tête reste immobile, l'animation joue pendant le glissement de page.
-- Mouvement réduit : le lion ne bouge pas, le soleil apparaît et s'efface en 0,28 s.
+- Au clic, une lumière d'or (#DFCC68) s'allume derrière le lion et s'éteint, en 0,9 s ; le lion ne bouge
+  pas : c'est un symbole de l'État, sans mouvement ni effet. L'en-tête reste immobile, la lumière joue
+  pendant le glissement de page. Un fondu sans mouvement, identique en mouvement réduit.
+- Écarté le même jour par l'auteur : un lion qui se dresse et rebondit sur un soleil à rais tournant
+  (« pas d'animation grotesque, on parle d'un symbole d'État »).
