@@ -127,7 +127,7 @@ def flag(src, name):
 
 
 def page(body):
-    css = CSS % {"fonts": (PORTAIL / "fonts").as_uri(), "navy": NAVY, "gold": GOLD}
+    css = CSS % {"fonts": (ROOT / "images-sources" / "polices").as_uri(), "navy": NAVY, "gold": GOLD}   # fontes complètes
     return f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 
 

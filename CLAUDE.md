@@ -246,8 +246,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
   bandeau vidéo plein écran, juste la vidéo : ni son, ni bouton (titre en surimpression) ; cf. ADR 2026-10-18-films-etats.md et
   portail/videos/README.md. Vidéos brutes hors dépôt
 - Typographie : texte en Arimo (romain et vraie italique), titres (h1–h4, marque, grands chiffres)
-  en Sofia Sans Extra Condensed ; polices OFL auto-hébergées dans `portail/fonts/`, intégrées en
-  base64 par le build inline. Toute pile de polices doit couvrir č ć đ ě ļ ñ, le cyrillique (ѣ
+  en Sofia Sans Extra Condensed ; polices OFL auto-hébergées dans `portail/fonts/`, un fichier par
+  alphabet (latin, API, cyrillique, grec) déclaré avec son `unicode-range`, découpé par
+  `scripts/decoupe_polices.py` depuis les fontes complètes de `images-sources/polices/` (le build vérifie
+  plages et fichiers ; ADR 2026-12-21-polices-par-alphabet.md), intégrées en base64 par le build inline. Toute pile de polices doit couvrir č ć đ ě ļ ñ, le cyrillique (ѣ
   compris) et l'API : Sofia n'a ni ѣ ni l'API, Arimo les prend en second dans la pile des titres
   (ADR 2026-10-23-typographie.md). Échelle de tailles `--fs-1` à `--fs-10` (12 · 13 · 14 · 16 · 18 ·
   20 · 24 · 32 · 40 · 48 px) : toute taille fixe en est une, grands titres en `clamp()`, SVG hors
@@ -340,9 +342,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
 - Poids et robustesse (ADR 2026-12-19-poids-accueil.md) : image d'ouverture de l'accueil en priorité,
   préchargée ; variantes tournantes sans `src`, demandées une à une par `armRot` au moment d'entrer en
   scène, jamais en mouvement réduit ; liste des blasons publiés (`COA_HAS`) écrite au build, aucune
-  requête vers un blason absent ; chaque photo a sa version légère `images/960/<nom>.webp`
-  (`scripts/encode_images.py`, à relancer après une photo ajoutée ; le build refuse une photo sans elle),
-  proposée dans `srcset` ; fiche d'État : son seul drapeau, `data/flags/<CODE>.json` écrit au build ;
+  requête vers un blason absent ; chaque photo a deux versions WebP, `images/960/<nom>.webp` et
+  `images/1920/<nom>.webp` (largeur d'origine, 1920 px au plus), proposées dans `srcset` avec leur
+  largeur réelle (table `IMG_W` écrite au build ; `scripts/encode_images.py`, à relancer après une photo
+  ajoutée ; le build refuse une photo sans elles ; ADR 2026-12-21-polices-par-alphabet.md) ; fiche d'État : son seul drapeau, `data/flags/<CODE>.json` écrit au build ;
   image d'ouverture de l'accueil peinte dès le HTML, nœud gardé par l'application (ADR 2026-12-19-images-legeres.md)
 - Contrastes (ADR 2026-12-19-contrastes.md) : texte au moins à 4,5:1 ; gris `--ink-3` #676c7c (sombre
   #959cb0) ; texte en or sur fond clair en `--gold-ink` #8a6610, `--gold` réservé aux filets et aplats,

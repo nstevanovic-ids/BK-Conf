@@ -42,6 +42,9 @@ Condensed pour les titres (« titres Sofia, texte Arimo »).
   vérifiés sur `portail/data/*.json` et `portail/index.html` avant intégration.
 
 ## Reproduire les fichiers
+Amendé le 2026-12-21 : ces fontes complètes sont gardées dans `images-sources/polices/` et
+`scripts/decoupe_polices.py` en tire un fichier par alphabet (ADR 2026-12-21-polices-par-alphabet.md).
+
 Depuis les polices variables Google Fonts (fontTools + brotli) :
 
 ```

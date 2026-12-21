@@ -5,9 +5,10 @@ Dépose ici les photos, **avec exactement le nom de fichier indiqué** (extensio
 absent ; dès que tu déposes l'image et pousses, elle apparaît sur le site (le
 workflow Pages copie ce dossier). Vise des JPEG optimisés (< ~400 Ko chacun).
 
-**Après chaque photo ajoutée ou remplacée** : `python scripts/encode_images.py`, qui écrit sa version
-légère `960/<nom>.webp` (960 px, WebP), servie aux petits écrans ; le build refuse une photo sans elle
-(ADR 2026-12-19-images-legeres.md).
+**Après chaque photo ajoutée ou remplacée** : `python scripts/encode_images.py`, qui écrit ses deux
+versions WebP : `960/<nom>.webp` (960 px, petits écrans) et `1920/<nom>.webp` (largeur d'origine,
+1920 px au plus, grands écrans). Le build refuse une photo sans elles et annonce leur largeur réelle
+dans `srcset` (ADR 2026-12-19-images-legeres.md et 2026-12-21-polices-par-alphabet.md).
 
 | Fichier | Catégorie | Sujet | Dimensions conseillées | Où |
 |---------|-----------|-------|------------------------|----|
