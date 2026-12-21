@@ -64,6 +64,51 @@ DATA_V_LINE = "const DATA_V='';"
 COA_LINE = "const COA_HAS=null;"
 
 
+IMGW_LINE = "const IMG_W=null;"
+HERO = "home-hero"   # image d'ouverture de l'accueil, écrite en dur dans le <head> et le premier rendu
+
+
+def webp_width(path: Path) -> int:
+    """Largeur d'un WebP lue dans son en-tête (sans Pillow, absent du workflow Pages)."""
+    b = path.read_bytes()[:30]
+    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+        raise ValueError(f"pas un WebP : {path}")
+    kind = b[12:16]
+    if kind == b"VP8 ":
+        return int.from_bytes(b[26:28], "little") & 0x3FFF
+    if kind == b"VP8L":
+        return (int.from_bytes(b[21:25], "little") & 0x3FFF) + 1
+    if kind == b"VP8X":
+        return int.from_bytes(b[24:27], "little") + 1
+    raise ValueError(f"WebP inconnu ({kind!r}) : {path}")
+
+
+def imgw_line() -> str:
+    """Largeur de la grande version WebP de chaque photo (images/1920/), pour srcset."""
+    widths = {str(f.relative_to(PORTAIL / "images" / "1920").with_suffix("")): webp_width(f)
+              for f in sorted((PORTAIL / "images" / "1920").rglob("*.webp"))}
+    return "const IMG_W=" + json.dumps(widths, separators=(",", ":")) + ";"
+
+
+def check_photos(tpl: str) -> int:
+    """Chaque photo a ses deux versions WebP ; l'image d'ouverture est annoncée à sa largeur réelle."""
+    srcs = sorted((PORTAIL / "images").glob("*.jpg")) + sorted((PORTAIL / "images" / "peoples").glob("*.jpg"))
+    missing = [str((PORTAIL / "images" / w / f.relative_to(PORTAIL / "images")).with_suffix(".webp")
+                   .relative_to(PORTAIL))
+               for f in srcs for w in ("960", "1920")
+               if not (PORTAIL / "images" / w / f.relative_to(PORTAIL / "images")).with_suffix(".webp").exists()]
+    if missing:
+        print("photos sans leurs versions WebP (lancer python scripts/encode_images.py) :", missing, file=sys.stderr)
+        return 1
+    w = webp_width(PORTAIL / "images" / "1920" / f"{HERO}.webp")
+    lit = re.findall(r"images/1920/home-hero\.webp (\d+)w|'\+x\+' (\d+)w", tpl)
+    found = {int(a or b) for a, b in lit}
+    if len(lit) != 2 or found != {w}:
+        print(f"image d'ouverture : largeur annoncée {sorted(found)} dans le gabarit, réelle {w} px", file=sys.stderr)
+        return 1
+    return 0
+
+
 def coa_line() -> str:
     """Blasons publiés (images/coa-<CODE>.webp) : la fiche d'État ne demande que ceux-là."""
     codes = sorted(f.stem[4:] for f in (PORTAIL / "images").glob("coa-*.webp"))
@@ -182,6 +227,10 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
         print(f"ligne absente du gabarit : {COA_LINE}", file=sys.stderr)
         return 1
     src = src.replace(COA_LINE, coa_line())
+    if src.count(IMGW_LINE) != 1:
+        print(f"ligne absente du gabarit : {IMGW_LINE}", file=sys.stderr)
+        return 1
+    src = src.replace(IMGW_LINE, imgw_line())
     peuples = json.loads((DATA / "peuples.json").read_text())
     states = json.loads((DATA / "etats.json").read_text())
     aut = json.loads((DATA / "entites-autonomes.json").read_text())
@@ -267,9 +316,9 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
     # Embed the OFL font files (Arimo, Sofia Sans Extra Condensed) as base64 so the
     # single file is fully self-contained (font url(fonts/...) -> data URI).
     fonts_dir = PORTAIL / "fonts"
-    # Toutes les faces du gabarit : Arimo romain et italique, Sofia.
+    # Toutes les faces du gabarit : Arimo romain et italique, Sofia, un fichier par alphabet.
     woffs = sorted(set(re.findall(r"url\('fonts/([\w.-]+\.woff2)'\) format\('woff2'\)", src)))
-    for need in ("arimo.woff2", "sofia-sans-extra-condensed.woff2"):
+    for need in ("arimo-latin.woff2", "sofia-latin.woff2"):
         if need not in woffs:
             sys.exit(f"police absente du template : {need}")
     for woff in woffs:
@@ -416,6 +465,28 @@ def check_tirets() -> int:
     return 0
 
 
+def check_polices(tpl: str) -> int:
+    """Un fichier par alphabet (scripts/decoupe_polices.py) : chaque face du gabarit existe dans
+    portail/fonts/ et déclare la plage de son alphabet ; chaque fichier découpé est déclaré."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import decoupe_polices as dp
+    faces = dp.template_ranges(tpl)
+    bad = [f"{f} absent de portail/fonts/" for f in faces if not (PORTAIL / "fonts" / f).exists()]
+    for f, r in faces.items():
+        m = re.fullmatch(r"(.+)-(" + "|".join(dp.RANGES) + r")\.woff2", f)
+        if m and r != dp.RANGES[m.group(2)]:
+            bad.append(f"{f} : unicode-range différente de decoupe_polices.RANGES")
+        elif not m and r is not None:
+            bad.append(f"{f} : unicode-range sans alphabet")
+    for fp in dp.outputs():
+        if fp.exists() and fp.name not in faces:
+            bad.append(f"{fp.name} découpé mais pas déclaré dans le gabarit")
+    if bad:
+        print("Polices :", "; ".join(bad), file=sys.stderr)
+        return 1
+    return 0
+
+
 def build_linked() -> int:
     """_site/ : gabarit, données de la liste blanche, fichiers, export du fichier unique."""
     tpl = TEMPLATE.read_text(encoding="utf-8")
@@ -433,7 +504,7 @@ def build_linked() -> int:
     if missing:
         print("Fichiers manquants :", ", ".join(missing), file=sys.stderr)
         return 1
-    if check_tirets():
+    if check_tirets() or check_polices(tpl):
         return 1
 
     if SITE.exists():
@@ -452,11 +523,11 @@ def build_linked() -> int:
     for d in CODE_DIRS:   # le code de page porte la même version que les données
         for fp in sorted((PORTAIL / d).glob("*")):
             h.update(f"{d}/{fp.name}".encode() + b"\0" + fp.read_bytes())
-    for line in (DATA_V_LINE, COA_LINE):
+    for line in (DATA_V_LINE, COA_LINE, IMGW_LINE):
         if tpl.count(line) != 1:
             print(f"ligne absente du gabarit : {line}", file=sys.stderr)
             return 1
-    tpl = tpl.replace(COA_LINE, coa_line())
+    tpl = tpl.replace(COA_LINE, coa_line()).replace(IMGW_LINE, imgw_line())
     (SITE / "index.html").write_text(
         tpl.replace(DATA_V_LINE, f"const DATA_V='?v={h.hexdigest()[:10]}';"), encoding="utf-8")
     # Un drapeau par fichier (data/flags/<CODE>.json) : la fiche d'État ne charge que le sien
@@ -465,12 +536,8 @@ def build_linked() -> int:
     fdir.mkdir(parents=True, exist_ok=True)
     for code, uri in json.loads((DATA / "state_flags.json").read_text(encoding="utf-8")).items():
         (fdir / f"{code}.json").write_text(json.dumps(uri), encoding="utf-8")
-    # Chaque photo a sa version légère (scripts/encode_images.py), proposée dans srcset.
-    missing = [str(f.relative_to(PORTAIL)) for f in sorted((PORTAIL / "images").glob("*.jpg"))
-               + sorted((PORTAIL / "images" / "peoples").glob("*.jpg"))
-               if not (PORTAIL / "images" / "960" / f.relative_to(PORTAIL / "images").with_suffix(".webp")).exists()]
-    if missing:
-        print("photos sans version légère (lancer python scripts/encode_images.py) :", missing, file=sys.stderr)
+    # Chaque photo a ses deux versions WebP (scripts/encode_images.py), proposées dans srcset.
+    if check_photos(tpl):
         return 1
     for d in ASSET_DIRS:
         _copytree(PORTAIL / d, SITE / d)

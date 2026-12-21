@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 HTML = (ROOT / "portail" / "index.html").read_text(encoding="utf-8")
 COA = re.search(r'const COA_DATA="(data:image/png;base64,[^"]+)"', HTML).group(1)
-FONTS = ROOT / "portail" / "fonts"
+FONTS = ROOT / "images-sources" / "polices"   # fontes complètes (portail/fonts : un fichier par alphabet)
 
 
 def font_face():
