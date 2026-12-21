@@ -221,7 +221,7 @@ var CX = (function () {
       <span class="cx-lb">${ui(L`Language`)}</span>
       <div class="cx-chips" role="radiogroup"${ua(L`Language`)}>${OPTS.map(([id, l, scr]) => { const on = id === optNow();
         const own = (I18N.langs[l] || {}).name || l;
-        const nm = l === 'fr' ? 'FR' : (scr === 'cyr' ? toCyr(own, l) : own) + (PRIMARY[l] ? ' · ' + tk(scr === 'cyr' ? 'scr_cyr' : 'scr_lat') : '');
+        const nm = l === 'fr' ? 'FR' : (scr === 'cyr' ? toCyr(own, l) : own) + (PRIMARY[l] ? ' · ' + sc(tk(scr === 'cyr' ? 'scr_cyr' : 'scr_lat')) : '');
         return `<button type="button" role="radio" data-c="${id}" translate="no" aria-checked="${on}" tabindex="${on ? 0 : -1}"${PRIMARY[l] && scr !== PRIMARY[l] ? ' class="cx-alt"' : ''} title="${esc(nm)}" aria-label="${esc(nm)}">${OLAB[id]}</button>`; }).join('')}</div>
 </div>` : '';
     return `<div class="cx-bar" id="cxBar"><div class="cx-bar-i">
