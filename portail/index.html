@@ -1662,14 +1662,15 @@ function latRe(){
 /* Roman numerals stay Latin (Glava III, Title I bis): any of two letters or more; a single I, V
    or X only after a word or in a list of numerals (IV, V), so that the conjunction I opening a
    sentence is still converted. A letter a to h after a number (Article 109 a) stays Latin, like
-   the letters of the lists it points to.
+   the letters of the lists it points to; not the g after a year, the abbreviation of godina in a date
+   (25 oktomvri 2026 g. → 25 октомври 2026 г.).
    In a hyphenated token with a digit, only a lower-case ending is converted (49-te → 49-те):
    codes stay whole (BA-01, Bk-12, EU-27, TD1). */
 const ROMAN=/^(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3})$/;
 function cyrPlain(t,std){
   return t.replace(/[\p{L}\p{M}\d]+(?:['’-][\p{L}\p{M}\d]+)*/gu,(tok,at,all)=>{
     if(LAT_FOREIGN.test(tok)||(ROMAN.test(tok)&&(tok.length>1||/(?:[\p{L}\d]|\b[IVXL]+,)\s+$/u.test(all.slice(0,at))))
-      ||(/^[a-h]$/.test(tok)&&/\d\s+$/.test(all.slice(0,at))))return tok;
+      ||(/^[a-h]$/.test(tok)&&/\d\s+$/.test(all.slice(0,at))&&!(tok==='g'&&/(?:^|\D)\d{4}\s+$/.test(all.slice(0,at)))))return tok;
     if(/\d/.test(tok))return tok.replace(/[\p{L}\p{M}\d]+/gu,w=>/^[\p{Ll}\p{M}]+$/u.test(w)?cyrWord(w,std):w);
     return tok.replace(/[\p{L}\p{M}\d]+/gu,w=>cyrWord(w,std));
   });
