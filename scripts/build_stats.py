@@ -87,6 +87,11 @@ FED_REGION = {"BG-91": "RS110"}
 # Villes-États comptées en bloc : district du recensement dont les communes
 # (gradske opštine) figurent dans l'index des communes d'origine (opstine.json).
 FED_DISTRICT = {"BG-91": ("SRB", "Grad Beograd")}
+# Grandes villes partagées en plusieurs communes du recensement, sans commune à leur nom :
+# la ville elle-même figure aussi dans l'index, avec l'État de son centre. Saraj, commune de la ville
+# de Skopje rattachée à VZ-46, garde sa propre entrée.
+CITIES = {"Skopje": ("MKD", "VS-45", ["Aerodrom", "Butel", "Čair", "Centar", "Gazi Baba", "Gjorče Petrov",
+                                      "Karpoš", "Kisela Voda", "Šuto Orizari"])}
 FED_NAMES = {
     "SF-93": ("BGR", ["Stolichna"]),
     "SA-92": ("BIH", ["Centar Sarajevo", "Hadžići", "Ilidža", "Ilijaš", "Novi Grad Sarajevo",
@@ -690,6 +695,11 @@ def main() -> int:
         if s["t"] != "T" and not any(norm(n) == norm(s["n"]) and c == s["c"]
                                      for (n, _), (c, _) in opstine.items()):
             add_opstina(s["n"], "BKC", s["c"])
+    for city, (iso, code, parts) in CITIES.items():
+        off = [n for n in parts if opstine.get((n, iso), (None,))[0] != code]
+        if off:
+            print(f"  ! {city} : communes hors de {code} ou absentes : {', '.join(off)}")
+        add_opstina(city, iso, code)
     rows = sorted(([n, iso, c] + ([a] if a else []) for (n, iso), (c, a) in opstine.items()),
                   key=lambda r: (norm(r[0]), r[1]))
     # Forme v3 des noms (règle toponymique, option 1) ; le nom officiel reste un alias.

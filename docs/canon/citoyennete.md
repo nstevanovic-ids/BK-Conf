@@ -19,15 +19,20 @@ droits politiques, citoyens établis à l'étranger), qui reprennent le projet d
 - Trois choix **indépendants** : l'État de rattachement, le registre national, le standard
   linguistique du document.
 
-## Parcours en cinq étapes
+## Parcours en trois étapes
 
 | Étape | Contenu | Règle |
 |---|---|---|
-| 1. Identité | Nom, prénoms, adresse e-mail, sexe (F/M), date de naissance | Nom saisi en cyrillique : translittéré en latin v3 ; nom saisi en latin : conservé tel quel |
-| 2. État de rattachement | Base, commune, résidence | Déterminé par la commune ; aucun libre choix |
-| 3. Registre national | Sept peuples ou aucun ; impression de la narodnost | Art. 102 : personnel, volontaire ; rectification unique pendant 3 ans ; sinon autre registre après 15 ans ; retrait libre ; effet différé |
-| 4. Langue du document | Standard occidental, central ou oriental | Attribut du document, pas du titulaire |
-| 5. Déclaration | Récapitulatif, déclaration d'adhésion libre, consentements, envoi | Déclaration et consentement au traitement obligatoires ; consentement explicite au registre national s'il y en a un |
+| 1. Identité | Nom, prénoms, sexe (F/M), date de naissance, adresse e-mail | Nom saisi en cyrillique : translittéré en latin v3 ; nom saisi en latin : conservé tel quel |
+| 2. État et registre | Commune, base, résidence ; puis sept peuples ou aucun, impression de la narodnost | État déterminé par la commune, aucun libre choix ; registre, art. 102 : personnel, volontaire ; rectification unique pendant 3 ans ; sinon autre registre après 15 ans ; retrait libre ; effet différé |
+| 3. Carte et déclaration | Standard du document (prérempli), récapitulatif, déclaration d'adhésion libre, consentements, envoi | Déclaration et consentement au traitement obligatoires ; consentement explicite au registre national s'il y en a un |
+
+- **Aperçu** : le recto de la carte se remplit pendant la saisie ; le numéro n'y figure qu'à la délivrance.
+- **Brouillon** : gardé dans l'onglet seulement (`sessionStorage`, clé `bk-reg-draft`), effacé à sa
+  fermeture, à la délivrance ou à l'envoi ; ni la déclaration ni les consentements n'y sont gardés.
+- « Edit » dans le récapitulatif mène au champ, puis ramène directement au récapitulatif.
+- Rattachement par la résidence : la résidence dans la Confédération est acquise, elle n'est pas demandée.
+- Décision : ADR `docs/decisions/2026-12-22-parcours-trois-etapes.md`.
 
 ## État de rattachement
 
@@ -46,12 +51,13 @@ Trois bases, dans cet ordre :
 - Résidence déclarée : dans la Confédération ou à l'étranger. Le citoyen établi à
   l'étranger vote dans son État de rattachement.
 - L'index des communes est `portail/data/opstine.json`, généré par
-  `scripts/build_stats.py` : 1 461 entrées `[nom v3, ISO, code d'État, nom du recensement ou
+  `scripts/build_stats.py` : 1 462 entrées `[nom v3, ISO, code d'État, nom du recensement ou
   "" s'il est identique, nom GADM si différent]`. Le nom affiché et imprimé sur la carte est
   la forme v3 (`scripts/toponymie_v3.py`, ADR 2026-10-25-toponymie-v3-option-1.md) ; les noms
   officiels restent cherchables. Il couvre les communes des 48 États territoriaux, les
   gradske opštine de Beograd, Stolična (Sofija), les neuf communes de Sarajevo, Zagreb et le
-  Turopoļe, Brčko et Mostar.
+  Turopoļe, Brčko et Mostar, et Skopje elle-même (VS-45), que le recensement partage en communes.
+  Les noms étrangers des grandes villes (Belgrade, Sofia, Fiume…) sont cherchables, jamais affichés.
 - **Brčko (BK-95) et Mostar (MO-96)** ne sont pas des États : on peut s'y rattacher, et
   chacune forme sa propre circonscription pour le Kongres, avec au moins un délégué
   (art. 39 et 103, v4.4).
