@@ -216,11 +216,6 @@
    "sre": "Opština porěkla roditeļa, děda ili bake",
    "ist": "Obštinata na proizhod na roditel, djado ili baba"
   },
-  "A personal and voluntary choice among the seven peoples, or none. A first enrolment may be rectified once within three years, then another register only after fifteen years; withdrawal is free. Counts for the Narodni Sabor from the first election held more than a year later (Art. 102, 108).": {
-   "zap": "Osebna in prostovoļna izbira med sedmimi narodi ali nobenim. Prvi vpis je mogoče v treh letih enkrat popraviti, nato je drug register mogoč šele po petnajstih letih; izstop je prost. Za Skupščino narodov veļa od prvih volitev, ki potekajo več kot leto dni pozneje (čl. 102, 108).",
-   "sre": "Lični i dobrovoļni izbor jednog od sedam naroda ili nijednog. Prvi upis može se jednom ispraviti u roku od tri godine, a upis u drugi registar moguć je tek nakon petnaest godina; istupañe je slobodno. Računa se za Narodni Sabor od prvih izbora održanih više od godinu dana kasnije (čl. 102, 108).",
-   "ist": "Ličen i dobrovolen izbor meždu sedemte naroda ili nikoj ot tjah. Pãrvoto vpisvane može da bãde popraveno vednãž v ramkite na tri godini, a sled tova drug registãr e vãzmožen edva sled petnadeset godini; ottegļaneto e svobodno. Važi za Sãbranieto na narodite ot pãrvite izbori, provedeni poveče ot godina po-kãsno (čl. 102, 108)."
-  },
   "A public view of confederal digital citizenship: confirmed registrations by national register and by state, with the daily series. Totals only, never individual records.": {
    "zap": "Javni pregled konfederalnega digitalnega državļanstva: potrjene prijave po narodnih registrih in po državah, z dnevnimi podatki. Samo skupna števila, nikoli posamezni vpisi.",
    "ist": "Publičen pregled na konfederalnoto digitalno graždanstvo: potvãrdeni zajavki po narodni registri i po dãržavi, s dnevni danni. Samo obobšteni stojnosti, nikoga individualni zapisi.",
@@ -471,10 +466,10 @@
    "ist": "Členove na {0}",
    "zap": "Členi: {0}"
   },
-  "As it will appear on your card. Names written in Cyrillic are transcribed into the unified Latin alphabet; Latin names are kept exactly as typed.": {
-   "zap": "Tako, kot bo zapisano na vaši izkaznici. Imena v cirilici se prečrkujejo v enotno latinično abecedo; imena v latinici ostanejo natanko takšna, kot ste jih vnesli.",
-   "sre": "Onako kako će pisati na vašoj karti. Imena napisana ćirilicom prenose se u jedinstvenu latinicu; imena napisana latinicom ostaju tačno onakva kakva su unesena.",
-   "ist": "Taka, kakto šte bãdat izpisani na kartata vi. Imenata, napisani na kirilica, se transkribirat v edinnata latinska azbuka; imenata na latinica se zapazvat točno kakto sa vãvedeni."
+  "As on your card. Cyrillic names are transcribed into the unified Latin alphabet; Latin names are kept exactly as typed.": {
+   "zap": "Kot na vaši izkaznici. Imena v cirilici se prečrkujejo v enotno latinično abecedo; imena v latinici ostanejo natanko takšna, kot ste jih vnesli.",
+   "sre": "Kao na vašoj karti. Imena napisana ćirilicom prenose se u jedinstvenu latinicu; imena napisana latinicom ostaju tačno onakva kakva su unesena.",
+   "ist": "Kakto na kartata vi. Imenata na kirilica se transkribirat v edinnata latinska azbuka; imenata na latinica se zapazvat točno kakto sa vãvedeni."
   },
   "As the child's parent or legal guardian (by filiation or adoption), I declare that he becomes a citizen of the Balkan Confederation (Art. 37, 38). I may amend or withdraw this declaration at any time.": {
    "zap": "Kot starš ali zakoniti skrbnik otroka (po poreklu ali s posvojitvijo) izjavļam, da otrok postane državļan Balkanske Konfederacije (čl. 37, 38). To izjavo lahko kadar koli spremenim ali prekličem.",
@@ -566,6 +561,11 @@
    "ist": "Obratno kãm portala",
    "sre": "Nazad na portal"
   },
+  "Back to the summary": {
+   "zap": "Nazaj na povzetek",
+   "sre": "Nazad na pregled",
+   "ist": "Nazad kãm obobštenieto"
+  },
   "Balkan by territory, South Slavic by language and kinship: fifty-two states govern themselves within a single confederal order founded on equality and direct democracy.": {
    "zap": "Po ozemļu balkanska, po jeziku in sorodstvu južnoslovanska: dvainpetdeset držav se samostojno upravļa v enotnem konfederalnem redu, ki temeļi na enakopravnosti in neposredni demokraciji.",
    "ist": "Balkanska po teritorija, južnoslavjanska po ezik i rodstvo, Konfederacijata obediñava petdeset i dve dãržavi, koito se samoupravļavat v edinen konfederalen red, osnovan na ravnopravieto i prjakata demokracija.",
@@ -576,20 +576,15 @@
    "sre": "Balkanska panorama / jadranska obala",
    "ist": "Balkanska panorama / Adriatičesko krajbrežie"
   },
-  "Basis of attachment": {
-   "zap": "Podlaga pripadnosti",
-   "sre": "Osnova pripadnosti",
-   "ist": "Osnovanie za prinadležnost"
-  },
   "Become a citizen": {
    "zap": "Postanite državļan",
    "ist": "Stanete graždanin",
    "sre": "Postanite državļanin"
   },
-  "Become a citizen in five steps": {
-   "zap": "Postanite državļan v petih korakih",
-   "sre": "Postanite državļanin u pet koraka",
-   "ist": "Stanete graždanin v pet stãpki"
+  "Become a citizen in three steps": {
+   "zap": "Postanite državļan v treh korakih",
+   "sre": "Postanite državļanin u tri koraka",
+   "ist": "Stanete graždanin v tri stãpki"
   },
   "Begin reading": {
    "sre": "Počnite čitati",
@@ -615,6 +610,11 @@
    "zap": "Beograd",
    "sre": "Beograd",
    "ist": "Beograd"
+  },
+  "Blue": {
+   "sre": "Plava",
+   "ist": "Siño",
+   "zap": "Modra"
   },
   "Borders and customs, transport routes and waterways, confederal buildings and staff, the police of Brčko and Mostar, protected natural areas, reinforcement of State police on request.": {
    "zap": "Meje in carina, prometne in plovne poti, konfederalne stavbe in osebje, policija v Brčkem in Mostarju, zavarovana naravna območja, okrepitev državne policije na zahtevo.",
@@ -721,6 +721,11 @@
    "sre": "Otkažite",
    "ist": "Otkaz"
   },
+  "Card and declaration": {
+   "zap": "Izkaznica in izjava",
+   "sre": "Karta i izjava",
+   "ist": "Karta i deklaracija"
+  },
   "Card issue": {
    "zap": "Izdaja izkaznice",
    "sre": "Izdañe karte",
@@ -786,6 +791,11 @@
    "ist": "Centralen standart (središñi)",
    "zap": "Osredñi standard (središñi)"
   },
+  "Change what you need, then confirm: a new card is issued.": {
+   "zap": "Spremenite, kar je treba, in potrdite: izda se nova izkaznica.",
+   "sre": "Izměnite što je potrebno, a zatim potvrdite: izdaje se nova karta.",
+   "ist": "Promenete kakvoto e nužno i potvãrdete: izdava se nova karta."
+  },
   "Chapter {0}": {
    "zap": "Razdelek {0}",
    "sre": "Poglavļe {0}",
@@ -850,6 +860,11 @@
    "sre": "Izaberite pol koji se navodi na karti.",
    "ist": "Izberete pola, kojto da bãde posočen na kartata.",
    "zap": "Izberite spol, ki bo naveden na izkaznici."
+  },
+  "Choose the wording of the card, check your details and declare that you join of your own free will. The card is then issued.": {
+   "zap": "Izberite jezik izkaznice, preverite svoje podatke in izjavite, da se pridružujete po svoji svobodni voļi. Nato se izkaznica izda.",
+   "sre": "Izaberite jezik karte, prověrite svoje podatke i izjavite da pristupate po svojoj slobodnoj voļi. Karta se zatim izdaje.",
+   "ist": "Izberete ezika na kartata, proverete dannite si i deklarirajte, če se prisãediñavate po svoja svobodna voļa. Sled tova kartata se izdava."
   },
   "Citizen card": {
    "zap": "Državļanska izkaznica",
@@ -1186,11 +1201,6 @@
    "ist": "Konsolidiran proekt na Konfederalnata konstitucija, v2",
    "zap": "Prečiščeni osnutek konfederalne Ustave, v2"
   },
-  "Consolidated text, version {0} of {1}.": {
-   "sre": "Objediñeni tekst, verzija {0} od {1}",
-   "ist": "Konsolidiran tekst, versija {0} ot {1}",
-   "zap": "Prečiščeno besedilo, različica {0} z dne {1}."
-  },
   "Consolidated text, version {0} of {1}: a preamble and {2} articles in {3} titles. Official acts are published in the unified South Slavic Latin alphabet and in the three regional standards; this is the English text.": {
    "sre": "Objediñeni tekst, verzija {0} od {1}: preambula i {2} {2#one:član;few:člana;other:članova} u {3} {3#one:glavi;few:glave;other:glava}. Službeni akti objavļuju se jedinstvenom južnoslovenskom latinicom i u tri regionalna standarda; ovo je tekst na engleskom.",
    "ist": "Konsolidiran tekst, versija {0} ot {1}: preambjul i {2} {2#one:člen;other:člena} v {3} {3#one:glava;other:glavi}. Oficialnite aktove se publikuvat na edinnata južnoslavjanska latinica i v trite regionalni standarta; tova e tekstãt na anglijski ezik.",
@@ -1510,11 +1520,6 @@
    "zap": "Imenik 52 držav",
    "sre": "Imenik 52 države",
    "ist": "Ukazatel na vsičkite 52 dãržavi"
-  },
-  "Document language": {
-   "zap": "Jezik dokumenta",
-   "ist": "Ezik na dokumenta",
-   "sre": "Jezik dokumenta"
   },
   "Double majority: a majority of voters across the Confederation and a majority of the States, 27 of 52. Each State counts as one vote, decided by its own voters.": {
    "sre": "Dvostruka većina: većina birača u čitavoj Konfederaciji i većina država, 27 od 52. Svaka država ima jedan glas, o kojem odlučuju ñeni birači.",
@@ -1840,11 +1845,6 @@
    "zap": "Pet vodoravnih pasov rdeče in srebrne barve; od droga zelen trikotnik z zlatim sijočim soncem; višavje Stranxe na vratih Anatolije.",
    "ist": "Pet horizontalni ivici v červeno i srebãrno; otkãm drevkata zelen triãgãlnik sãs zlatno sijaešto slãnce; Stranxa, planinata pred portite na Anadola.",
    "sre": "Pet horizontalnih traka, crvenih i srebrnih; od kopļa zeleni trougao sa zlatnim zrakastim suncem; planine Stranxe na vratima Anadolije."
-  },
-  "Five steps, a few minutes. Your state, your national register and the language of your card are three independent choices. The language may be changed at any time; a first national register may be rectified once within three years, otherwise another register only fifteen years after your enrolment (Art. 102).": {
-   "zap": "Pet korakov, nekaj minut. Vaša država, vaš narodni register in jezik vaše izkaznice so tri neodvisne izbire. Jezik lahko spremenite kadar koli; prvi narodni register lahko v treh letih enkrat popravite, sicer se lahko v drug register vpišete šele petnajst let po vpisu (čl. 102).",
-   "ist": "Pet stãpki, ñakolko minuti. Vašata dãržava, vašijat naroden registãr i ezikãt na kartata vi sa tri nezavisimi izbora. Ezikãt može da bãde promeñan po vsjako vreme; pãrvijat naroden registãr može da bãde popraven vednãž v srok ot tri godini, a inače drug registãr e vãzmožen edva petnadeset godini sled vpisvaneto vi (čl. 102).",
-   "sre": "Pet koraka, nekoliko minuta. Vaša država, vaš narodni registar i jezik vaše karte tri su nezavisna izbora. Jezik se može izměniti u svako doba; prvi narodni registar može se jednom ispraviti u roku od tri godine, a inače je upis u drugi registar moguć tek petnaest godina nakon vašeg upisa (čl. 102)."
   },
   "For": {
    "zap": "Za",
@@ -2446,6 +2446,11 @@
    "ist": "Zakon za ezicite",
    "zap": "Zakon o jezikih"
   },
+  "Learn more": {
+   "zap": "Več o tem",
+   "sre": "Saznajte više",
+   "ist": "Naučete poveče"
+  },
   "Legislature": {
    "sre": "Zakonodavna vlast",
    "ist": "Zakonodatelna vlast",
@@ -2541,11 +2546,6 @@
    "sre": "Opština",
    "ist": "Obština"
   },
-  "Municipality of origin": {
-   "zap": "Domovinska občina",
-   "ist": "Obština na proizhod",
-   "sre": "Opština porěkla"
-  },
   "My citizen card": {
    "zap": "Moja državļanska izkaznica",
    "sre": "Moja državļanska karta",
@@ -2571,11 +2571,6 @@
    "sre": "Ime, pol i datum rođeña, kao na karti. Imena napisana ćirilicom prenose se u jedinstvenu latinicu. Od navršenih 18 godina.",
    "ist": "Ime, pol i data na raždane, kakto na kartata. Imenata na kirilica se transkribirat v edinnata latinska azbuka. Vãzmožno sled navãršvane na 18 godini."
   },
-  "Name, sex, date of birth": {
-   "zap": "Ime, spol, datum rojstva",
-   "ist": "Ime, pol, data na raždane",
-   "sre": "Ime, pol, datum rođeña"
-  },
   "Narodni Sabor": {
    "zap": "Skupščina narodov",
    "sre": "Narodni Sabor",
@@ -2590,11 +2585,6 @@
    "zap": "Narodni register",
    "ist": "Naroden registãr",
    "sre": "Narodni registar"
-  },
-  "Blue": {
-   "sre": "Plava",
-   "ist": "Siño",
-   "zap": "Modra"
   },
   "Navy field charged with the golden roundel of the Republic of Western Herzegovina, the Croatian chequy gules-argent within a laurel wreath, with the legend REPUBLIKA ZAPADNA HERCEGOVINA in capitals of gold.": {
    "zap": "Temnomodro poļe z zlatim medaļonom Republike Zapadne Hercegovine: hrvaška rdeče-srebrna šahovnica v lovorovem vencu z napisom REPUBLIKA ZAPADNA HERCEGOVINA v zlatih velikih črkah.",
@@ -3091,11 +3081,6 @@
    "ist": "Registãr na naselenieto, 1.01.2026 g.",
    "sre": "Registar stanovništva, 1. 1. 2026."
   },
-  "Preamble and table of titles": {
-   "sre": "Preambula i pregled glava",
-   "ist": "Preambjul i spisãk na glavite",
-   "zap": "Preambula in seznam poglavij"
-  },
   "Preamble and Titles I bis, IV, V, VI and VII, 53 articles, published in full.": {
    "sre": "Preambula i glave I bis, IV, V, VI i VII (53 člana), objavļene u potpunosti.",
    "ist": "Preambjul i glavi I bis, IV, V, VI i VII, 53 člena, publikuvani izcjalo.",
@@ -3105,6 +3090,11 @@
    "zap": "Predsedstvo, sedem resorjev in način odločaña sveta",
    "sre": "Predsědništvo, sedam resora i način odlučivaña",
    "ist": "Predsedatelstvo, sedem resora i vzemane na rešenija v sãveta"
+  },
+  "Preview. The number is assigned when the card is issued.": {
+   "zap": "Predogled. Številka se dodeli ob izdaji izkaznice.",
+   "sre": "Pregled karte. Broj se doděļuje pri izdavañu.",
+   "ist": "Pregled. Nomerãt se opredeļa pri izdavaneto na kartata."
   },
   "Previous": {
    "sre": "Prethodna",
@@ -3210,11 +3200,6 @@
    "sre": "Rang {0} od {1}",
    "ist": "Mjasto {0} ot {1}",
    "zap": "{0}. mesto od {1}"
-  },
-  "Read": {
-   "sre": "Pročitajte",
-   "ist": "Pročetete",
-   "zap": "Preberi"
   },
   "Red": {
    "sre": "Crvena",
@@ -3346,15 +3331,15 @@
    "ist": "Stãpki na zajavkata",
    "sre": "Koraci prijave"
   },
-  "Registration takes five steps. The card is kept on this device until the confederal register opens.": {
-   "zap": "Prijava poteka v petih korakih. Izkaznica se hrani v tej napravi, dokler konfederalni register ne začne delovati.",
-   "sre": "Prijava ima pet koraka. Karta se čuva na ovom uređaju dok konfederalni registar ne počne s radom.",
-   "ist": "Zajavkata se podava v pet stãpki. Kartata se sãhrañava na tova ustrojstvo, dokato konfederalnijat registãr započne rabota."
+  "Registration takes three steps. The card is kept on this device until the confederal register opens.": {
+   "zap": "Prijava poteka v treh korakih. Izkaznica se hrani v tej napravi, dokler konfederalni register ne začne delovati.",
+   "sre": "Prijava ima tri koraka. Karta se čuva na ovom uređaju dok konfederalni registar ne počne s radom.",
+   "ist": "Zajavkata se podava v tri stãpki. Kartata se sãhrañava na tova ustrojstvo, dokato konfederalnijat registãr započne rabota."
   },
-  "Registration takes five steps; your card is sent to you by e-mail. Already a citizen? Open the link from your card e-mail, or ask for a new one.": {
-   "zap": "Prijava poteka v petih korakih; izkaznico prejmete po e-pošti. Ste že državļan? Odprite povezavo iz e-poštnega sporočila z izkaznico ali zaprosite za novo.",
-   "sre": "Prijava ima pet koraka; karta vam se šaļe e-poštom. Već ste državļanin? Otvorite link iz poruke s vašom kartom ili zatražite novi.",
-   "ist": "Zajavkata se podava v pet stãpki; kartata vi se izprašta po imejl. Veče ste graždanin? Otvorete vrãzkata ot imejla s kartata si ili poiskajte nova."
+  "Registration takes three steps; your card is sent to you by e-mail. Already a citizen? Open the link from your card e-mail, or ask for a new one.": {
+   "zap": "Prijava poteka v treh korakih; izkaznico prejmete po e-pošti. Ste že državļan? Odprite povezavo iz e-poštnega sporočila z izkaznico ali zaprosite za novo.",
+   "sre": "Prijava ima tri koraka; karta vam se šaļe e-poštom. Već ste državļanin? Otvorite link iz poruke s vašom kartom ili zatražite novi.",
+   "ist": "Zajavkata se podava v tri stãpki; kartata vi se izprašta po imejl. Veče ste graždanin? Otvorete vrãzkata ot imejla s kartata si ili poiskajte nova."
   },
   "Registrations · last 30 days": {
    "sre": "Prijave · zadñih 30 dana",
@@ -3380,16 +3365,6 @@
    "zap": "prebivališče",
    "sre": "prebivalište",
    "ist": "mestoživeene"
-  },
-  "Review and issue": {
-   "zap": "Pregled in izdaja",
-   "ist": "Pregled i izdavane",
-   "sre": "Prověra i izdavañe"
-  },
-  "Review, declaration of free accession and issue of the citizen card.": {
-   "zap": "Pregled, izjava o svobodnem pristopu in izdaja državļanske izkaznice.",
-   "sre": "Prověra podataka, izjava o slobodnom pristupañu i izdavañe državļanske karte.",
-   "ist": "Pregled, deklaracija za svobodno prisãediñavane i izdavane na graždanskata karta."
   },
   "Revising the Constitution": {
    "zap": "Spremiñañe ustave",
@@ -3536,15 +3511,15 @@
    "sre": "Služba izvan svoje države",
    "ist": "Služba izvãn svojata dãržava"
   },
-  "Set by the municipality of origin, one's own or a parent's or grandparent's for the diaspora, otherwise by residence. Constituency for the Kongres. Not a free choice (Art. 38).": {
-   "zap": "Določa jo domovinska občina, lastna ali, za diasporo, občina enega od staršev ali starih staršev, sicer prebivališče. Volilna enota za Kongres. Ni predmet svobodne izbire (čl. 38).",
-   "sre": "Određuje se prema opštini porěkla, ličnoj ili, za dijasporu, opštini roditeļa, děda ili bake, a inače prema prebivalištu. Izborna jedinica za Kongres. Nije stvar slobodnog izbora (čl. 38).",
-   "ist": "Opredeļa se ot obštinata na proizhod (sobstvenata ili, za diasporata, tazi na roditel, djado ili baba), a pri lipsa na takava – ot mestoživeeneto. Izbiratelen rajon za Kongresa. Ne e predmet na svoboden izbor (čl. 38)."
-  },
   "Sets the grammatical form of your nation on the card.": {
    "zap": "Določa slovnično obliko vaše narodnosti na izkaznici.",
    "sre": "Određuje gramatički oblik narodnosti na vašoj karti.",
    "ist": "Opredeļa gramatičeskata forma, v kojato narodnostta vi se izpisva na kartata."
+  },
+  "Sets the wording of the card only. It is not recorded as a personal characteristic (Art. 128).": {
+   "zap": "Določa samo besedilo izkaznice. Ne zabeleži se kot osebna značilnost (čl. 128).",
+   "sre": "Određuje samo tekst karte. Ne bilěži se kao lična osobina (čl. 128).",
+   "ist": "Opredeļa samo teksta na kartata. Ne se zapisva kato lična harakteristika (čl. 128)."
   },
   "Seven councillors, one for each constituent people, govern the Confederation together. Each heads a department seated in one of the four capitals, and the presidency passes from one to the next every year. No one governs alone ({0}).": {
    "zap": "Sedem svetnikov, po eden za vsak konstitutivni narod, skupaj vlada Konfederaciji. Vsak vodi resor s sedežem v eni od štirih prestolnic, predsedstvo pa vsako leto preide z enega na drugega. Nihče ne vlada sam ({0}).",
@@ -3721,6 +3696,11 @@
    "ist": "Specifikacija na edinnata južnoslavjanska latinica, v3.0",
    "zap": "Specifikacija enotne južnoslovanske latinice, v3.0"
   },
+  "State and register": {
+   "zap": "Država in register",
+   "sre": "Država i registar",
+   "ist": "Dãržava i registãr"
+  },
   "State Flag": {
    "sre": "Državna zastava",
    "ist": "Dãržavno zname",
@@ -3896,10 +3876,10 @@
    "ist": "Vãorãženi sili i Konfederalna žandarmerija s nejnata Granična ohrana po vãnšnite granici, kakto i graždanska zaštita.",
    "sre": "Oružane snage i Konfederalna Žandarmerija, čija Granična Straža čuva spoļne granice, kao i civilna zaštita."
   },
-  "The Balkan Confederation is a house one enters by choice and remains in by consent. Confederal citizenship is declarative: it is requested online in five steps and takes effect when the citizen card is issued (Art. 37). It opens the right to take part in confederal consultations and votes.": {
-   "zap": "Balkanska Konfederacija je dom, v katerega se vstopa po izbiri in v katerem se ostaja s soglasjem. Konfederalno državļanstvo je deklarativno: zañ se zaprosi po spletu v petih korakih, veļati pa začne z izdajo državļanske izkaznice (čl. 37). Daje pravico do sodelovaña v konfederalnih posvetovañih in glasovañih.",
-   "sre": "Balkanska Konfederacija je dom u koji se ulazi po izboru i u kojem se ostaje po pristanku. Konfederalno državļanstvo je deklarativno: traži se preko interneta u pet koraka i počiñe važiti izdavañem državļanske karte (čl. 37). Ono daje pravo na participaciju u konfederalnim konsultacijama i glasañima.",
-   "ist": "Balkanskata Konfederacija e dom, v kojto se vliza po izbor i v kojto se ostava po sãglasie. Konfederalnoto graždanstvo e deklarativno: zajavjava se onlajn v pet stãpki i poražda dejstvie s izdavaneto na graždanskata karta (čl. 37). To dava pravo na učastie v konfederalnite dopitvanija i glasuvanija."
+  "The Balkan Confederation is a house one enters by choice and remains in by consent. Confederal citizenship is declarative: it is requested online in three steps and takes effect when the citizen card is issued (Art. 37). It opens the right to take part in confederal consultations and votes.": {
+   "zap": "Balkanska Konfederacija je dom, v katerega se vstopa po izbiri in v katerem se ostaja s soglasjem. Konfederalno državļanstvo je deklarativno: zañ se zaprosi po spletu v treh korakih, veļati pa začne z izdajo državļanske izkaznice (čl. 37). Daje pravico do sodelovaña v konfederalnih posvetovañih in glasovañih.",
+   "sre": "Balkanska Konfederacija je dom u koji se ulazi po izboru i u kojem se ostaje po pristanku. Konfederalno državļanstvo je deklarativno: traži se preko interneta u tri koraka i počiñe važiti izdavañem državļanske karte (čl. 37). Ono daje pravo na participaciju u konfederalnim konsultacijama i glasañima.",
+   "ist": "Balkanskata Konfederacija e dom, v kojto se vliza po izbor i v kojto se ostava po sãglasie. Konfederalnoto graždanstvo e deklarativno: zajavjava se onlajn v tri stãpki i poražda dejstvie s izdavaneto na graždanskata karta (čl. 37). To dava pravo na učastie v konfederalnite dopitvanija i glasuvanija."
   },
   "The Balkan Education Area, school mobility and the common history core, universities, research, sport and the confederal heritage; culture remains with the States.": {
    "zap": "Balkanski izobraževalni prostor, šolska mobilnost in skupno jedro zgodovine, univerze, raziskave, šport in konfederalna dediščina; kultura ostaja v pristojnosti držav.",
@@ -4401,6 +4381,11 @@
    "sre": "Ovaj link se ne može iskoristiti",
    "ist": "Tazi vrãzka ne može da bãde izpolzvana"
   },
+  "This municipality is": {
+   "zap": "Ta občina je",
+   "sre": "Ova opština je",
+   "ist": "Tazi obština e"
+  },
   "This number was issued, then cancelled by its holder or replaced after a change of state.": {
    "sre": "Ovaj broj je postojao, ali ga je vlasnik poništio ili je zaměñen novim nakon proměne države pripadnosti.",
    "ist": "Tozi nomer e bil izdaden, a sled tova anuliran ot pritežateļa si ili zamenen sled smjana na dãržavata.",
@@ -4410,6 +4395,11 @@
    "zap": "To traja nekaj sekund.",
    "sre": "Ovo traje nekoliko sekundi.",
    "ist": "Tova otnema ñakolko sekundi."
+  },
+  "Three steps, a few minutes. Your card takes shape as you fill in the form.": {
+   "zap": "Trije koraki, nekaj minut. Vaša izkaznica nastaja, medtem ko izpolñujete obrazec.",
+   "sre": "Tri koraka, nekoliko minuta. Vaša karta nastaje dok popuñavate obrazac.",
+   "ist": "Tri stãpki, ñakolko minuti. Kartata vi se oformja, dokato popãlvate formuļara."
   },
   "Title III, Chapter 2, Articles 55 to 99: foreign relations, defence, education, culture, environment, transport, road classification, energy, economy and currency, social security, civil and criminal law. 153 articles.": {
    "sre": "Glava III, poglavļe 2, članovi 55 do 99: odnosi sa stranim državama, odbrana, obrazovañe, kultura, životna sredina, transport, razvrstavañe puteva, energija, ekonomija i valuta, socijalna sigurnost, građansko i krivično pravo. 153 člana.",
@@ -4586,6 +4576,11 @@
    "sre": "Veće Zajednica",
    "ist": "Sãvet na obštnostite"
   },
+  "Voluntary. It gives you a vote for the Narodni Sabor and need not match your state. A first choice can be rectified once within three years; otherwise another register opens only fifteen years after you enrol (Art. 102).": {
+   "zap": "Prostovoļno. Daje vam glas za Skupščino narodov in ni nujno, da se ujema z vašo državo. Prvo izbiro lahko v treh letih enkrat popravite; sicer je drug register dostopen šele petnajst let po vpisu (čl. 102).",
+   "sre": "Dobrovoļno. Daje vam pravo glasa za Narodni Sabor i ne mora odgovarati vašoj državi. Prvi izbor može se jednom ispraviti u roku od tri godine; inače je drugi registar dostupan tek petnaest godina nakon upisa (čl. 102).",
+   "ist": "Dobrovolno. Dava vi pravo na glas za Sãbranieto na narodite i ne e nužno da sãvpada s vašata dãržava. Pãrvijat izbor može da bãde popraven vednãž v srok ot tri godini; inače drug registãr e dostãpen edva petnadeset godini sled vpisvaneto (čl. 102)."
+  },
   "vote by national register": {
    "sre": "glasaju po narodnom registru",
    "ist": "glasuvat po narodni registri",
@@ -4631,11 +4626,6 @@
    "ist": "Zapaden standart (zapadni)",
    "zap": "Zahodni standard (zapadni)"
   },
-  "Western, central or eastern standard for the wording of the card. Language belongs to the document, not to its holder.": {
-   "zap": "Zahodni, osredñi ali vzhodni standard za besedilo izkaznice. Jezik pripada dokumentu, ne ñegovemu imetniku.",
-   "sre": "Zapadni, središñi ili istočni standard za tekst karte. Jezik je svojstvo dokumenta, a ne osobe na koju dokument glasi.",
-   "ist": "Zapaden, centralen ili iztočen standart za teksta na kartata. Ezikãt prinadleži na dokumenta, a ne na negovija pritežatel."
-  },
   "When the defence of the country is authorised, the Confederal Assembly elects a commander-in-chief with the rank of general.": {
    "zap": "Ko je obramba dežele odobrena, Konfederalna skupščina izvoli vrhovnega poveļnika s činom generala.",
    "sre": "Kada je odobrena upotreba oružanih snaga za odbranu zemļe, Konfederalna skupština bira vrhovnog komandanta s činom generala.",
@@ -4645,6 +4635,11 @@
    "zap": "Občina mojega rojstva ali občina, v kateri je vpisana moja družina",
    "sre": "Opština rođeña ili opština u kojoj je upisana moja porodica",
    "ist": "Mjastoto, kãdeto sãm roden, ili obštinata, v kojato e vpisano semejstvoto mi"
+  },
+  "Where you or your family come from, or where you live if you have no origin in the Confederation.": {
+   "zap": "Kraj, od koder izhajate vi ali vaša družina, ali kraj, kjer živite, če v Konfederaciji nimate porekla.",
+   "sre": "Město odakle ste vi ili vaša porodica, ili město gdě živite ako u Konfederaciji nemate porěklo.",
+   "ist": "Mjastoto, otkãdeto ste vie ili semejstvoto vi, ili mjastoto, kãdeto živeete, ako ñamate proizhod v Konfederacijata."
   },
   "Wherever five of the seven national delegations must approve, those five must also represent a majority of the citizens enrolled in the national registers. In the Konfederalno Veće, a decision without consensus needs four councillors whose peoples hold that majority, or five councillors. No coalition of small peoples can decide against the two largest together, and the borders of the States stay as founded.": {
    "sre": "Kad god je potrebno odobreñe pet od sedam narodnih delegacija, tih pet mora predstavļati i većinu državļana upisanih u narodne registre. U Konfederalnom Veću za odluku bez konsenzusa potrebni su glasovi četiri većnika čiji narodi čine tu većinu ili glasovi pet većnika. Nijedna koalicija malih naroda ne može odlučivati protiv dva najveća naroda zajedno, a granice država ostaju onakve kakve su utvrđene pri osnivañu.",
@@ -4670,6 +4665,11 @@
    "zap": "Brez soglasja so za odločitev potrebni glasovi štirih svetnikov, katerih narodi predstavļajo večino vpisanih državļanov, ali glasovi petih svetnikov.",
    "ist": "Bez konsensus rešenieto iziskva četirima sãvetnici, čiito narodi sãstavļavat mnozinstvoto ot vpisanite graždani, ili petima sãvetnici.",
    "sre": "Bez konsenzusa za odluku su potrebni glasovi četiri većnika čiji narodi čine većinu upisanih državļana ili glasovi pet većnika."
+  },
+  "Wording of the card": {
+   "zap": "Besedilo izkaznice",
+   "sre": "Tekst karte",
+   "ist": "Tekst na kartata"
   },
   "Writing": {
    "zap": "Pisava",
@@ -4716,6 +4716,11 @@
    "sre": "Vaša karta je evidentirana u konfederalnom registru. Link iz poruke s vašom kartom otvara je na bilo kojem uređaju; sačuvajte tu poruku i ne šaļite je drugima.",
    "ist": "Kartata vi e vpisana v konfederalnija registãr. Vrãzkata v imejla s kartata vi ja otvarja na vsjako ustrojstvo; zapazete tozi imejl i ne go prepraštajte."
   },
+  "Your choice": {
+   "zap": "Vaša izbira",
+   "sre": "Vaš izbor",
+   "ist": "Vašijat izbor"
+  },
   "Your citizen card is sent to this address once you confirm it. It is used for nothing else and never published.": {
    "sre": "Vaša državļanska karta šaļe se na ovu adresu kad je potvrdite. Adresa se ne koristi ni u koju drugu svrhu i nikad se ne objavļuje.",
    "ist": "Graždanskata vi karta se izprašta na tozi adres, sled kato go potvãrdite. Toj ne se izpolzva za ništo drugo i nikoga ne se publikuva.",
@@ -4746,10 +4751,20 @@
    "sre": "Vaš upis se evidentira u svakom slučaju. Niko ne može biti primoran izjasniti se o svojoj narodnosti: ako iskļučite ovu opciju, na karti će stajati crtica.",
    "ist": "Vpisvaneto vi se zapisva i v dvata slučaja. Nikoj ne može da bãde prinuždavan da deklarira narodnostta si: ako premahnete otmetkata, na kartata šte stoi tire."
   },
+  "Your entries stay in this tab until you finish and are erased when you close it.": {
+   "zap": "Vaši vnosi ostanejo v tem zavihku, dokler ne končate, in se izbrišejo, ko ga zaprete.",
+   "sre": "Vaši unosi ostaju u ovoj kartici pregledača dok ne završite i brišu se kada je zatvorite.",
+   "ist": "Vãvedenoto ostava v tozi razdel na brauzãra, dokato prikļučite, i se iztriva, kogato go zatvorite."
+  },
   "Your explicit consent is required to record your national register.": {
    "sre": "Za unos vašeg narodnog registra potreban je vaš izričit pristanak.",
    "ist": "Neobhodimo e izričnoto vi sãglasie, za da bãde zapisan narodnijat vi registãr.",
    "zap": "Za zabeležbo vašega narodnega registra je potrebna vaša izrecna privolitev."
+  },
+  "Your municipality sets your state, your constituency for the Kongres: it is not a free choice (Art. 38). Enrolment in a national register is voluntary and gives you a vote for the Narodni Sabor (Art. 102, 108).": {
+   "zap": "Vaša občina določa vašo državo, ki je vaša volilna enota za Kongres: ta izbira ni prosta (čl. 38). Vpis v narodni register je prostovoļen in vam daje glas za Skupščino narodov (čl. 102, 108).",
+   "sre": "Vaša opština određuje vašu državu, koja je vaša izborna jedinica za Kongres: taj izbor nije slobodan (čl. 38). Upis u narodni registar je dobrovoļan i daje vam pravo glasa za Narodni Sabor (čl. 102, 108).",
+   "ist": "Vašata obština opredeļa vašata dãržava, kojato e vašijat izbiratelen rajon za Kongresa: tozi izbor ne e svoboden (čl. 38). Vpisvaneto v naroden registãr e dobrovolno i vi dava pravo na glas za Sãbranieto na narodite (čl. 102, 108)."
   },
   "Your number {0} is kept; a new card is issued.": {
    "zap": "Vaša številka {0} se ohrani; izda se nova izkaznica.",
@@ -4780,6 +4795,11 @@
    "zap": "Vaša država izhaja iz vaše domovinske občine, po zgledu švicarskega <i translate=\"no\">lieu d'origine</i>. Je vaša volilna enota za Kongres in država, na katere referendumih glasujete. Ni predmet svobodne izbire (čl. 38, 39).",
    "sre": "Vaša država određuje se prema vašoj opštini porěkla, po uzoru na helvetski <i translate=\"no\">lieu d'origine</i>. To je vaša izborna jedinica za Kongres i država na čijim referendumima glasate. Nije stvar slobodnog izbora (čl. 38, 39).",
    "ist": "Dãržavata vi se opredeļa ot obštinata vi na proizhod, po primera na švejcarskoto <i translate=\"no\">lieu d'origine</i>. Tja e vašijat izbiratelen rajon za Kongresa i dãržavata, v čiito referendumi glasuvate. Tja ne e predmet na svoboden izbor (čl. 38, 39)."
+  },
+  "Your state follows from your municipality. It is not a free choice (Art. 38).": {
+   "zap": "Vaša država izhaja iz vaše občine. Izbira ni prosta (čl. 38).",
+   "sre": "Vaša država proizlazi iz vaše opštine. Izbor nije slobodan (čl. 38).",
+   "ist": "Vašata dãržava sledva ot vašata obština. Izborãt ne e svoboden (čl. 38)."
   },
   "Your state of attachment changes: a new number is issued and {0} is retired.": {
    "zap": "Vaša država pripadnosti se spremeni: dodeli se nova številka, {0} pa preneha veļati.",

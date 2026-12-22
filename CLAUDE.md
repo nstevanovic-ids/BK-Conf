@@ -234,7 +234,8 @@ infrastructure numérique). Haute exigence de cohérence interne.
   carte (`scripts/build_carte.py`, somme des lumières de chaque contour = `stats.json`)
 - `opstine.json` (index commune → État du parcours citoyen) est généré par
   `scripts/build_stats.py` avec `stats.json` et `lights.json`
-- Parcours citoyen : `#/register` (5 étapes) et `#/citizen` (carte TD1) ; règles dans
+- Parcours citoyen : `#/register` (3 étapes : Identité ; État et registre ; Carte et déclaration ; recto de la
+  carte dessiné pendant la saisie par `regLive`, brouillon dans l'onglet seul, ADR 2026-12-22-parcours-trois-etapes.md) et `#/citizen` (carte TD1) ; règles dans
   docs/canon/citoyennete.md (ADR 2026-10-15-parcours-citoyennete.md). Rattachement par la
   commune, jamais par libre choix ; narodnost hors zone de lecture automatique ; registre
   national : rectification unique dans les trois ans d'une première inscription, sinon autre

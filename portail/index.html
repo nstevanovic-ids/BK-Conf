@@ -1075,22 +1075,27 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
 /* ============================================================
    CITIZENSHIP, registration wizard (#/register) and card (#/citizen)
    ============================================================ */
-.steps.s5{grid-template-columns:repeat(5,1fr)}
-.reg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
-.regnav{position:sticky;top:var(--hdr,150px);list-style:none;counter-reset:rs;
-  border-left:1px solid var(--line-2);margin-left:12px}
-.regnav li{position:relative;padding:8px 0 12px 24px;font-size:var(--fs-3);font-weight:600;color:var(--ink-3)}
-.regnav li::before{counter-increment:rs;content:counter(rs);position:absolute;left:-12px;top:7px;
-  width:23px;height:23px;border-radius:50%;background:var(--bg);border:1px solid var(--line-2);
-  display:flex;align-items:center;justify-content:center;font-size:var(--fs-1);color:var(--ink-3)}
-.regnav li small{display:block;font-weight:500;font-size:var(--fs-1);color:var(--ink-3)}
-.regnav li.done{color:var(--ink-2)}
-.regnav li.done a:hover{color:var(--gold-ink)}
-.regnav li.done::before{content:'';border-color:var(--good);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233c6b46' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.6'/%3E%3C/svg%3E") center/13px no-repeat}
-[data-theme="dark"] .regnav li.done::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235fa06f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.6'/%3E%3C/svg%3E")}
-.regnav li.on{color:var(--ink)}
-.regnav li.on::before{background:var(--indigo);border-color:var(--indigo);color:#fff}
-[data-theme="dark"] .regnav li.on::before{background:var(--gold-2);border-color:var(--gold-2);color:#1a1205}
+/* Three steps in line above the form; the card, drawn live, beside it (above it on a phone). */
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:20px 36px;align-items:start}
+.regnav{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0}
+.regnav li{border-top:3px solid var(--line-2);padding-top:9px;font-size:var(--fs-3);font-weight:600;color:var(--ink-3)}
+.regnav button{background:none;border:none;padding:5px 0;margin:-5px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.regnav button:hover{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+.regnav li.done{color:var(--ink-2);border-top-color:var(--good)}
+.regnav li.on{color:var(--ink);border-top-color:var(--gold)}
+.regprev{position:sticky;top:calc(var(--hdr,150px) + 16px);margin:0}
+.regprev svg{display:block;width:100%;height:auto;border-radius:3.74% / 5.93%;box-shadow:0 1px 2px rgba(20,24,40,.10),0 10px 26px rgba(20,24,40,.12)}
+.regprev figcaption{font-size:var(--fs-1);color:var(--ink-3);margin-top:10px;line-height:1.5}
+.regpanel h2:focus{outline:none}
+.regpanel h3{font-size:var(--fs-6);margin:18px 0 4px}
+.regbar .btn-ghost{white-space:nowrap}
+.regpanel h3:not(:first-of-type){margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.regpanel .sub{font-size:var(--fs-3);color:var(--ink-2);line-height:1.6;margin:0 0 14px;max-width:62ch}
+.regpanel .privacy{margin:0 0 18px}
+.fld [aria-invalid="true"]:not([type=radio]):not([type=checkbox]){border-color:var(--red)}
+.redit{background:none;border:none;padding:5px 0;margin:-5px 0 -5px 8px;font-family:inherit;font-size:var(--fs-2);font-weight:700;
+  color:var(--gold-ink);cursor:pointer}
+.redit:hover{text-decoration:underline;text-underline-offset:3px}
 .regpanel{padding:28px 30px}
 .regpanel h2{font-size:var(--fs-7);margin-bottom:6px}
 .regpanel .lead{font-size:var(--fs-4);margin-bottom:22px}
@@ -1294,22 +1299,19 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
 .vtable summary{cursor:pointer;font-size:var(--fs-2);font-weight:700;color:var(--ink-2);padding:6px 0}
 @media(max-width:960px){.kpis.k4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.vbar{grid-template-columns:minmax(0,1fr) 40% 44px}}
-@media(max-width:1100px){.steps.s5{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:960px){
-  .reg{grid-template-columns:1fr;gap:18px}
-  .regnav{position:static;display:flex;border-left:none;margin-left:0;
-    border-bottom:1px solid var(--line-2);overflow-x:auto}
-  .regnav li{flex:1;min-width:0;padding:34px 6px 10px;text-align:center;font-size:var(--fs-1)}
-  .regnav li::before{left:50%;top:4px;transform:translateX(-50%)}
-  .regnav li small{display:none}
+  .reg{grid-template-columns:minmax(0,1fr);gap:16px}
+  .regprev{position:static;order:0;max-width:430px;width:100%}
+  .regpanel{order:1}
   .idcards{grid-template-columns:1fr;max-width:620px}
-  .steps.s5{grid-template-columns:1fr}
 }
 @media(max-width:680px){
   .frow,.opts.cols2{grid-template-columns:1fr}
   .regpanel{padding:20px 16px}
-  .regnav li:not(.on){font-size:0}
-  .regnav li:not(.on) a{font-size:0}
+  .regnav li{font-size:var(--fs-2);line-height:1.3}
+  .regprev .rp{aspect-ratio:856/366;overflow:hidden;border-radius:12px 12px 0 0;border-bottom:1px solid var(--line-2)}
+  .regprev svg{box-shadow:none}
+  .regprev figcaption{margin-top:6px}
   .attach{flex-direction:column;align-items:flex-start}
 }
 </style>
@@ -2946,7 +2948,7 @@ function vParticipation(){
     <div class="eyebrow" data-i18n="h_civic">Civic life</div>
     <h1 data-i18n="h_digital">Confederal digital citizenship</h1>
     <p class="lead">${L`The Balkan Confederation is a house one enters by choice and remains in by
-    consent. Confederal citizenship is declarative: it is requested online in five steps and takes
+    consent. Confederal citizenship is declarative: it is requested online in three steps and takes
     effect when the citizen card is issued (Art. 37). It opens the right to take part in confederal
     consultations and votes.`}</p>
   </section>
@@ -2957,29 +2959,21 @@ function vParticipation(){
       ${L`One state for the Kongres, one people for the Narodni Sabor.`}</div></div>
   </section>
   <section class="section reveal" style="animation-delay:.05s">
-    <div class="h2row"><h2 data-i18n="h_five_steps">Registration in five steps</h2></div>
-    <div class="steps s5">
+    <div class="h2row"><h2 data-i18n="h_three_steps">Registration in three steps</h2></div>
+    <div class="steps">
       <div class="step"><div class="sn">1</div>
         <h4 data-i18n="h_step_identity">Identity</h4>
         <p>${L`Name, sex and date of birth, as on the card. Cyrillic names are transcribed into the
         unified Latin alphabet. Open from the age of 18.`}</p></div>
       <div class="step"><div class="sn">2</div>
-        <h4 data-i18n="h_step_state">State of attachment</h4>
-        <p>${L`Set by the municipality of origin, one's own or a parent's or grandparent's for the
-        diaspora, otherwise by residence. Constituency for the Kongres. Not a free choice (Art. 38).`}</p></div>
+        <h4 data-i18n="h_step_statereg">State and register</h4>
+        <p>${L`Your municipality sets your state, your constituency for the Kongres: it is not a free
+        choice (Art. 38). Enrolment in a national register is voluntary and gives you a vote for the
+        Narodni Sabor (Art. 102, 108).`}</p></div>
       <div class="step"><div class="sn">3</div>
-        <h4 data-i18n="h_step_register">National register</h4>
-        <p>${L`A personal and voluntary choice among the seven peoples, or none. A first enrolment
-        may be rectified once within three years, then another register only after fifteen years;
-        withdrawal is free. Counts for the Narodni Sabor from the first election held more than a
-        year later (Art. 102, 108).`}</p></div>
-      <div class="step"><div class="sn">4</div>
-        <h4 data-i18n="h_step_language">Document language</h4>
-        <p>${L`Western, central or eastern standard for the wording of the card. Language belongs to
-        the document, not to its holder.`}</p></div>
-      <div class="step"><div class="sn">5</div>
-        <h4 data-i18n="h_step_declaration">Declaration</h4>
-        <p>${L`Review, declaration of free accession and issue of the citizen card.`}</p></div>
+        <h4 data-i18n="h_step_card">Card and declaration</h4>
+        <p>${L`Choose the wording of the card, check your details and declare that you join of your own
+        free will. The card is then issued.`}</p></div>
     </div>
     <div class="cert" style="margin-top:16px">
       <svg class="cemb" viewBox="0 0 100 100" id="certEmblem"></svg>
@@ -3101,17 +3095,13 @@ function vDashboard(){
 /* ============================================================
    CITIZENSHIP, registration wizard (#/register) and citizen card
    (#/citizen). Canon : docs/canon/citoyennete.md
-   ADR : docs/decisions/2026-10-15-parcours-citoyennete.md
+   ADR : docs/decisions/2026-10-15-parcours-citoyennete.md, 2026-12-22-parcours-trois-etapes.md
    ============================================================ */
 const CIT_KEY='bk-citizen';
 let CIT_MEM=null;          // fallback when browser storage is unavailable
-let REG=null;              // registration draft (in memory until issue)
-const REG_STEPS=[
- [N('Identity'),N('Name, sex, date of birth')],
- [N('State of attachment'),N('Municipality of origin')],
- [N('National register'),N('Narodni Sabor')],
- [N('Document language'),N('Regional standard')],
- [N('Declaration'),N('Review and issue')]];
+let REG=null;              // registration draft, copied to sessionStorage (this tab only) until issue
+const DRAFT_KEY='bk-reg-draft';
+const REG_STEPS=[N('Identity'),N('State and register'),N('Card and declaration')];
 function citLoad(){
   try{const v=localStorage.getItem(CIT_KEY);if(v)return JSON.parse(v);}catch(e){}
   return CIT_MEM;
@@ -3226,11 +3216,15 @@ const cleanName=s=>cyr2lat(String(s||'').replace(/\s+/g,' ').trim());
 
 /* --- municipality of origin index (portail/data/opstine.json) --- */
 let OPX=null;
+/* Names of large cities in other languages: searchable, never displayed. */
+const OP_EXO={Beograd:'Belgrade|Belgrad|Belgrado',Sofija:'Sofia|Sophia',Skopje:'Uskup|Skoplje|Shkup',Zagreb:'Agram',
+ 'Ļubļana':'Laibach|Lubiana',Maribor:'Marburg',Celje:'Cilli',Koper:'Capodistria',Rijeka:'Fiume',Split:'Spalato',Zadar:'Zara',
+ Pula:'Pola',Dubrovnik:'Ragusa','Novi Sad':'Ujvidek|Neusatz',Subotica:'Szabadka',Bitola:'Monastir',Plovdiv:'Philippopolis'};
 function opIndex(){
   /* [v3 name, ISO, state, official name or "", GADM name] : the official and GADM
      names stay searchable, so Trebinje finds Trebiñe */
-  if(!OPX)OPX=OPSTINE.map(r=>{const al=r.slice(3).filter(Boolean);
-    return {n:r[0],iso:r[1],c:r[2],alt:al[0]||'',k:fold(r[0]),ka:al.map(fold)};});
+  if(!OPX)OPX=OPSTINE.map(r=>{const al=r.slice(3).filter(Boolean),ex=OP_EXO[r[0]]||OP_EXO[al[0]];
+    return {n:r[0],iso:r[1],c:r[2],alt:al[0]||'',k:fold(r[0]),ka:al.concat(ex?ex.split('|'):[]).map(fold)};});
   return OPX;
 }
 function opSearch(q){
@@ -3249,7 +3243,9 @@ function opSearch(q){
     if(sc>=0)out.push([sc,o]);
   }
   out.sort((a,b)=>b[0]-a[0]||a[1].k.localeCompare(b[1].k));
-  return out.slice(0,8).map(x=>x[1]);
+  /* "Grad Užice" beside "Užice" in the same state: one entry is enough */
+  const has=new Set(out.map(x=>x[1].k+'|'+x[1].c));
+  return out.map(x=>x[1]).filter(o=>!(o.k.startsWith('grad ')&&has.has(o.k.slice(5)+'|'+o.c))).slice(0,8);
 }
 
 /* --- card wording : language is an attribute of the document ---------- */
@@ -3346,7 +3342,7 @@ function cardHeader(id,L,right){
 function cardFront(c){
   const L=CARD_L[c.std]||CARD_L.central,s=byCode(c.origin.c)||{n:c.origin.n,c:c.origin.c};
   const nat=c.showNat?natForm(c):'';
-  const sex=c.sex==='F'?'Ž / F':'M / M';
+  const sex=c.sex==='F'?'Ž / F':c.sex==='M'?'M / M':'';   // vide dans l'aperçu avant le choix
   const motto=('NAŠ DOM · OUR HOME · ').repeat(9);
   return cardBase('cf',c,`
     ${cardRosette(612,300,230,74,36,CK.azur,.07)}
@@ -3461,10 +3457,26 @@ async function cardImage(c,side){
 /* --- wizard ------------------------------------------------------------ */
 const REG_EXTRA=()=>({consent:false,consentData:false,consentReg:false,ts:'',busy:false,sent:null,apiErr:'',err:{}});
 function regBlank(){return{step:0,email:'',surname:'',given:'',sex:'',dob:'',basis:'',origin:null,
-  res:'',people:'',showNat:true,std:'',...REG_EXTRA()};}
+  res:'',people:'',showNat:true,std:'',stdSet:false,ret:false,...REG_EXTRA()};}
 function regFromCitizen(c){return{step:0,email:c.email||'',surname:c.surname,given:c.given,sex:c.sex,dob:c.dob,
   basis:c.basis,origin:c.origin,res:c.abroad?'abroad':'in',people:c.people,showNat:c.showNat,
-  std:c.std,...REG_EXTRA()};}
+  std:c.std,stdSet:true,ret:false,...REG_EXTRA()};}
+/* Draft of the form, in this tab only: it survives a reload and disappears with the tab.
+   Declaration and consents are never kept. A draft started for another card is ignored. */
+const DRAFT_F=['step','email','surname','given','sex','dob','basis','origin','res','people','showNat','std','stdSet','ret'];
+const draftOf=()=>{const c=citLoad();return c?c.num+'.'+(c.card||1):'';};
+function draftSave(){
+  if(!REG||REG.sent)return;
+  const d={of:draftOf()};DRAFT_F.forEach(k=>{d[k]=REG[k];});
+  try{sessionStorage.setItem(DRAFT_KEY,JSON.stringify(d));}catch(e){}
+}
+function draftClear(){try{sessionStorage.removeItem(DRAFT_KEY);}catch(e){}}
+function draftLoad(){
+  try{const d=JSON.parse(sessionStorage.getItem(DRAFT_KEY)||'null');
+    if(!d||d.of!==draftOf())return null;
+    const r=regBlank();DRAFT_F.forEach(k=>{if(d[k]!==undefined)r[k]=d[k];});
+    r.step=Math.min(2,Math.max(0,r.step|0));return r;}catch(e){return null;}
+}
 /* National register (Art. 102). A first enrolment is probationary for three years and may be
    rectified once to another register; otherwise another register only fifteen years after the
    last enrolment. Withdrawal is free and does not shorten the lock; a withdrawal during the
@@ -3510,16 +3522,16 @@ function regErrors(i){
     else if(ageOn(R.dob,isoToday())<18)e.dob=L`Registration is open from the age of 18 (Art. 104). Under 18, a parent who holds a card declares the child from his own card.`;
   }
   if(i===1){
-    if(!R.basis)e.basis=L`Choose the basis of your attachment.`;
     if(!R.origin)e.origin=L`Choose a municipality from the list.`;
+    if(!R.basis)e.basis=L`Choose the basis of your attachment.`;
     if(!R.res)e.res=L`Tell us where you live.`;
     else if(R.basis==='residence'&&R.res==='abroad')e.res=L`Attachment by residence requires living in the Confederation.`;
   }
-  if(i===2&&!R.people)e.people=L`Choose a register, or no register.`;
-  if(i===2&&R.people&&R.people!=='none'){const rr=regRule(citLoad());
+  if(i===1&&!R.people)e.people=L`Choose a register, or no register.`;
+  if(i===1&&R.people&&R.people!=='none'){const rr=regRule(citLoad());
     if(rr&&rr.mode==='lock'&&R.people!==rr.p)e.people=L`Another register is open to you from ${dmy(rr.until)}, fifteen years after your enrolment (Art. 102).`;}
-  if(i===3&&!R.std)e.std=L`Choose the language of your card.`;
-  if(i===4){
+  if(i===2&&!R.std)e.std=L`Choose the language of your card.`;
+  if(i===2){
     if(!R.consent)e.consent=L`The declaration is required to issue the card.`;
     if(apiOn()&&!remoteCit()&&!R.consentData)e.consent_data=L`Your consent to the processing of your data is required.`;
     if(apiOn()&&R.people&&R.people!=='none'&&!R.consentReg)e.consent_register=L`Your explicit consent is required to record your national register.`;
@@ -3527,7 +3539,7 @@ function regErrors(i){
   }
   return e;
 }
-const regErr=k=>REG.err[k]?`<div class="err" role="alert">${esc(REG.err[k])}</div>`:'';
+const regErr=k=>REG.err[k]?`<div class="err" id="rE_${k}" data-f="${k}">${esc(REG.err[k])}</div>`:'';
 function regOpt(field,val,title,sub,extra,type,off){
   const on=REG[field]===val;
   return `<label class="opt${on?' on':''}${off?' off':''}"><input type="${type||'radio'}" name="r_${field}" value="${esc(val)}"${on?' checked':''}${off?' disabled':''}
@@ -3578,14 +3590,14 @@ function regPrivacy(){
     view, amend or delete your registration at any time from the link in your card e-mail; deletion is
     immediate and final.`}${ct}</p></details>`;
 }
+const regMore=h=>`<details class="privacy"><summary>${L`Learn more`}</summary>${h}</details>`;
 function regStepHTML(i){
   const R=REG;
   if(i===0){
     const prev=(hasCyr(R.surname)||hasCyr(R.given))
       ?L`Card spelling: <b translate="no">${esc(cleanName(R.surname).toUpperCase())}</b> · <b translate="no">${esc(cleanName(R.given).toUpperCase())}</b>`:'';
-    return `<h2 data-i18n="h_step_identity">Identity</h2>
-    <p class="lead">${L`As it will appear on your card. Names written in Cyrillic are transcribed
-    into the unified Latin alphabet; Latin names are kept exactly as typed.`}</p>
+    return `<h2 tabindex="-1" data-i18n="h_step_identity">Identity</h2>
+    <p class="sub">${L`As on your card. Cyrillic names are transcribed into the unified Latin alphabet; Latin names are kept exactly as typed.`}</p>
     <div class="frow">
       <div class="fld"><label class="fl" for="rSur">${L`Surname`}</label>
         <input id="rSur" type="text" autocomplete="family-name" spellcheck="false" value="${esc(R.surname)}"
@@ -3595,87 +3607,74 @@ function regStepHTML(i){
           oninput="regSet('given',this.value)">${regErr('given')}</div>
     </div>
     <div class="hint" id="rPrev" style="margin:-8px 0 16px">${prev}</div>
-    ${regMailField()}
     <div class="frow">
       <div class="fld"><span class="fl">${L`Sex`}</span>
         <div class="opts cols2">${regOpt('sex','F',L`Female`,'<abbr translate="no">Ž · F</abbr>')}${regOpt('sex','M',L`Male`,'<abbr translate="no">M · M</abbr>')}</div>
         <div class="hint">${L`Sets the grammatical form of your nation on the card.`}</div>${regErr('sex')}</div>
       <div class="fld"><label class="fl" for="rDob">${L`Date of birth`}</label>
-        <input id="rDob" type="date" max="${isoToday()}" min="1900-01-01" value="${esc(R.dob)}"
+        <input id="rDob" type="date" autocomplete="bday" max="${isoToday()}" min="1900-01-01" value="${esc(R.dob)}"
           oninput="regSet('dob',this.value)" onchange="regSet('dob',this.value)">
         <div class="hint">${L`Registration is open from the age of 18, the age of the vote (Art. 104). A child under 18 is declared by a parent from his own card.`}</div>${regErr('dob')}</div>
-    </div>`;
+    </div>
+    ${regMailField()}`;
   }
   if(i===1){
-    return `<h2 data-i18n="h_step_state">State of attachment</h2>
-    <p class="lead">${L`Your state follows from your municipality of origin, in the manner of a
-    Swiss <i translate="no">lieu d'origine</i>. It is your constituency for the Kongres and the state whose
-    referendums you vote in. It is not a free choice (Art. 38, 39).`}</p>
-    <div class="fld"><span class="fl">${L`Basis of attachment`}</span><div class="opts">
-      ${regOpt('basis','own',L`My municipality of origin`,L`Where I was born, or the municipality my family is registered in`)}
-      ${regOpt('basis','ancestry',L`A parent's or grandparent's municipality of origin`,L`For the diaspora, up to the second generation`)}
-      ${regOpt('basis','residence',L`My municipality of residence`,L`For residents with no origin in the Confederation`)}
-    </div>${regErr('basis')}</div>
+    const sx=R.sex==='F'?'f':'m',rr=regRule(citLoad()),lk=!!rr&&rr.mode==='lock';
+    const Ln=rr&&PEUPLES[rr.p]?esc(L((REG_PEO_LAB[rr.p]||{}).reg||'')):'';
+    return `<h2 tabindex="-1" data-i18n="h_step_statereg">State and register</h2>
+    <h3 data-i18n="h_step_state">State of attachment</h3>
+    <p class="sub">${L`Your state follows from your municipality. It is not a free choice (Art. 38).`}</p>
     <div class="fld"><label class="fl" for="rMun">${L`Municipality`}</label>
       <div class="ac"><input id="rMun" type="search" autocomplete="off" spellcheck="false" role="combobox"
         aria-expanded="false" aria-controls="rMunList" aria-autocomplete="list"
         placeholder="${L`e.g. Kragujevac, Trebiñe, Ohrid, Plovdiv`}" value="${esc(R.origin?R.origin.n:'')}"
         oninput="regSearch(this.value)" onkeydown="regSearchKey(event)" onfocus="regSearch(this.value)">
       <div class="aclist" id="rMunList" role="listbox" hidden></div></div>
-      <div class="hint">${L`${fmtN(OPSTINE.length)} municipalities of the 52 states and the two confederal
-        municipalities. Cyrillic and spellings without diacritics are accepted.`}</div>${regErr('origin')}
+      <div class="hint">${L`Where you or your family come from, or where you live if you have no origin in the Confederation.`}</div>${regErr('origin')}
     </div>
     <div id="rAttach">${regAttachCard(R.origin)}</div>
-    <div class="fld" style="margin-top:18px"><span class="fl">${L`Residence`}</span><div class="opts cols2">
+    <div class="fld" style="margin-top:18px"><span class="fl">${L`This municipality is`}</span><div class="opts">
+      ${regOpt('basis','own',L`My municipality of origin`,L`Where I was born, or the municipality my family is registered in`)}
+      ${regOpt('basis','ancestry',L`A parent's or grandparent's municipality of origin`,L`For the diaspora, up to the second generation`)}
+      ${regOpt('basis','residence',L`My municipality of residence`,L`For residents with no origin in the Confederation`)}
+    </div>${regErr('basis')}</div>
+    <div class="fld" id="rResBox"${R.basis==='residence'?' hidden':''}><span class="fl">${L`Residence`}</span><div class="opts cols2">
       ${regOpt('res','in',L`In the Confederation`)}
       ${regOpt('res','abroad',L`Abroad · diaspora`,L`You vote in your state of attachment`)}
-    </div>${regErr('res')}</div>`;
-  }
-  if(i===2){
-    const sx=R.sex==='F'?'f':'m',rr=regRule(citLoad()),lk=!!rr&&rr.mode==='lock';
-    const Ln=rr&&PEUPLES[rr.p]?esc(L((REG_PEO_LAB[rr.p]||{}).reg||'')):'';
-    return `<h2 data-i18n="h_step_register">National register</h2>
-    <p class="lead">${L`Every citizen may enrol in the register of the constituent people of his
-    choice. The choice is personal and voluntary and need not match the people of your state.
-    A first enrolment is probationary for three years and may be rectified once; after that,
-    another register is open only fifteen years after your enrolment. You may withdraw at any
-    time. An enrolment counts for the Narodni Sabor from the first election held more than a
-    year later (Art. 102).`}</p>
+    </div>${regErr('res')}</div>
+    ${regMore(`<p>${L`Your state follows from your municipality of origin, in the manner of a
+    Swiss <i translate="no">lieu d'origine</i>. It is your constituency for the Kongres and the state whose
+    referendums you vote in. It is not a free choice (Art. 38, 39).`}</p><p>${L`${fmtN(OPSTINE.length)} municipalities of the 52 states and the two confederal
+        municipalities. Cyrillic and spellings without diacritics are accepted.`}</p>`)}
+    <h3 data-i18n="h_step_register">National register</h3>
+    <p class="sub">${L`Voluntary. It gives you a vote for the Narodni Sabor and need not match your state. A first choice can be rectified once within three years; otherwise another register opens only fifteen years after you enrol (Art. 102).`}</p>
     ${lk?`<div class="notice" style="margin:0 0 14px">${L`<b>Register locked until ${esc(dmy(rr.until))}.</b> You enrolled in
     ${Ln} on ${esc(dmy(rr.since))}. You may stay or withdraw;
     another register is open to you from ${esc(dmy(rr.until))} (Art. 102).`}</div>`
     :rr?`<div class="notice" style="margin:0 0 14px">${L`<b>Probationary enrolment until ${esc(dmy(rr.prob))}.</b> You enrolled in
     ${Ln} on ${esc(dmy(rr.since))}. Until then you may rectify it once, to another
     register; the fifteen-year lock then runs from the rectification (Art. 102).`}</div>`:''}
-    <div class="opts cols2">
+    <div class="fld"><span class="fl">${L`Your choice`}</span><div class="opts cols2">
       ${Object.entries(PEUPLES).map(([k,p])=>regOpt('people',k,LANG==='en'?esc(p.name):esc(L(p.en)),LANG==='en'?esc(p.en):'',esc(p[sx]||''),'',lk&&k!==rr.p)).join('')}
       ${regOpt('people','none',L`No register`,L`Kongres and referendums only`)}
-    </div>${regErr('people')}
-    <div class="notice">${L`<b>Enrolled:</b> you elect the Kongres in your state and the ten delegates of
-    your people to the Narodni Sabor, in one constituency covering the whole Confederation (Art. 108).
-    <b>Not enrolled:</b> you keep all civic rights and vote for the Kongres and in referendums, but not
-    for the Narodni Sabor (Art. 102).`}</div>
+    </div>${regErr('people')}</div>
     <div class="fld" style="margin-top:16px"${R.people&&R.people!=='none'?'':' hidden'} id="rNatBox">
       <label class="opt${R.showNat?' on':''}"><input type="checkbox"${R.showNat?' checked':''}
-        onchange="REG.showNat=this.checked;this.closest('.opt').classList.toggle('on',this.checked)">
+        onchange="REG.showNat=this.checked;regLive();draftSave();this.closest('.opt').classList.toggle('on',this.checked)">
         <div><b>${L`Print my nation on the card`}</b><span>${L`Your enrolment is recorded either way. No one may be
         compelled to declare his nation: if you untick this box the card shows a dash.`}</span></div></label>
-    </div>`;
+    </div>
+    ${regMore(`<p>${L`Every citizen may enrol in the register of the constituent people of his
+    choice. The choice is personal and voluntary and need not match the people of your state.
+    A first enrolment is probationary for three years and may be rectified once; after that,
+    another register is open only fifteen years after your enrolment. You may withdraw at any
+    time. An enrolment counts for the Narodni Sabor from the first election held more than a
+    year later (Art. 102).`}</p><p>${L`<b>Enrolled:</b> you elect the Kongres in your state and the ten delegates of
+    your people to the Narodni Sabor, in one constituency covering the whole Confederation (Art. 108).
+    <b>Not enrolled:</b> you keep all civic rights and vote for the Kongres and in referendums, but not
+    for the Narodni Sabor (Art. 102).`}</p>`)}`;
   }
-  if(i===3){
-    const ex=k=>{const L=CARD_L[k];return `${L.sur} · ${L.dob} · ${L.exp}`;};
-    return `<h2 data-i18n="h_step_language">Language of the document</h2>
-    <p class="lead">${L`Language is an attribute of the document, not of its holder. The standard you
-    choose sets the wording of your card; it is not recorded as a personal characteristic and does
-    not limit the standard you use anywhere else (Art. 128, 130).`}</p>
-    <div class="opts">
-      ${['western','central','eastern'].map(k=>regOpt('std',k,
-        `${L(STD_NAME[k][0])}${LANG==='en'?` <span style="display:inline;color:var(--ink-3);font-weight:500">· ${STD_NAME[k][1]}</span>`:''}`,
-        L(STD_NAME[k][2])+' · <i translate="no">'+esc(ex(k))+'</i>')).join('')}
-    </div>${regErr('std')}
-    <div class="hint" style="margin-top:10px">${L`English is printed beside every label. The card is written in
-    the unified Latin alphabet; the Cyrillic alphabet remains free in public and private life (Art. 129).`}</div>`;
-  }
+  const ex=k=>{const L=CARD_L[k];return `${L.sur} · ${L.dob} · ${L.exp}`;};
   const s=R.origin&&byCode(R.origin.c),p=PEUPLES[R.people];
   const nat=R.people==='none'?L`No register`:p?(LANG==='en'?`${esc(p.name)} (${esc(p.en)})`:esc(L(p.en))):'';
   const cur=citLoad();
@@ -3694,17 +3693,28 @@ function regStepHTML(i){
   const reissue=cur?(cur.origin.c===(R.origin&&R.origin.c)
     ?L`Your number ${cn} is kept; a new card is issued.`
     :L`Your state of attachment changes: a new number is issued and ${cn} is retired.`):'';
-  const row=(k,v,st)=>`<tr><td>${k}</td><td>${v} <a class="seeall" style="margin-left:8px" href="javascript:regGo(${st})">${L`Edit`}</a></td></tr>`;
-  return `<h2 data-i18n="h_step_declaration">Declaration</h2>
-    <p class="lead">${L`Check your details, then confirm that you join of your own free will.`}</p>
+  const row=(k,v,st,f)=>`<tr><td>${k}</td><td>${v} <button type="button" class="redit" onclick="regEdit(${st},'${f}')" aria-label="${L`Edit`} : ${k}">${L`Edit`}</button></td></tr>`;
+  return `<h2 tabindex="-1" data-i18n="h_step_card">Card and declaration</h2>
+    <h3 data-i18n="h_step_language">Document language</h3>
+    <p class="sub">${L`Sets the wording of the card only. It is not recorded as a personal characteristic (Art. 128).`}</p>
+    <div class="fld"><span class="fl">${L`Wording of the card`}</span><div class="opts">
+      ${['western','central','eastern'].map(k=>regOpt('std',k,
+        `${L(STD_NAME[k][0])}${LANG==='en'?` <span style="display:inline;color:var(--ink-3);font-weight:500">· ${STD_NAME[k][1]}</span>`:''}`,
+        L(STD_NAME[k][2])+' · <i translate="no">'+esc(ex(k))+'</i>')).join('')}
+    </div>${regErr('std')}</div>
+    ${regMore(`<p>${L`Language is an attribute of the document, not of its holder. The standard you
+    choose sets the wording of your card; it is not recorded as a personal characteristic and does
+    not limit the standard you use anywhere else (Art. 128, 130).`}</p><p>${L`English is printed beside every label. The card is written in
+    the unified Latin alphabet; the Cyrillic alphabet remains free in public and private life (Art. 129).`}</p>`)}
+    <h3 data-i18n="h_step_declaration">Declaration</h3>
+    <p class="sub">${L`Check your details, then confirm that you join of your own free will.`}</p>
     <table class="dtable">
-      ${row(L`Name`,`<span translate="no"><b>${esc(cleanName(R.surname).toUpperCase())}</b> ${esc(cleanName(R.given))}</span>`,0)}
-      ${row(L`Sex · born`,`${R.sex==='F'?L`Female`:L`Male`} · ${esc(dmy(R.dob))}`,0)}
-      ${row(L`Municipality`,`${esc(R.origin?R.origin.n:'')} <span class="note">(${{own:L`own origin`,ancestry:L`family origin`,residence:L`residence`}[R.basis]||''})</span>`,1)}
-      ${row(L`State of attachment`,s?`${esc(s.n)} · ${esc(s.c)}`:'',1)}
-      ${row(L`Residence`,R.res==='abroad'?L`Abroad · diaspora`:L`In the Confederation`,1)}
-      ${row(L`National register`,nat+(R.people!=='none'?' · '+(R.showNat?L`printed as ${esc(natForm(R))}`:L`not printed`):''),2)}
-      ${row(L`Document language`,esc(STD_NAME[R.std]?L(STD_NAME[R.std][0]):''),3)}
+      ${row(L`Name`,`<span translate="no"><b>${esc(cleanName(R.surname).toUpperCase())}</b> ${esc(cleanName(R.given))}</span>`,0,'surname')}
+      ${row(L`Sex · born`,`${R.sex==='F'?L`Female`:L`Male`} · ${esc(dmy(R.dob))}`,0,'sex')}
+      ${row(L`Municipality`,`${esc(R.origin?R.origin.n:'')} <span class="note">(${{own:L`own origin`,ancestry:L`family origin`,residence:L`residence`}[R.basis]||''})</span>`,1,'origin')}
+      ${row(L`State of attachment`,s?`${esc(s.n)} · ${esc(s.c)}`:'',1,'origin')}
+      ${row(L`Residence`,R.res==='abroad'?L`Abroad · diaspora`:L`In the Confederation`,1,'res')}
+      ${row(L`National register`,nat+(R.people!=='none'?' · '+(R.showNat?L`printed as ${esc(natForm(R))}`:L`not printed`):''),1,'people')}
     </table>
     ${reissue?`<div class="notice">${reissue}</div>`:''}
     ${enrol?`<div class="notice">${enrol}</div>`:''}
@@ -3735,8 +3745,9 @@ function regRender(){
   const nav=document.getElementById('regNav'),pan=document.getElementById('regPanel');
   if(!nav||!pan||!REG)return;
   const i=REG.step;
-  nav.innerHTML=REG_STEPS.map((s,k)=>`<li class="${k<i||REG.sent?'done':k===i?'on':''}"${k===i?' aria-current="step"':''}>
-    ${k<i&&!REG.sent?`<a href="javascript:regGo(${k})">${L(s[0])}</a>`:L(s[0])}<small>${L(s[1])}</small></li>`).join('');
+  if(i===2&&!REG.stdSet)REG.std=regDefaultStd();
+  nav.innerHTML=REG_STEPS.map((s,k)=>`<li class="${k<i||REG.sent?'done':k===i?'on':''}"${k===i&&!REG.sent?' aria-current="step"':''}>${
+    k<i&&!REG.sent?`<button type="button" onclick="regGo(${k})">${L(s)}</button>`:L(s)}</li>`).join('');
   if(REG.sent){
     pan.innerHTML=`<div class="regcount">${L`Registration sent`}</div>
       <h2 data-i18n="h_inbox">Check your inbox</h2>
@@ -3744,66 +3755,126 @@ function regRender(){
       your citizen card is issued the moment you confirm, and sent to the same address.`}</p>
       <div class="notice">${L`Nothing after a few minutes? Look in your spam folder. If the address was wrong,
       go back to the form, correct it and send it again.`}</div>
-      <div class="regbar"><button class="btn btn-ghost" onclick="REG.sent=null;REG.step=0;regRender()">${L`← Back to the form`}</button>
+      <div class="regbar"><button class="btn btn-ghost" onclick="REG.sent=null;REG.step=0;REG.ret=false;regRender()">${L`← Back to the form`}</button>
         <a class="btn btn-primary" href="#/home">${L`Back to the portal`}</a></div>`;
     return;
   }
   const label=!apiOn()?L`Issue my citizen card`:remoteCit()?L`Update my card`:L`Send my registration`;
   pan.innerHTML=`<div class="regcount">${L`Step ${i+1} of ${REG_STEPS.length}`}</div>`+regStepHTML(i)+
     `<div class="regbar">
-      ${i?`<button class="btn btn-ghost" onclick="regGo(${i-1})">${L`← Back`}</button>`:'<span></span>'}
-      ${i<4?`<button class="btn btn-primary" onclick="regNext()">${L`Continue →`}</button>`
+      ${i&&!REG.ret?`<button class="btn btn-ghost" onclick="regGo(${i-1})">${L`← Back`}</button>`:'<span></span>'}
+      ${i<2?`<button class="btn btn-primary" onclick="regNext()">${REG.ret?L`Back to the summary`:L`Continue →`}</button>`
            :`<button class="btn btn-primary" id="rIssue" onclick="regIssue()"${REG.busy?' disabled':''}>${REG.busy?L`Sending…`:label}</button>`}
-    </div>`;
-  if(i===4&&apiOn()&&!remoteCit()){REG.ts='';tsMount('rTs',t=>{REG.ts=t;if(t&&REG.err.ts){delete REG.err.ts;
+    </div>${i<2?`<p class="hint">${L`Your entries stay in this tab until you finish and are erased when you close it.`}</p>`:''}`;
+  regA11y();regLive();draftSave();
+  if(i===2&&apiOn()&&!remoteCit()){REG.ts='';tsMount('rTs',t=>{REG.ts=t;if(t&&REG.err.ts){delete REG.err.ts;
     const e=document.querySelector('#rTs + .err');if(e)e.remove();}});}
+}
+/* Labels, hints and errors tied to their fields for screen readers. */
+function regA11y(){
+  const pan=document.getElementById('regPanel');
+  pan.querySelectorAll('.fld').forEach((f,n)=>{
+    const lab=f.querySelector('span.fl'),grp=f.querySelector('.opts'),er=f.querySelector('.err'),hi=f.querySelector('.hint');
+    if(hi&&!hi.id)hi.id='rH'+n;
+    const d=[er&&er.id,hi&&hi.id].filter(Boolean).join(' ');
+    let t=f.querySelector('input:not([type=radio]):not([type=checkbox])');
+    if(grp&&lab){lab.id='rL'+n;grp.setAttribute('role','radiogroup');grp.setAttribute('aria-labelledby',lab.id);t=grp;}
+    if(!t)return;
+    if(d)t.setAttribute('aria-describedby',d);
+    if(er)t.setAttribute('aria-invalid','true');
+  });
+  pan.querySelectorAll('label.opt + .err').forEach(e=>{const t=e.previousElementSibling.querySelector('input');
+    t.setAttribute('aria-invalid','true');t.setAttribute('aria-describedby',e.id);});
+}
+/* An error leaves as soon as its field is answered. */
+function regClear(k){
+  delete REG.err[k];const e=document.getElementById('rE_'+k);if(!e)return;
+  document.querySelectorAll('#regPanel [aria-describedby]').forEach(x=>{
+    const v=x.getAttribute('aria-describedby').split(' ');if(!v.includes(e.id))return;
+    x.removeAttribute('aria-invalid');const r=v.filter(y=>y!==e.id).join(' ');
+    if(r)x.setAttribute('aria-describedby',r);else x.removeAttribute('aria-describedby');});
+  e.remove();
+}
+/* The card, drawn from the draft. Only its texts are replaced: the ground does not flicker. */
+function regLive(){
+  const box=document.getElementById('regLive');if(!box||!REG)return;
+  const R=REG,t=isoToday(),s=R.origin&&byCode(R.origin.c),cur=citLoad();
+  const same=cur&&R.origin&&cur.origin.c===R.origin.c;
+  const svg=cardFront({num:same?cur.num:`BK-${s?s.k:'XX'}-NNNNNN`,card:1,issued:t,expiry:addYears(t,10),
+    surname:cleanName(R.surname),given:cleanName(R.given),sex:R.sex,dob:R.dob,origin:R.origin||{n:'',c:''},
+    people:R.people,showNat:!!R.people&&R.people!=='none'&&R.showNat,std:R.stdSet?R.std:regDefaultStd()});
+  const old=box.querySelectorAll('text');
+  if(!old.length){box.innerHTML=svg;return;}
+  const d=document.createElement('div');d.innerHTML=svg;
+  d.querySelectorAll('text').forEach((x,k)=>{if(old[k]&&old[k].outerHTML!==x.outerHTML)old[k].replaceWith(x);});
 }
 function regTick(el,f,ek){
   REG[f]=el.checked;el.closest('.opt').classList.toggle('on',el.checked);
-  if(el.checked&&REG.err[ek]){delete REG.err[ek];
-    const e=el.closest('.opt').nextElementSibling;if(e&&e.classList.contains('err'))e.remove();}
+  if(el.checked)regClear(ek);
 }
 function regSet(f,v){
   REG[f]=v;
-  if(REG.err[f]){delete REG.err[f];}
+  if(REG.err[f])regClear(f);
   if(f==='surname'||f==='given'){
     const el=document.getElementById('rPrev');
     if(el)el.innerHTML=(hasCyr(REG.surname)||hasCyr(REG.given))
       ?L`Card spelling: <b translate="no">${esc(cleanName(REG.surname).toUpperCase())}</b> · <b translate="no">${esc(cleanName(REG.given).toUpperCase())}</b>`:'';
   }
+  regLive();draftSave();
 }
 function regPick(f,v){
-  REG[f]=v;delete REG.err[f];
-  document.querySelectorAll(`input[name="r_${f}"]`).forEach(x=>
-    x.closest('.opt').classList.toggle('on',x.value===v));
+  REG[f]=v;regClear(f);
+  document.querySelectorAll(`input[name="r_${f}"]`).forEach(x=>{x.checked=x.value===v;
+    x.closest('.opt').classList.toggle('on',x.value===v);});
+  if(f==='std')REG.stdSet=true;
+  if(f==='basis'){               // attachment by residence: one lives there
+    const b=document.getElementById('rResBox');if(b)b.hidden=v==='residence';
+    if(v==='residence'){REG.res='in';regPick('res','in');}
+  }
   if(f==='people'){const b=document.getElementById('rNatBox');if(b)b.hidden=(v==='none');}
+  regLive();draftSave();
 }
-function regConsent(el){
-  REG.consent=el.checked;el.closest('.opt').classList.toggle('on',el.checked);
-  if(el.checked&&REG.err.consent){delete REG.err.consent;
-    const e=el.closest('.opt').nextElementSibling;if(e&&e.classList.contains('err'))e.remove();}
-}
+function regConsent(el){regTick(el,'consent','consent');}
+const motionOK=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function regShow(){regRender();regTop();
+  const h=document.querySelector('#regPanel h2');if(h)h.focus({preventScroll:true});}
 function regGo(k){
   if(k>REG.step)return;
-  REG.step=k;REG.err={};regRender();regTop();
+  REG.step=k;REG.ret=false;REG.err={};regShow();
+}
+/* From the summary: to the field, then straight back. */
+function regField(f){
+  const el=document.getElementById({surname:'rSur',given:'rGiv',dob:'rDob',email:'rMail',origin:'rMun'}[f])
+    ||document.querySelector(`input[name="r_${f}"]:checked`)||document.querySelector(`input[name="r_${f}"]:not(:disabled)`);
+  if(!el||el.closest('[hidden]'))return false;
+  el.focus({preventScroll:true});(el.closest('.fld')||el).scrollIntoView({block:'center',behavior:motionOK()?'smooth':'auto'});
+  const b=document.getElementById('rMunList');if(b)b.hidden=true;return true;
+}
+function regEdit(k,f){REG.step=k;REG.ret=true;REG.err={};regRender();if(!regField(f))regTop();}
+function regFail(e){
+  REG.err=e;regRender();
+  const er=document.querySelector('#regPanel .err');if(!er)return;
+  if(!regField(er.dataset.f)){const t=er.previousElementSibling&&er.previousElementSibling.querySelector('input');
+    if(t)t.focus({preventScroll:true});er.scrollIntoView({block:'center'});}
 }
 function regNext(){
-  const e=regErrors(REG.step);
-  REG.err=e;
-  if(Object.keys(e).length){regRender();
-    const f=document.querySelector('#regPanel .err');if(f)f.scrollIntoView({block:'center',behavior:'smooth'});return;}
-  if(REG.step===2&&!REG.std)REG.std=regDefaultStd();
-  REG.step++;regRender();regTop();
+  for(let k=REG.step;k<2;k++){
+    const e=regErrors(k);
+    if(Object.keys(e).length){REG.step=k;regFail(e);return;}
+    if(!REG.ret){REG.step=k+1;break;}
+  }
+  if(REG.ret){REG.step=2;REG.ret=false;}
+  REG.err={};regShow();
 }
 function regTop(){
-  const p=document.getElementById('regPanel');if(!p)return;
-  const y=p.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+16);
-  if(scrollY>y)scrollTo({top:y,behavior:'smooth'});
+  const p=document.getElementById('regNav');if(!p)return;
+  const y=p.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+14);
+  if(scrollY>y)scrollTo({top:y,behavior:motionOK()?'smooth':'auto'});
 }
 let REG_AC=[],REG_ACI=-1;
 function regSearch(q){
   const box=document.getElementById('rMunList'),inp=document.getElementById('rMun');if(!box)return;
-  if(REG.origin&&q!==REG.origin.n){REG.origin=null;document.getElementById('rAttach').innerHTML='';}
+  if(REG.origin&&q!==REG.origin.n){REG.origin=null;document.getElementById('rAttach').innerHTML='';regLive();draftSave();}
   REG_AC=opSearch(q);REG_ACI=REG_AC.length?0:-1;
   if(fold(q).length<2){box.hidden=true;inp.setAttribute('aria-expanded','false');return;}
   box.innerHTML=REG_AC.length?REG_AC.map((o,k)=>{const s=byCode(o.c);
@@ -3826,21 +3897,21 @@ function regSearchKey(e){
 }
 function regChoose(k){
   const o=REG_AC[k];if(!o)return;
-  REG.origin={n:o.n,iso:o.iso,c:o.c};delete REG.err.origin;
+  REG.origin={n:o.n,iso:o.iso,c:o.c};regClear('origin');
   const inp=document.getElementById('rMun'),box=document.getElementById('rMunList');
   inp.value=o.n;box.hidden=true;inp.setAttribute('aria-expanded','false');
   document.getElementById('rAttach').innerHTML=regAttachCard(REG.origin);
+  regLive();draftSave();
 }
 document.addEventListener('click',e=>{
   const box=document.getElementById('rMunList');
   if(box&&!box.hidden&&!e.target.closest('.ac'))box.hidden=true;
 });
-const REG_FIELD_STEP={email:0,surname:0,given:0,sex:0,dob:0,basis:1,origin:1,res:1,people:2,std:3};
+const REG_FIELD_STEP={email:0,surname:0,given:0,sex:0,dob:0,basis:1,origin:1,res:1,people:1,std:2};
 async function regIssue(){
   if(REG.busy)return;
-  const e=regErrors(4);REG.err=e;REG.apiErr='';
-  if(Object.keys(e).length){regRender();return;}
-  for(let k=0;k<4;k++){const ek=regErrors(k);if(Object.keys(ek).length){REG.step=k;REG.err=ek;regRender();regTop();return;}}
+  REG.apiErr='';
+  for(const k of [0,1,2]){const e=regErrors(k);if(Object.keys(e).length){REG.ret=k<2;REG.step=k;regFail(e);return;}}
   if(apiOn())return regSubmit();
   const cur=citLoad(),s=byCode(REG.origin.c),today=isoToday();
   const same=cur&&cur.origin.c===REG.origin.c;
@@ -3856,7 +3927,7 @@ async function regIssue(){
     origin:REG.origin,basis:REG.basis,abroad:REG.res==='abroad',
     people:REG.people,reg,showNat:REG.people!=='none'&&REG.showNat,std:REG.std,
     email:String(REG.email||'').trim()||undefined,minors:cur&&cur.minors||undefined};
-  citSave(c);REG=null;go('#/citizen');
+  citSave(c);REG=null;draftClear();go('#/citizen');
 }
 async function regSubmit(){
   const R=REG,rc=remoteCit();
@@ -3868,13 +3939,13 @@ async function regSubmit(){
     :await api('POST','/v1/registrations',{...body,email:String(R.email).trim(),turnstile:tsToken(R.ts)});
   R.busy=false;
   if(res.ok){
-    if(rc){citSave({...res.data.card,access:rc.access});REG=null;go('#/citizen');
+    if(rc){citSave({...res.data.card,access:rc.access});REG=null;draftClear();go('#/citizen');
       setTimeout(()=>toast(L`Your card has been updated.`),400);return;}
-    R.sent=res.data.emailHint||String(R.email).trim();regRender();regTop();return;
+    draftClear();R.sent=res.data.emailHint||String(R.email).trim();regRender();regTop();return;
   }
   const d=res.data||{},f=d.field,msg=d.message?L(d.message):d.message;
   if(res.status===401&&rc){R.apiErr=L`Your access link has expired. Request a new one from the citizen card page.`;}
-  else if(f&&f in REG_FIELD_STEP){R.err={[f]:msg};R.step=REG_FIELD_STEP[f];regRender();regTop();return;}
+  else if(f&&f in REG_FIELD_STEP){R.step=REG_FIELD_STEP[f];R.ret=R.step<2;regFail({[f]:msg});return;}
   else if(f){R.err={[f]:msg};}
   else R.apiErr=msg||L`The registration could not be sent. Please try again.`;
   regRender();
@@ -4010,19 +4081,18 @@ async function accSend(){
 
 function vRegister(){
   const cur=citLoad();
-  if(!REG)REG=cur?regFromCitizen(cur):regBlank();
+  if(!REG)REG=draftLoad()||(cur?regFromCitizen(cur):regBlank());
   return crumb([['Home','#/home'],['Participation','#/participation'],[L`Registration`]])+`
   <section class="section pagehead reveal">
     <div class="eyebrow" data-i18n="h_digital">Confederal digital citizenship</div>
     <h1 data-i18n="${cur?'h_amend':'l_become'}">${cur?'Amend your registration':'Become a citizen'}</h1>
-    <p class="lead">${L`Five steps, a few minutes. Your state, your national register and the language
-    of your card are three independent choices. The language may be changed at any time; a first
-    national register may be rectified once within three years, otherwise another register only
-    fifteen years after your enrolment (Art. 102).`}</p>
+    <p class="lead">${cur?L`Change what you need, then confirm: a new card is issued.`:L`Three steps, a few minutes. Your card takes shape as you fill in the form.`}</p>
   </section>
   <section class="section" style="padding-top:8px"><div class="reg">
     <ol class="regnav" id="regNav" aria-label="${L`Registration steps`}"></ol>
     <div class="panel regpanel" id="regPanel"></div>
+    <figure class="regprev"><div class="rp" id="regLive" aria-hidden="true"></div>
+      <figcaption>${L`Preview. The number is assigned when the card is issued.`}</figcaption></figure>
   </div></section>`;
 }
 /* --- minors (Art. 38 a) ------------------------------------------------
@@ -4207,8 +4277,8 @@ function vCitizen(){
   <section class="section"><div class="pending-box">
     <svg class="pb-emb" viewBox="0 0 100 100" id="certEmblem"></svg>
     <h4 data-i18n="h_no_card">No card in this browser</h4>
-    <p>${apiOn()?L`Registration takes five steps; your card is sent to you by e-mail. Already a citizen? Open the link from your card e-mail, or ask for a new one.`
-      :L`Registration takes five steps. The card is kept on this device until the confederal register opens.`}</p>
+    <p>${apiOn()?L`Registration takes three steps; your card is sent to you by e-mail. Already a citizen? Open the link from your card e-mail, or ask for a new one.`
+      :L`Registration takes three steps. The card is kept on this device until the confederal register opens.`}</p>
     <div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
     <a class="btn btn-primary" href="#/register">${L`Become a citizen`}</a>
     ${apiOn()?`<a class="btn btn-ghost" href="#/access">${L`Get a link to my card`}</a>`:''}</div></div></section>`;
@@ -4279,7 +4349,7 @@ async function citDelete(){
     :L`Delete the registration held in this browser? The card and its number are removed from this device.`)+kids))return;
   if(rc){const r=await api('DELETE','/v1/card',undefined,rc.access);
     if(!r.ok&&r.status!==401){toast(r.data.message||L`The deletion failed. Please try again.`);return;}}
-  citClear();REG=null;citHeader();render();
+  citClear();REG=null;draftClear();citHeader();render();
   if(rc)setTimeout(()=>toast(L`Your registration has been deleted.`),400);
 }
 async function citSync(){
@@ -4609,7 +4679,7 @@ const SB_PAGES=[
  [N('Alphabet'),N('Unified South Slavic Latin alphabet'),'#/alphabet'],
  [N('Symbols'),N('Emblem, flag and palette'),'#/symbols'],
  [N('Participation'),N('Register and take part'),'#/participation'],
- [N('Registration'),N('Become a citizen in five steps'),'#/register'],
+ [N('Registration'),N('Become a citizen in three steps'),'#/register'],
  [N('Citizen card'),N('Your confederal citizen card'),'#/citizen'],
  [N('Verify a card'),N('Check the status of a citizen card'),'#/verify'],
  [N('Dashboard'),N('Confederal indicators'),'#/dashboard'],
