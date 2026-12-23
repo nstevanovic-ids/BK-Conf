@@ -49,7 +49,7 @@ const DATA_V='';   // version des données et du code, posée par scripts/build_
   if(h0===''||h0==='#'||h0==='#/'||h0==='#/home'){   /* image d'ouverture de l'accueil (LCP) */
     var li=document.createElement('link');li.rel='preload';li.as='image';li.href='images/home-hero.jpg';
     li.setAttribute('imagesrcset','images/960/home-hero.webp 960w, images/1920/home-hero.webp 1280w');li.setAttribute('imagesizes','100vw');
-    li.setAttribute('fetchpriority','high');document.head.appendChild(li);}
+    li.setAttribute('fetchpriority','high');document.head.appendChild(li);pl('js/arrivee.js','script');}
   var h=location.hash||'', m=/^#\/constitution(?:\/(title-\d+(?:bis)?))?/.exec(h);
   if(m){
     pl('data/constitution/core.json','fetch');pl('js/constitution.js','script');pl('css/constitution.css','style');
@@ -849,17 +849,8 @@ main{max-width:1240px;margin:0 auto;padding:0 28px 90px}
   linear-gradient(90deg,rgba(11,14,24,.86),rgba(11,14,24,.55) 52%,rgba(11,14,24,.2))}
 .hero-full .hero-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;
   padding:0 28px;width:100%;color:#fff}
-.hero-full .eyebrow{color:var(--gold-pale)}
 .hero-full h1{color:#fff;font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.02;
   letter-spacing:-.022em;margin:8px 0 18px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.hero-full .lead{color:rgba(255,255,255,.84);font-size:var(--fs-5);max-width:56ch}
-.hero-full .motto{color:#fff;border-left:2px solid var(--gold);margin:22px 0 26px}
-.hero-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;
-  color:rgba(255,255,255,.8);font-size:var(--fs-7);animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
-.btn-onlight{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5);
-  backdrop-filter:blur(3px)}
-.btn-onlight:hover{background:#fff;color:var(--indigo);border-color:#fff}
 
 .band{min-height:62vh;display:flex;align-items:center;margin-top:70px;margin-bottom:70px}
 .band .band-scrim{position:absolute;inset:0;z-index:1;
@@ -870,6 +861,56 @@ main{max-width:1240px;margin:0 auto;padding:0 28px 90px}
 .band-q{font-size:clamp(1.4rem,3.6vw,2.5rem);font-weight:600;line-height:1.18;
   max-width:22ch;margin-top:10px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .band-sub{color:rgba(255,255,255,.82);margin-top:14px;max-width:52ch}
+
+.btn-onlight{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5);
+  backdrop-filter:blur(3px)}
+.btn-onlight:hover{background:#fff;color:var(--indigo);border-color:#fff}
+
+/* Arrivée de l'accueil (portail/js/arrivee.js, ADR 2026-12-23-arrivee-accueil.md) : tout le premier écran
+   sous l'en-tête ; .is-door, la devise découpée dans l'aplat couvre la photo ; .is-going, la traversée. */
+.arr.hero-full{height:calc(100vh - var(--hdh,56px));height:calc(100svh - var(--hdh,56px));min-height:400px;align-items:flex-end}
+.arr .hero-scrim{background:linear-gradient(180deg,rgba(11,14,24,0) 38%,rgba(11,14,24,.82));transition:opacity .6s}
+.arr.is-door .hero-scrim{opacity:0}   /* porte fermée : les deux écritures ont la même lumière */
+.arr .hero-bg img:not(.rot){object-position:38% 50%}
+.arr .hero-bg .imgslot{animation:arr-pan 24s ease-in-out infinite alternate}
+@keyframes arr-pan{from{transform:scale(1.02) translateX(1%)}to{transform:scale(1.1) translateX(-3%)}}
+.arr.hero-full .hero-inner{padding-bottom:44px}
+.arr h1{font-size:clamp(5.25rem,13vw,11rem);line-height:.88;letter-spacing:-.015em;margin:0 0 28px -.02em;outline:none;text-shadow:none}
+.arr .hero-actions{align-items:center;gap:12px 28px}
+.arr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:2px;
+  background:#fff;color:#0b1020;font-family:inherit;font-size:var(--fs-4);font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}
+.arr-btn:hover{background:var(--gold-pale);color:#0b1020}
+.arr-link{display:inline-flex;align-items:center;min-height:50px;color:#fff;font-weight:700;font-size:var(--fs-4);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.arr-link:hover{color:var(--gold-pale)}
+.arr-btn:focus-visible,.arr-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.arr-cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:none;cursor:pointer;background:var(--indigo)}
+.arr-cv.on{background:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.arr-gate{position:absolute;left:0;right:0;bottom:0;z-index:4;display:none;pointer-events:none}
+.arr-gatein{max-width:1240px;margin:0 auto;padding:20px 28px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.arr-gate .arr-line{margin:0;max-width:30ch;color:rgba(255,255,255,.86);font-size:var(--fs-5);line-height:1.4}
+.arr-enter{pointer-events:auto;flex:none;min-height:56px;padding:0 32px}
+.arr.is-door .arr-cv,.arr.is-door .arr-gate{display:block}
+.arr.is-door .hero-inner{visibility:hidden}
+.arr.is-going .arr-gate{visibility:hidden}
+.arr:not(.is-door) .hero-inner>*{animation:arr-up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.arr:not(.is-door) .hero-inner>*+*{animation-delay:.12s}
+@keyframes arr-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.devise2{margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .3em;max-width:none;
+  font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,8vw,6rem);line-height:1;font-feature-settings:normal}
+@media(max-width:760px){
+  .arr.hero-full .hero-inner{padding:0 16px 28px}
+  .arr .hero-actions{flex-direction:row}
+  .arr-gatein{padding:16px 16px 28px}
+  .arr-gate .arr-line{font-size:var(--fs-4)}
+}
+@media(max-height:520px){
+  .arr.hero-full{min-height:260px}
+  .arr h1{font-size:4rem;margin-bottom:14px}
+  .arr.hero-full .hero-inner,.arr-gatein{padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.arr .hero-bg .imgslot,.arr:not(.is-door) .hero-inner>*{animation:none}}
 
 /* editorial split: image + text */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -887,7 +928,6 @@ main{max-width:1240px;margin:0 auto;padding:0 28px 90px}
 .hero-full.io>*,.band.io>*{opacity:1;transform:none} /* bg handles itself */
 @media(prefers-reduced-motion:reduce){
   .io>*,.io.in>*{opacity:1;transform:none;transition:none}
-  .hero-cue{animation:none}
   .hero-full .hero-bg,.band .band-bg{transform:none!important}
 }
 @media(max-width:820px){
@@ -1054,7 +1094,6 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   .figs{grid-template-columns:1fr}
   .fig{border-right:none}
   .pagehead h1{font-size:var(--fs-7)}
-  .hero-full h1{font-size:var(--fs-8)}
   .feat{gap:26px}
 }
 
@@ -1438,9 +1477,10 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   var h=location.hash||'';
   if(h&&h!=='#'&&h!=='#/'&&h!=='#/home')return;
   var a=document.getElementById('app'), j=`images/home-hero.jpg`, w=`images/960/home-hero.webp`, x=`images/1920/home-hero.webp`;
-  a.innerHTML='<section class="hero-full"><div class="hero-bg"><figure class="imgslot fill"><img src="'+j+
+  var d=true;try{d=sessionStorage.getItem('bk-entree')!=='1';}catch(e){}   // porte fermée : la devise couvre la photo
+  a.innerHTML='<section class="hero-full arr'+(d?' is-door':'')+'"><div class="hero-bg"><figure class="imgslot fill"><img src="'+j+
     '" srcset="'+w+' 960w, '+x+' 1280w" sizes="100vw" alt="" fetchpriority="high" data-early></figure></div>'+
-    '<div class="hero-scrim"></div></section>';
+    '<div class="hero-scrim"></div><canvas class="arr-cv"></canvas></section>';
 })();
 </script>
 
@@ -1942,24 +1982,22 @@ const vPopular=()=>VOTA.html();
 
 function vHome(){
   return `
-  <section class="hero-full">
+  <section class="hero-full arr${ARR.door()?' is-door':''}" id="arr">
     <div class="hero-bg" data-parallax="0.12">${imgSlot('home-hero','fill',true)}</div>
     <div class="hero-scrim"></div>
     <div class="hero-inner">
-      <div class="eyebrow" data-i18n="h_official_portal">Official portal</div>
-      <h1 data-i18n-html="h_hero">The Balkan<br>Confederation</h1>
-      <p class="lead">${L`A confederation of fifty-two states and seven constituent South Slavic
-      peoples, united in a Balkan union founded on the equality of states and on direct
-      democracy.`}</p>
-      <div class="motto">${LANG==='en'?'“Naš dom” · Our home.':'„Naš dom“'}</div>
+      <h1 tabindex="-1" data-i18n-html="h_hero">52 states.<br>One home.</h1>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#/states">${L`Explore the states`}
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-        <a class="btn btn-onlight" href="#/register">${L`Become a citizen`}</a>
+        <a class="arr-btn" href="#/register">${L`Become a citizen`}</a>
+        <a class="arr-link" href="#/states">${L`Explore the states`}</a>
       </div>
     </div>
-    <a class="hero-cue" href="#/home" aria-label="${L`Scroll down`}"
-       onclick="event.preventDefault();window.scrollBy({top:window.innerHeight*0.82,behavior:'smooth'})"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></a>
+    <canvas class="arr-cv" aria-hidden="true"></canvas>
+    <div class="arr-gate"><div class="arr-gatein">
+      <p class="sr-only" translate="no"><span lang="sh-Latn">Naš dom.</span> <span lang="sh-Cyrl">Наш дом.</span></p>
+      <p class="arr-line">${L`52 states, 7 peoples, one home.`}</p>
+      <button type="button" class="arr-btn arr-enter">${L`Enter`}</button>
+    </div></div>
   </section>
   ${homeVote()}
 
@@ -1967,7 +2005,7 @@ function vHome(){
     <div class="eyebrow" data-i18n="h_union">The union</div>
     <h2 style="font-size:var(--fs-8);max-width:20ch" data-i18n="h_union_t">A confederation of states, a home for peoples.</h2>
     <p class="lead" style="margin-top:12px">${L`Balkan by territory, South Slavic by language and
-    kinship: fifty-two states govern themselves within a single confederal order founded
+    kinship: 52 states govern themselves within a single confederal order founded
     on equality and direct democracy.`}</p>
     <div class="figs" style="margin-top:28px">
       <div class="fig"><b>52</b><span>${L`Confederated states`}</span></div>
@@ -1991,7 +2029,7 @@ function vHome(){
       <div class="feat-img">${peopleGallery()}</div>
       <div>
         <div class="eyebrow" data-i18n="h_peoples">The peoples</div>
-        <h2 data-i18n="h_peoples_t">Seven peoples, one home</h2>
+        <h2 data-i18n="h_peoples_t">7 peoples, one home</h2>
         <p class="lead">${L`Slovenes, Croats, Serbs, Bosniaks, Montenegrins, Macedonians and
         Bulgarians share a unified South Slavic language and alphabet, alongside recognised
         Albanian, Hungarian, Turkish and Slovak communities.`}</p>
@@ -2077,7 +2115,7 @@ function vHome(){
     <div class="band-inner" style="text-align:center">
       <svg class="crest" viewBox="0 0 100 100" id="homeCrest"
         style="width:76px;height:76px;margin:0 auto 12px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.4))"></svg>
-      <div class="band-q" style="margin:0 auto;max-width:26ch">Naš dom.</div>
+      <div class="band-q devise2" translate="no"><span lang="sh-Latn">Naš dom.</span> <span lang="sh-Cyrl">Наш дом.</span></div>
       ${LANG==='en'?'<p class="band-sub" style="margin:14px auto 0">Our home.</p>':''}
     </div>
   </section>`;
@@ -4667,6 +4705,8 @@ function renderNow(){
   if(window.CX)CX.leave();
   if(window.MAPX)MAPX.leave();
   if(window.VOTES)VOTES.leave();
+  const home=/^#?\/?(home)?$/.test(h);
+  if(window.ARR&&!home)ARR.leave();
   let html,key;
   if(h.startsWith('#/state/')){html=vState(h.slice(8));key='#/states';}
   else{
@@ -4709,6 +4749,7 @@ function renderNow(){
   if(h==='#/home'||h==='#/'||h==='')homeCount();
   citHeader();
   setHdr();
+  if(home&&window.ARR)ARR.mounted();
   /* lecteur de la Constitution : arrivée sur l'article, déjà positionnée, le glissement l'apporte */
   if(h.startsWith('#/constitution')&&window.CX)CX.mounted();
   if(h.startsWith('#/map')&&window.MAPX)MAPX.mounted();
@@ -4755,6 +4796,7 @@ document.getElementById('hdEmblem').innerHTML=
     if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     if(/^(#\/?(home)?)?$/.test(location.hash)){
       e.preventDefault();
+      if(window.scrollY<4&&window.ARR)ARR.close();   // déjà en haut : la porte se referme
       window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
     }
   });
@@ -4809,7 +4851,8 @@ document.addEventListener('keydown',e=>{
 function setHdr(){
   const hd=document.querySelector('body>header');
   if(hd&&!hd.classList.contains('open'))
-    document.documentElement.style.setProperty('--hdr',(hd.offsetHeight+16)+'px');
+    {document.documentElement.style.setProperty('--hdr',(hd.offsetHeight+16)+'px');
+    document.documentElement.style.setProperty('--hdh',hd.offsetHeight+'px');}
 }
 MENU_MQ.addEventListener('change',e=>{if(!e.matches)toggleMenu(false);setHdr();});
 window.addEventListener('resize',setHdr,{passive:true});
@@ -5105,7 +5148,7 @@ const SLOTS={
 };
 /* Slot rotation: <id>.jpg, then <id>-2.jpg ... <id>-N.jpg cross-fade in place.
    Add a photo: drop the file and raise the count here. */
-const SLOT_N={'home-hero':22,'home-adriatic':3,'home-citizen':4,'home-closing':4,'home-assembly':3,'identity-people':4,'institutions-hall':4,'participation-crowd':3};
+const SLOT_N={'home-hero':23,'home-adriatic':3,'home-citizen':4,'home-closing':4,'home-assembly':3,'identity-people':4,'institutions-hall':4,'participation-crowd':3};
 const SLOT_T=7;
 function rotKeyframes(n,name){
   const v=100/n, f=v/6;
@@ -5300,6 +5343,7 @@ const flagKey=c=>{
   return [k];
 };
 const DATA_ROUTE={
+  home:['js/arrivee.js'],
   states:['flags','stats','videos'],
   state:()=>[...flagKey((location.hash.split('/')[2]||'').toUpperCase()),'flagnotes','geo','stats','videos',...D3],
   map:['stats','carte','js/carte.js','css/carte.css'], institutions:['core','stats','js/regles.js'], council:['core','stats'], security:['core'],
