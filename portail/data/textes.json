@@ -261,6 +261,11 @@
    "sre": "Dodajte u Google Wallet",
    "ist": "Dobavjane v Google Wallet"
   },
+  "Address and public accounts": {
+   "zap": "Naslov in javna profila",
+   "sre": "Adresa i javni profili",
+   "ist": "Adres i publični profili"
+  },
   "Admissible": {
    "zap": "Dopustno",
    "sre": "Dopustivo",
@@ -520,6 +525,11 @@
    "zap": "Revidira konfederalne račune in potrjuje letno poročilo o izravnavi ter o finančnih tokovih med Konfederacijo in državami.",
    "sre": "Revidira konfederalne račune i potvrđuje godišñi izvěštaj o finansijskom izravnañu i o tokovima sredstava između Konfederacije i država.",
    "ist": "Proverjava konfederalnite smetki i zaverjava godišnija doklad za izravñavaneto i za finansovite potoci meždu Konfederacijata i dãržavite."
+  },
+  "Authentic texts": {
+   "zap": "Verodostojna besedila",
+   "sre": "Věrodostojni tekstovi",
+   "ist": "Avtentični tekstove"
   },
   "Autonomous communities": {
    "zap": "Avtonomne skupnosti",
@@ -1331,6 +1341,11 @@
    "sre": "Ustavna inicijativa ({0} državļana) i fakultativni referendum ({1} državļana)",
    "ist": "Konstitucionna iniciativa ({0} graždani) i fakultativen referendum ({1} graždani)"
   },
+  "Contact": {
+   "zap": "Kontakt",
+   "sre": "Kontakt",
+   "ist": "Kontakt"
+  },
   "Contact: <a href=\"mailto:{0}\">{1}</a>.": {
    "sre": "Kontakt: <a href=\"mailto:{0}\">{1}</a>.",
    "ist": "Za vrãzka: <a href=\"mailto:{0}\">{1}</a>.",
@@ -1340,6 +1355,11 @@
    "zap": "Naprej →",
    "ist": "Napred →",
    "sre": "Daļe →"
+  },
+  "Controller": {
+   "zap": "Upravļavec podatkov",
+   "sre": "Odgovornost za obradu",
+   "ist": "Administrator na dannite"
   },
   "Copy link": {
    "zap": "Kopiraj povezavo",
@@ -1415,6 +1435,11 @@
    "zap": "Pregled",
    "ist": "Tablo",
    "sre": "Pregled"
+  },
+  "Data protection": {
+   "zap": "Varstvo podatkov",
+   "sre": "Zaštita podataka",
+   "ist": "Zaštita na dannite"
   },
   "Data protection notice": {
    "sre": "Napomena o zaštiti podataka",
@@ -1846,6 +1871,11 @@
    "ist": "Pet horizontalni ivici v červeno i srebãrno; otkãm drevkata zelen triãgãlnik sãs zlatno sijaešto slãnce; Stranxa, planinata pred portite na Anadola.",
    "sre": "Pet horizontalnih traka, crvenih i srebrnih; od kopļa zeleni trougao sa zlatnim zrakastim suncem; planine Stranxe na vratima Anadolije."
   },
+  "Follow us": {
+   "zap": "Spremļajte nas",
+   "sre": "Pratite nas",
+   "ist": "Sledvajte ni"
+  },
   "For": {
    "zap": "Za",
    "sre": "Za",
@@ -2080,6 +2110,11 @@
    "zap": "Vodoravna trobojnica rdeče, zlate in srebrne barve: kri, prelita za svobodo, zlato Zlatibora, »zlatega bora«, in mir. V sredini grb Zlatibora: zlato poļe, ki se z vrhovi borov dviga v srebrno glavo z zlatim srbskim križem s štirimi kresili; na poļu beli užiški sokol.",
    "sre": "Vodoravna trobojka crvene, zlatne i srebrne boje: krv prolivena za slobodu, zlato Zlatibora, „zlatnog bora“, i mir. U sredini grb Zlatibora: zlatno poļe koje se vrhovima borova uzdiže u srebrnu glavu sa zlatnim srpskim krstom sa četiri ocila; na poļu běli užički soko.",
    "ist": "Horizontalen trikoļor v červeno, zlatno i srebãrno: krãvta, proļata za svobodata, zlatoto na Zlatibor, „zlatnija bor“, i mirãt. V sredata gerbãt na Zlatibor: zlatno pole, koeto se izdiga s vãrhove na borove v srebãrna glava sãs zlatnija srãbski krãst s četirite ogniva; vãrhu poleto belijat sokol na Užice."
+  },
+  "Host": {
+   "zap": "Gostovañe",
+   "sre": "Hosting",
+   "ist": "Hosting"
   },
   "How the confederal institutions are elected": {
    "zap": "Kako se volijo konfederalne institucije",
@@ -2450,6 +2485,11 @@
    "zap": "Več o tem",
    "sre": "Saznajte više",
    "ist": "Naučete poveče"
+  },
+  "Legal notice": {
+   "zap": "Pravno obvestilo",
+   "sre": "Pravne informacije",
+   "ist": "Pravna informacija"
   },
   "Legislature": {
    "sre": "Zakonodavna vlast",
@@ -2851,6 +2891,11 @@
    "sre": "Kada oba doma potvrde vanredno stañe, uredbom se Žandarmerija može uputiti u neku državu i bez ñenog zahtěva, za određeno područje i određeni period i uz odobreñe pet delegacija Narodnog Sabora, ali nikada protiv skupova. Ļudsko dostojanstvo, život, zabrana mučeña, sloboda savěsti i pretpostavka nevinosti nikada se ne stavļaju izvan snage, a Ustavni Sud preispituje svaku měru ({0}).",
    "ist": "Sled kato dvete kamari potvãrdjat izvãnrednoto položenie, s naredba Žandarmerijata može da bãde izpratena v dãržava bez nejno iskane, za opredelena teritorija i srok i s odobrenieto na pet delegacii na Sãbranieto na narodite, no nikoga sreštu sãbiranija. Čoveškoto dostojnstvo, životãt, zabranata na iztezanijata, svobodata na sãvestta i prezumpcijata za nevinovnost nikoga ne se suspendirat, a Konstitucionnijat sãd proverjava vsjaka mjarka ({0})."
   },
+  "One address for every request, and two public accounts for the news of the Confederation.": {
+   "zap": "En naslov za vsa vprašaña in dva javna profila z novicami Konfederacije.",
+   "sre": "Jedna adresa za sve upite i dva javna profila s novostima Konfederacije.",
+   "ist": "Edin adres za vsički zapitvanija i dva publični profila s novinite na Konfederacijata."
+  },
   "One delegation of ten for each of the seven constituent peoples. Each delegation is elected by the citizens enrolled in that people's national register, voting as one constituency across the whole Confederation; only citizens enrolled in the register can stand. Laws on languages, education, culture, symbols, State borders, autonomous entities, the rights of the peoples, financial equalisation and the Constitution need its consent: five of the seven delegations, which must also represent a majority of enrolled citizens (six delegations for the Constitution). It must decide within 90 days, or its consent is deemed given. On any other law, two-thirds of one delegation can raise the alarm.": {
    "sre": "Po jedna delegacija od deset članova za svaki od sedam konstitutivnih naroda. Svaku delegaciju biraju državļani upisani u narodni registar tog naroda, koji glasaju kao jedna izborna jedinica u čitavoj Konfederaciji; birani mogu biti samo državļani upisani u registar. Za zakone o jezicima, obrazovañu, kulturi, simbolima, granicama država, autonomnim entitetima, pravima naroda, finansijskom izravnañu i Ustavu potreban je pristanak Narodnog Sabora: pet od sedam delegacija, koje moraju predstavļati i većinu upisanih državļana (šest delegacija za Ustav). Narodni Sabor mora odlučiti u roku od 90 dana; u suprotnom se smatra da je pristanak dat. Za svaki drugi zakon dvotrećinska većina jedne delegacije može pokrenuti postupak uzbune.",
    "ist": "Po edna delegacija ot deset členove za vseki ot sedemte konstitutivni naroda. Vsjaka delegacija se izbira ot graždanite, vpisani v narodnija registãr na sãotvetnija narod, koito glasuvat kato edin izbiratelen rajon v cjalata Konfederacija; kandidati mogat da bãdat samo graždanite, vpisani v registãra. Zakonite za ezicite, obrazovanieto, kulturata, simvolite, granicite na dãržavite, avtonomnite obrazuvanija, pravata na narodite, finansovoto izravñavane i Konstitucijata iziskvat negovoto sãglasie: pet ot sedemte delegacii, koito trjabva da predstavļavat i mnozinstvoto ot vpisanite graždani (šest delegacii za Konstitucijata). Toj trjabva da se proiznese v srok ot 90 dni, inače sãglasieto mu se smjata za dadeno. Pri vseki drug zakon dve treti ot členovete na edna delegacija mogat da zadejstvat alarmenija zvãnec.",
@@ -3015,6 +3060,11 @@
    "zap": "Vodoravno deļeno zeleno in modro, gozdovi nad vodami Arde; čez vse zlati razprti beloglavi jastreb s srebrnim ovratnikom, ki v kremļih drži zlato Orfejevo liro, med dvema šopkoma vijoličnih Orfejevih cvetov (Haberlea rhodopensis): jastrebi Arde in tračanski pevec Rodopov.",
    "sre": "Horizontalno poděļeno, zeleno i plavo, šume iznad voda Arde; preko svega zlatni rašireni běloglavi sup sa srebrnom ogrlicom, koji u kanxama drži zlatnu Orfejevu liru, između dvě grančice ļubičastih Orfejevih cvětova (Haberlea rhodopensis): supovi Arde i trački pěvač Rodopa.",
    "ist": "Horizontalno razdeleno na zeleno i siño, gorite nad vodite na Arda; vãrhu vsičko zlaten razperen beloglav lešojad sãs srebãrna jaka, dãržašt v noktite si zlatnata lira na Orfej, meždu dva strãka lilavi Orfeevi cvetja (Haberlea rhodopensis): lešojadite na Arda i trakijskijat pevec na Rodopite."
+  },
+  "Photographs": {
+   "zap": "Fotografije",
+   "sre": "Fotografije",
+   "ist": "Snimki"
   },
   "Place names in the unified alphabet": {
    "sre": "Toponimi u jedinstvenoj abecedi",
@@ -3186,10 +3236,25 @@
    "ist": "Publikuva se, sled koeto se podlaga na zadãlžitelno glasuvane ot izbiratelite i ot dãržavite.",
    "zap": "Objavļena, nato predložena obveznemu glasovañu ļudstva in držav."
   },
+  "Publisher": {
+   "zap": "Izdajateļ",
+   "sre": "Izdavač",
+   "ist": "Izdatel"
+  },
+  "Publisher, host, authentic texts, credits": {
+   "zap": "Izdajateļ, gostovañe, verodostojna besedila, avtorji fotografij",
+   "sre": "Izdavač, hosting, věrodostojni tekstovi, autori fotografija",
+   "ist": "Izdatel, hosting, avtentični tekstove, avtori na snimkite"
+  },
   "Quartered gules and azure with sable cross overall; central shield gules, the rampant Thracian lion or; above the cross, a small sun in gold, heraldic continuity of the historic Bulgarian Trakija.": {
    "zap": "Razčetrteno rdeče in modro s črnim križem čez vse; rdeč osredñi ščit z vzpetim zlatim trakijskim levom; nad križem majhno zlato sonce, heraldična kontinuiteta zgodovinske bolgarske Trakije.",
    "ist": "Razdeleno na četiri poleta v červeno i siño, s čeren krãst vãrhu vsičko; červen centralen štit s izpraven zlaten trakijski lãv; nad krãsta malko zlatno slãnce, heraldičeska priemstvenost na istoričeskata bãlgarska Trakija.",
    "sre": "Poděļeno na četiri poļa, crveno i plavo, s crnim krstom preko cělog poļa; središñi crveni štit sa zlatnim propetim tračkim lavom; iznad krsta malo zlatno sunce, heraldički kontinuitet istorijske bugarske Trakije."
+  },
+  "Questions, press, or an error to report in a text, a map or a flag. For an error, give the page and the article or state code, for example Art. 110 or DR-10.": {
+   "zap": "Vprašaña, mediji ali napaka v besedilu, na zemļevidu ali na zastavi. Pri napaki navedite stran in člen ali kodo države, na primer čl. 110 ali DR-10.",
+   "sre": "Pitaña, mediji ili greška u tekstu, na karti ili na zastavi. Za grešku navedite stranicu i član ili kod države, na priměr čl. 110 ili DR-10.",
+   "ist": "Vãprosi, medii ili greška v tekst, na karta ili na zname. Pri greška posočete stranicata i člena ili koda na dãržavata, naprimer čl. 110 ili DR-10."
   },
   "Rail, airwaves, ballots": {
    "zap": "Železnica, eter, glasovañe",
@@ -3365,6 +3430,11 @@
    "zap": "prebivališče",
    "sre": "prebivalište",
    "ist": "mestoživeene"
+  },
+  "Reuse": {
+   "zap": "Ponovna uporaba",
+   "sre": "Ponovna upotreba",
+   "ist": "Povtorno izpolzvane"
   },
   "Revising the Constitution": {
    "zap": "Spremiñañe ustave",
@@ -3791,10 +3861,20 @@
    "ist": "Statut",
    "sre": "Status"
   },
+  "Status of this portal": {
+   "zap": "Status portala",
+   "sre": "Status portala",
+   "ist": "Statut na portala"
+  },
   "Step {0} of {1}": {
    "zap": "Korak {0} od {1}",
    "ist": "Stãpka {0} ot {1}",
    "sre": "Korak {0} od {1}"
+  },
+  "Storage and deletion": {
+   "zap": "Hramba in izbris",
+   "sre": "Čuvañe i brisañe",
+   "ist": "Sãhranenie i iztrivane"
   },
   "Superseded": {
    "sre": "Zaměñena",
@@ -3875,6 +3955,11 @@
    "zap": "Oborožene sile in Konfederalna žandarmerija z Mejno stražo na zunañih mejah ter civilna zaščita.",
    "ist": "Vãorãženi sili i Konfederalna žandarmerija s nejnata Granična ohrana po vãnšnite granici, kakto i graždanska zaštita.",
    "sre": "Oružane snage i Konfederalna Žandarmerija, čija Granična Straža čuva spoļne granice, kao i civilna zaštita."
+  },
+  "The Balkan Confederation is a digital state. This portal is its official publication. The citizen card attests membership of the Confederation; it is not an identity or travel document issued by a recognised state.": {
+   "zap": "Balkanska Konfederacija je digitalna država. Ta portal je ñena uradna objava. Državļanska izkaznica potrjuje pripadnost Konfederaciji; ni osebni ali potni dokument, ki bi ga izdala priznana država.",
+   "sre": "Balkanska Konfederacija je digitalna država. Ovaj portal je ñena službena objava. Državļanska karta potvrđuje pripadnost Konfederaciji; ona nije isprava o identitetu ni putna isprava priznate države.",
+   "ist": "Balkanskata Konfederacija e digitalna dãržava. Tozi portal e nejnoto oficialno izdanie. Graždanskata karta udostoverjava prinadležnost kãm Konfederacijata; tja ne e dokument za samoličnost ili za pãtuvane, izdaden ot priznata dãržava."
   },
   "The Balkan Confederation is a house one enters by choice and remains in by consent. Confederal citizenship is declarative: it is requested online in three steps and takes effect when the citizen card is issued (Art. 37). It opens the right to take part in confederal consultations and votes.": {
    "zap": "Balkanska Konfederacija je dom, v katerega se vstopa po izbiri in v katerem se ostaja s soglasjem. Konfederalno državļanstvo je deklarativno: zañ se zaprosi po spletu v treh korakih, veļati pa začne z izdajo državļanske izkaznice (čl. 37). Daje pravico do sodelovaña v konfederalnih posvetovañih in glasovañih.",
@@ -3996,15 +4081,20 @@
    "ist": "Konfederalnijat registãr vse ošte ne raboti na tozi portal: kartite se sãhrañavat v brauzãra, v kojto sa izdadeni.",
    "sre": "Konfederalni registar još ne radi na ovom portalu: karte se čuvaju na uređaju koji ih je izdao."
   },
+  "The confederal register is not open yet. Until it opens, what you enter in the form stays in your browser.": {
+   "zap": "Konfederalni register še ni odprt. Do odprtja podatki, ki jih vnesete v obrazec, ostanejo v vašem brskalniku.",
+   "sre": "Konfederalni registar još nije otvoren. Do otvaraña podaci koje unesete u obrazac ostaju na vašem uređaju.",
+   "ist": "Konfederalnijat registãr ošte ne e otvoren. Dotogava dannite, koito vãveždate vãv formuļara, ostavat vãv vašija brauzãr."
+  },
   "The confederal register no longer recognises this browser's link: it has expired, or the registration was deleted. The card shown is the copy kept here.": {
    "zap": "Konfederalni register ne prepozna več povezave tega brskalnika: potekla je ali pa je bila prijava izbrisana. Prikazana izkaznica je kopija, shrañena tukaj.",
    "sre": "Konfederalni registar više ne prepoznaje link sačuvan na ovom uređaju: istekao je ili je prijava obrisana. Prikazana karta je kopija sačuvana na ovom uređaju.",
    "ist": "Konfederalnijat registãr veče ne razpoznava vrãzkata na tozi brauzãr: tja e iztekla ili zajavkata e iztrita. Pokazanata karta e kopieto, sãhraneno tuk."
   },
-  "The confederal register records what you enter in this form: e-mail address, name, sex, date of birth, municipality and state of attachment, residence, card language and, if you choose one, your national register. They serve only to issue your citizen card, to send it to you and to count registrations; published figures are totals, never individual records.": {
-   "sre": "Konfederalni registar čuva podatke koje unesete u ovaj obrazac: adresu e-pošte, ime i prezime, pol, datum rođeña, opštinu i državu pripadnosti, prebivalište, jezik karte i, ako ga izaberete, vaš narodni registar. Ti podaci služe samo za izdavañe i slañe vaše državļanske karte i za prebrojavañe prijava; objavļuju se samo zbirni podaci, nikad pojedinačni zapisi.",
-   "ist": "Konfederalnijat registãr zapisva dannite, koito vãveždate v tozi formuļar: imejl adres, ime, pol, data na raždane, obština i dãržava na prinadležnost, mestoživeene, ezik na kartata i, ako ste izbrali takãv, vašija naroden registãr. Te služat edinstveno za izdavaneto i izpraštaneto na graždanskata vi karta i za prebrojavaneto na zajavkite; publikuvanite danni sa samo obobšteni, nikoga individualni zapisi.",
-   "zap": "Konfederalni register zabeleži podatke, ki jih vnesete v ta obrazec: e-poštni naslov, ime in priimek, spol, datum rojstva, občino in državo pripadnosti, prebivališče, jezik izkaznice in, če ga izberete, narodni register. Uporabļajo se samo za izdajo vaše državļanske izkaznice, za ñeno pošiļañe in za štetje prijav; objavļeni podatki so skupna števila, nikoli posamezni zapisi."
+  "The confederal register records what you enter in the registration form: e-mail address, name, sex, date of birth, municipality and state of attachment, residence, card language and, if you choose one, your national register. They serve only to issue your citizen card, to send it to you and to count registrations; published figures are totals, never individual records.": {
+   "sre": "Konfederalni registar čuva podatke koje unesete u obrazac za prijavu: adresu e-pošte, ime i prezime, pol, datum rođeña, opštinu i državu pripadnosti, prebivalište, jezik karte i, ako ga izaberete, vaš narodni registar. Ti podaci služe samo za izdavañe i slañe vaše državļanske karte i za prebrojavañe prijava; objavļuju se samo zbirni podaci, nikad pojedinačni zapisi.",
+   "ist": "Konfederalnijat registãr zapisva dannite, koito vãveždate vãv formuļara za registracija: imejl adres, ime, pol, data na raždane, obština i dãržava na prinadležnost, mestoživeene, ezik na kartata i, ako ste izbrali takãv, vašija naroden registãr. Te služat edinstveno za izdavaneto i izpraštaneto na graždanskata vi karta i za prebrojavaneto na zajavkite; publikuvanite danni sa samo obobšteni, nikoga individualni zapisi.",
+   "zap": "Konfederalni register zabeleži podatke, ki jih vnesete v obrazec za prijavo: e-poštni naslov, ime in priimek, spol, datum rojstva, občino in državo pripadnosti, prebivališče, jezik izkaznice in, če ga izberete, narodni register. Uporabļajo se samo za izdajo vaše državļanske izkaznice, za ñeno pošiļañe in za štetje prijav; objavļeni podatki so skupna števila, nikoli posamezni zapisi."
   },
   "The Confederation bears three official symbols: the coat of arms, the state flag and the civil flag. Each state in turn adopts its own flag, arms and anthem (Art. 126).": {
    "sre": "Konfederacija ima tri službena simbola: grb, državnu zastavu i građansku zastavu. Svaka država sa svoje strane usvaja svoju zastavu, svoj grb i svoju himnu (čl. 126).",
@@ -4030,6 +4120,11 @@
    "zap": "Ustava v treh standardih",
    "sre": "Ustav na tri standarda",
    "ist": "Konstitucijata v trite standarta"
+  },
+  "The controller will be named here before the confederal register opens. Until then, no registration data are sent to the Confederation.": {
+   "zap": "Upravļavec bo tu naveden pred odprtjem konfederalnega registra. Do takrat se podatki iz prijave ne pošiļajo Konfederaciji.",
+   "sre": "Odgovorna osoba objavļuje se na ovom městu uoči otvaraña konfederalnog registra. Do tada se podaci iz prijave ne šaļu Konfederaciji.",
+   "ist": "Administratorãt šte bãde posočen tuk predi otvarjaneto na konfederalnija registãr. Dotogava dannite ot zajavkata ne se izpraštat do Konfederacijata."
   },
   "The council shares out the departments; no people heads the same one for two terms in a row.": {
    "zap": "Svet razdeli resorje; noben narod ne vodi istega resorja dva mandata zapored.",
@@ -4070,6 +4165,11 @@
    "zap": "Dvojni kļuč veļa tudi za šest delegacij od sedmih: šest je »najmañ pet od sedmih« (čl. 110).",
    "sre": "Dvostruki kļuč priměñuje se i na šest od sedam delegacija: šest je „najmañe pet od sedam“ (čl. 110).",
    "ist": "Dvojnijat kļuč se prilaga i za šest ot sedemte delegacii: šest sa „pone pet ot sedemte“ (čl. 110)."
+  },
+  "The films of these States animate photographs under free licences from Wikimedia Commons. Each animated shot keeps the licence of its photograph.": {
+   "zap": "Filmi teh držav oživļajo fotografije pod prostimi licencami iz zbirke Wikimedia Commons. Vsak animirani posnetek ohrani licenco svoje fotografije.",
+   "sre": "Filmovi ovih država animiraju fotografije pod slobodnim licencama iz zbirke Wikimedia Commons. Svaki animirani kadar zadržava licencu svoje fotografije.",
+   "ist": "Filmite za tezi dãržavi animirat snimki pod svobodni licenzi ot Wikimedia Commons. Vseki animiran kadãr zapazva licenza na svojata snimka."
   },
   "The four confederal institutions": {
    "zap": "Štiri konfederalne institucije",
@@ -4301,6 +4401,11 @@
    "sre": "Tekst ne određuje kako se granice priměñuju zajedno s metodom. U ovom slučaju: jedan zajednički dělilac, zaokruživañe na najbliži cěli broj, zatim granice.",
    "ist": "Tekstãt ne posočva kak granicite se sãčetavat s metoda. Tuk: edin obšt delitel, zakrãgļavane do naj-blizkoto cjalo čislo, sled tova granicite."
   },
+  "The texts of this portal may be reused under the {0} licence, with credit to the Balkan Confederation. Flags, arms and emblems: all rights reserved, except elements in the public domain or under a free licence.": {
+   "zap": "Besedila tega portala se smejo ponovno uporabļati pod licenco {0}, z navedbo Balkanske Konfederacije. Zastave, grbi in emblemi: vse pravice pridržane, razen za elemente v javni domeni ali pod prosto licenco.",
+   "sre": "Tekstovi ovog portala mogu se ponovo koristiti pod licencom {0}, uz navođeñe Balkanske Konfederacije. Zastave, grbovi i emblemi: sva prava zadržana, osim za elemente u javnom vlasništvu ili pod slobodnom licencom.",
+   "ist": "Tekstovete na tozi portal mogat da se izpolzvat povtorno pod licenz {0}, s posočvane na Balkanskata Konfederacija. Znamena, gerbove i emblemi: vsički prava zapazeni, osven za elementite v obštestveno dostojanie ili pod svoboden licenz."
+  },
   "The Transbalkanska links Ļubļana, Zagreb, Beograd and Sofija; the KRT broadcasts in the three standards; four voting Sundays a year.": {
    "zap": "Transbalkanska povezuje Ļubļano, Zagreb, Beograd in Sofijo; KRT oddaja v treh standardih; štiri nedeļe glasovaña na leto.",
    "sre": "Transbalkanska povezuje Ļubļanu, Zagreb, Beograd i Sofiju; KRT emituje program na tri standarda; četiri neděļe glasaña godišñe.",
@@ -4315,6 +4420,11 @@
    "zap": "Enotna latinična abeceda ter simboli in heraldika zveze.",
    "ist": "Edinnata latinska azbuka, simvolite i heraldikata na sãjuza.",
    "sre": "Jedinstvena latinica, simboli i heraldika saveza."
+  },
+  "The versions of the Constitution in the three regional standards are equally authentic (Art. 151). The English text is published for information; the French text is a working text.": {
+   "zap": "Različice Ustave v treh regionalnih standardih so enako verodostojne (čl. 151). Angleško besedilo je objavļeno informativno; francosko je delovno besedilo.",
+   "sre": "Verzije Ustava na tri regionalna standarda jednako su věrodostojne (čl. 151). Engleski tekst objavļuje se informativno; francuski je radni tekst.",
+   "ist": "Versiite na Konstitucijata na trite regionalni standarta sa ednakvo avtentični (čl. 151). Anglijskijat tekst se publikuva za informacija; frenskijat e raboten tekst."
   },
   "The voters of a State all vote as their State is placed; the weight is the resident population.": {
    "zap": "Vsi volivci posamezne države glasujejo tako, kot je postavļena ñihova država; utež je ñeno prebivalstvo.",
@@ -4391,6 +4501,16 @@
    "ist": "Tozi nomer e bil izdaden, a sled tova anuliran ot pritežateļa si ili zamenen sled smjana na dãržavata.",
    "zap": "Ta številka je bila izdana, nato pa jo je imetnik preklical ali pa je bila po spremembi države zameñana."
   },
+  "This portal is published on a non-commercial basis by a private individual, whose identity is not made public, as French law allows (Act 2004-575 of 21 June 2004, Article 1-1, II). Requests for a right of reply go to the host, which forwards them to the publisher.": {
+   "zap": "Ta portal nekomercialno izdaja zasebnik, čigar identiteta ni objavļena, kot dovoļuje francosko pravo (zakon 2004-575 z dne 21. junija 2004, člen 1-1, II). Zahteve za pravico do odgovora se pošļejo ponudniku gostovaña, ki jih posreduje izdajateļu.",
+   "sre": "Ovaj portal nekomercijalno izdaje privatna osoba čiji identitet nije objavļen, što francusko pravo dopušta (zakon 2004-575 od 21. 6. 2004, član 1-1, II). Zahtěvi za pravo na odgovor šaļu se hosting-provajderu, koji ih dostavļa izdavaču.",
+   "ist": "Tozi portal se izdava s netãrgovska cel ot častno lice, čijato samoličnost ne se opovestjava, kakto pozvoļava frenskoto pravo (Zakon 2004-575 ot 21 juni 2004 g., člen 1-1, II). Iskanijata za pravo na otgovor se izpraštat do dostavčika na hosting, kojto gi preprašta na izdateļa."
+  },
+  "This portal sets no cookies and measures no audience. Your choices of language, script and theme stay in your browser. The host, GitHub, records the IP address of visitors for security.": {
+   "zap": "Ta portal ne uporabļa piškotkov in ne meri obiska. Izbira jezika, pisave in teme ostane v vašem brskalniku. Ponudnik gostovaña GitHub zaradi varnosti beleži IP naslove obiskovalcev.",
+   "sre": "Ovaj portal ne koristi kolačiće i ne měri posěćenost. Izbor jezika, pisma i teme ostaje na vašem uređaju. Hosting-provajder GitHub iz sigurnosnih razloga biļeži IP adrese s kojih se portal posěćuje.",
+   "ist": "Tozi portal ne izpolzva biskvitki i ne izmerva poseštaemostta. Izborãt na ezik, pismenost i tema ostava vãv vašija brauzãr. Dostavčikãt na hosting GitHub zapisva IP adresite na posetitelite ot sãobraženija za sigurnost."
+  },
   "This takes a few seconds.": {
    "zap": "To traja nekaj sekund.",
    "sre": "Ovo traje nekoliko sekundi.",
@@ -4420,6 +4540,11 @@
    "sre": "Vraćene su glave I, II i III: opšte odredbe, osnovna prava, državļanstvo, socijalni ciļevi, države i opštine. 106 članova u osam glava.",
    "ist": "Vãzstanoveni sa glavi I, II i III: obšti razporedbi, osnovni prava, graždanstvo, socialni celi, dãržavite i obštinite. 106 člena v osem glavi.",
    "zap": "Obnovļena poglavja I, II in III: splošne določbe, temeļne pravice, državļanstvo, socialni ciļi, države in občine. 106 členov v osmih poglavjih."
+  },
+  "To view, correct or delete your data: {0}.": {
+   "zap": "Za vpogled, popravek ali izbris podatkov: {0}.",
+   "sre": "Za uvid, ispravku ili brisañe podataka: {0}.",
+   "ist": "Za dostãp, korigirane ili iztrivane na danni: {0}."
   },
   "Total": {
    "sre": "Ukupno",
@@ -4576,6 +4701,11 @@
    "sre": "Veće Zajednica",
    "ist": "Sãvet na obštnostite"
   },
+  "Visits": {
+   "zap": "Obiski",
+   "sre": "Posěte",
+   "ist": "Poseštenija"
+  },
   "Voluntary. It gives you a vote for the Narodni Sabor and need not match your state. A first choice can be rectified once within three years; otherwise another register opens only fifteen years after you enrol (Art. 102).": {
    "zap": "Prostovoļno. Daje vam glas za Skupščino narodov in ni nujno, da se ujema z vašo državo. Prvo izbiro lahko v treh letih enkrat popravite; sicer je drug register dostopen šele petnajst let po vpisu (čl. 102).",
    "sre": "Dobrovoļno. Daje vam pravo glasa za Narodni Sabor i ne mora odgovarati vašoj državi. Prvi izbor može se jednom ispraviti u roku od tri godine; inače je drugi registar dostupan tek petnaest godina nakon upisa (čl. 102).",
@@ -4626,6 +4756,16 @@
    "ist": "Zapaden standart (zapadni)",
    "zap": "Zahodni standard (zapadni)"
   },
+  "What is recorded": {
+   "zap": "Zabeleženi podatki",
+   "sre": "Podaci koji se čuvaju",
+   "ist": "Zapisvani danni"
+  },
+  "What this portal records, why, and your rights.": {
+   "zap": "Kaj ta portal beleži, zakaj in katere so vaše pravice.",
+   "sre": "Koje podatke ovaj portal čuva, zašto i koja su vaša prava.",
+   "ist": "Kakvo zapisva tozi portal, zašto i kakvi sa vašite prava."
+  },
   "When the defence of the country is authorised, the Confederal Assembly elects a commander-in-chief with the rank of general.": {
    "zap": "Ko je obramba dežele odobrena, Konfederalna skupščina izvoli vrhovnega poveļnika s činom generala.",
    "sre": "Kada je odobrena upotreba oružanih snaga za odbranu zemļe, Konfederalna skupština bira vrhovnog komandanta s činom generala.",
@@ -4651,6 +4791,11 @@
    "ist": "Bjalo",
    "zap": "Bela"
   },
+  "Who publishes this portal, where it is hosted and which texts are authentic.": {
+   "zap": "Kdo izdaja ta portal, kje gostuje in katera besedila so verodostojna.",
+   "sre": "Izdavač ovog portala, hosting i věrodostojni tekstovi.",
+   "ist": "Koj izdava tozi portal, kãde se hostva i koi tekstove sa avtentični."
+  },
   "With reduced motion, the discs are not dragged: select one, then place it by clicking or with the arrow keys.": {
    "zap": "Pri zmañšanem gibañu krogov ni mogoče vleči: izberite krog in ga postavite s klikom ali s puščicami.",
    "sre": "Uz smañeno kretañe krugovi se ne prevlače: izaberite krug, a zatim ga postavite klikom ili strelicama.",
@@ -4671,6 +4816,11 @@
    "sre": "Tekst karte",
    "ist": "Tekst na kartata"
   },
+  "Write to us": {
+   "zap": "Pišite nam",
+   "sre": "Pišite nam",
+   "ist": "Pišete ni"
+  },
   "Writing": {
    "zap": "Pisava",
    "sre": "Pismo",
@@ -4690,6 +4840,11 @@
    "zap": "Rumeno-modro-bela vodoravna trobojnica; kronani kraļevi ščit sredñeveškega Bosanskega kraļestva z lilijami in srebrno poševnico, v heraldičnem nasledstvu dinastije Kotromanić.",
    "ist": "Žãlto-siño-bjal horizontalen trikoļor; koronovanijat kralski štit na srednovekovnoto Bosnensko kralstvo s lilii i srebãrna naklonena ivica, v heraldičeska priemstvenost ot dinastijata Kotromanić.",
    "sre": "Tri horizontalne trake, žuta, plava i běla; kraļevski štit s krunom sredñověkovne Kraļevine Bosne, s ļiļanima i srebrnom kosom gredom, kao heraldičko naslěđe dinastije Kotromanić."
+  },
+  "You may ask to access, correct or delete your data, or withdraw your consent, by writing to {0}. You may also lodge a complaint with your data protection authority, in France the CNIL.": {
+   "zap": "Dostop do svojih podatkov, ñihov popravek ali izbris ter umik privolitve lahko zahtevate na naslovu {0}. Pritožite se lahko tudi pri svojem organu za varstvo podatkov, v Franciji pri CNIL.",
+   "sre": "Pristup svojim podacima, ñihovu ispravku ili brisañe, kao i povlačeñe pristanka, možete zatražiti na adresi {0}. Pritužbu možete podněti i organu za zaštitu podataka u svojoj državi, u Francuskoj je to CNIL.",
+   "ist": "Možete da poiskate dostãp do dannite si, tjahnoto korigirane ili iztrivane, ili da otteglite sãglasieto si na adres {0}. Možete sãšto da podadete žalba do svoja organ za zaštita na dannite, vãv Francija tova e CNIL."
   },
   "You vote in your state of attachment": {
    "zap": "Glasujete v svoji državi pripadnosti",
@@ -4735,6 +4890,11 @@
    "sre": "Potreban je vaš pristanak na obradu podataka.",
    "ist": "Neobhodimo e sãglasieto vi za obrabotvaneto na vašite danni.",
    "zap": "Potrebna je vaša privolitev v obdelavo podatkov."
+  },
+  "Your data": {
+   "zap": "Vaši podatki",
+   "sre": "Vaši podaci",
+   "ist": "Vašite danni"
   },
   "Your enrolment in {0} counts for the Narodni Sabor from the first election held after {1}. It is probationary until {2}: you may rectify it once, to another register. Otherwise another register will be open to you from {3} (Art. 102).": {
    "zap": "Vaš vpis v {0} veļa za Skupščino narodov od prvih volitev po {1}. Do {2} je poskusen: enkrat ga lahko popravite v korist drugega registra. Sicer vam bo drug register dostopen od {3} (čl. 102).",
@@ -4785,6 +4945,11 @@
    "zap": "Vaša vrnitev v {0} veļa za Skupščino narodov od prvih volitev po {1}. Datum vašega vpisa, {2}, se ohrani (čl. 102).",
    "sre": "Vaš povratak u {0} računa se za Narodni Sabor od prvih izbora održanih nakon {1}. Zadržava se datum vašeg upisa, {2} (čl. 102).",
    "ist": "Vrãštaneto vi v {0} važi za Sãbranieto na narodite ot pãrvite izbori, provedeni sled {1}. Datata na vpisvaneto vi, {2}, se zapazva (čl. 102)."
+  },
+  "Your rights": {
+   "zap": "Vaše pravice",
+   "sre": "Vaša prava",
+   "ist": "Vašite prava"
   },
   "Your state elects the Kongres. Your people elect the Narodni Sabor.": {
    "zap": "Vaša država voli Kongres. Vaš narod voli Skupščino narodov.",

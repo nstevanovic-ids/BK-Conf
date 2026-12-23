@@ -957,13 +957,32 @@ main{max-width:1240px;margin:0 auto;padding:0 28px 90px}
 /* ---------- footer ---------- */
 footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
 .fmain{max-width:1240px;margin:0 auto;padding:42px 28px 30px;
-  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+  display:grid;grid-template-columns:1.6fr 1.1fr 1fr 1fr 1fr;gap:32px}
 .fmain h2{font-family:var(--font);font-size:var(--fs-1);line-height:1.4;letter-spacing:.14em;text-transform:uppercase;
   color:var(--gold-pale);font-weight:700;margin-bottom:13px}
 .fmain a{display:block;font-size:var(--fs-2);padding:3px 0;color:rgba(233,234,240,.62)}
 .fmain a:hover{color:#fff}
 .fbrand b{font-family:var(--font);color:#fff;font-size:var(--fs-4);display:block;margin-bottom:7px}
 .fbrand p{font-size:var(--fs-2);line-height:1.55}
+.fsoc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fmain .fsoc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(233,234,240,.28);
+  border-radius:2px;color:#fff;font-weight:600}
+.fmain .fsoc a:hover{border-color:var(--gold-pale)}
+
+/* ---------- pages légales : intitulé à gauche, texte à droite ---------- */
+.lgrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 34px;padding:24px 0;
+  border-bottom:1px solid var(--line)}
+.lgrow:first-child{padding-top:0}
+.lgrow p{max-width:72ch;line-height:1.62}
+.lgrow p+p,.lgrow p+ul{margin-top:10px}
+.lgrow a:not(.btn){color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+.lgrow .lgmail{font-size:var(--fs-6);font-weight:700;overflow-wrap:anywhere}
+.lgrow .lgsoc{display:flex;flex-wrap:wrap;gap:12px}
+.lgcred{list-style:none;font-size:var(--fs-3);line-height:1.6;color:var(--ink-2)}
+.lgcred li{padding:10px 0;border-top:1px solid var(--line)}
+.lgcred b{color:var(--ink)}
+.lgcred a{white-space:nowrap}
+@media(max-width:680px){.lgrow{grid-template-columns:minmax(0,1fr)}}
 
 @media(max-width:960px){
   .hero{grid-template-columns:1fr;gap:24px}
@@ -976,6 +995,7 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   .peoples{grid-template-columns:repeat(2,1fr)}
   .kpis,.steps{grid-template-columns:1fr}
   .fmain{grid-template-columns:1fr 1fr}
+  .fbrand{grid-column:1/-1}
   .hero h1{font-size:var(--fs-8)}
 }
 
@@ -988,7 +1008,7 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   .fig{border-right:none;border-bottom:1px solid var(--line)}
   .fig:last-child{border-bottom:none}
   .peoples{grid-template-columns:1fr}
-  .fmain{grid-template-columns:1fr;gap:22px}
+  .fmain{gap:26px 22px}
   /* immersive sections: gentler heights + spacing on phones */
   .hero-full{min-height:82vh}
   .band{min-height:46vh;margin-top:44px;margin-bottom:44px}
@@ -1434,6 +1454,10 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
       <p data-i18n="f_tag">The official digital portal of the Balkan Confederation, a confederation of
       52 states and seven constituent peoples. Documentary reference and
       participatory infrastructure.</p>
+      <div class="fsoc" translate="no">
+        <a href="https://x.com/balkangov" rel="me noopener">X @balkangov</a>
+        <a href="https://www.instagram.com/balkangov" rel="me noopener">Instagram @balkangov</a>
+      </div>
     </div>
     <div>
       <h2 data-i18n="f_conf">The Confederation</h2>
@@ -1455,6 +1479,12 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
       <a href="#/register" data-i18n="l_become">Become a citizen</a>
       <a href="#/citizen" data-i18n="l_card">Citizen card</a>
       <a href="#/dashboard" data-i18n="l_dashboard">Membership dashboard</a>
+    </div>
+    <div>
+      <h2 data-i18n="f_portal">This portal</h2>
+      <a href="#/legal" data-i18n="l_legal">Legal notice</a>
+      <a href="#/privacy" data-i18n="l_privacy">Data protection</a>
+      <a href="#/contact" data-i18n="l_contact">Contact</a>
     </div>
   </div>
 </footer>
@@ -1686,7 +1716,7 @@ function cyrWord(w,std){
    - the whole name of a community written in its own non-Slavic language (Bashkimi i Komunave
      Shqiptare të Vardarit Perëndimor), and the names in LAT_KEEP (brands, sources, acronyms). */
 const LAT_FOREIGN=/[qwyäëöüéèêàâçşğıőűôõåøæßáíóúý]/i;
-const LAT_KEEP=['Eurostat','Google Wallet','Google','Brevo','Cloudflare','Turnstile','GitHub','Decidim',
+const LAT_KEEP=['Eurostat','Google Wallet','Google','Brevo','Cloudflare','Turnstile','GitHub','Decidim','Wikimedia Commons','CNIL','IP',
   'GADM','geoBoundaries','Natural Earth','ICAO','MRZ','PPS','EU-27','PDF','QR','HTML','CSS'];
 let _latRe=null;
 function latRe(){
@@ -1795,7 +1825,8 @@ function cyrApply(n){
 /* breadcrumb labels that are navigation labels follow the language */
 const CRUMB_KEYS={'Home':'nav_home','States':'nav_states','Map':'nav_map','Institutions':'nav_institutions',
   'Security and Defence':'l_security','Constitution':'nav_constitution','Identity':'nav_identity',
-  'Participation':'nav_participation','Official Journal':'l_journal','Citizen card':'l_card'};
+  'Participation':'nav_participation','Official Journal':'l_journal','Citizen card':'l_card',
+  'Legal notice':'l_legal','Data protection':'l_privacy','Contact':'l_contact'};
 function applyChrome(){
   if(!(I18N.langs||{})[LANG])LANG='en';
   document.documentElement.lang=cyrOn()?(LANG==='ist'?'bg':'sh-Cyrl'):(I18N.langs[LANG].html||'en');
@@ -1952,9 +1983,9 @@ function vHome(){
       <div>
         <div class="h2row"><h2 data-i18n="l_journal">Official Journal</h2><a class="seeall" href="#/journal">${L`All records →`}</a></div>
         <div class="jlist">
-          ${JOURNAL.map(j=>`<a class="jrow" href="#/journal">
+          ${JOURNAL.slice(0,4).map(j=>`<a class="jrow" href="#/journal">
             <span class="jd">${j.d}</span>
-            <span class="jt">${L(j.t)}<span>${L(j.s)}</span></span>
+            <span class="jt">${L(j.t)}<span>${firstSentence(L(j.s))}</span></span>
             <span class="jcat">${L(j.cat)}</span></a>`).join('')}
         </div>
       </div>
@@ -2715,6 +2746,56 @@ function cIndex(){
    ouverture, titres, articles, introuvable. ADR 2026-11-23-lecteur-constitution.md. */
 function vConstitution(){
   return window.CX?CX.html(location.hash||'#/constitution'):'';
+}
+
+/* première phrase d'un texte déjà traduit : point suivi d'une majuscule (« čl. 5 » ne coupe pas) */
+function firstSentence(t){const m=/[.!?](?=\s+\p{Lu})/u.exec(t);return m?t.slice(0,m.index+1):t;}
+/* Pages « This portal » : mentions légales, protection des données, contact
+   (ADR 2026-12-23-pages-legales.md). Adresse et responsable : data/registre.json ; crédits : data/credits.json. */
+const lgHead=(k,en,lead)=>crumb([['Home','#/home'],[en]])+`
+  <section class="section pagehead reveal">
+    <div class="eyebrow" data-i18n="f_portal">This portal</div>
+    <h1 data-i18n="${k}">${en}</h1>
+    <p class="lead">${lead}</p>
+  </section>`;
+const lgRow=(t,h)=>`<div class="lgrow"><h2>${t}</h2><div>${h}</div></div>`;
+const lgMail=c=>`<a${c?` class="${c}"`:''} href="mailto:${esc(REGISTRE.contact)}" translate="no">${esc(REGISTRE.contact)}</a>`;
+function vLegal(){
+  const cc='<a href="https://creativecommons.org/licenses/by/4.0/" translate="no">CC BY 4.0</a>';
+  const cred=c=>`<li><b>${esc((byCode(c.c)||{n:c.c}).n)}</b>: `+c.p.map(p=>`<span translate="no">${esc(p.s)}, ${esc(p.a)}, `+
+    `<a href="${esc(CREDITS.lic[p.l])}">${esc(p.l)}</a></span>`).join('; ')+'.</li>';
+  return lgHead('l_legal','Legal notice',L`Who publishes this portal, where it is hosted and which texts are authentic.`)+`
+  <section class="section reveal">
+    ${lgRow(L`Status of this portal`,`<p>${L`The Balkan Confederation is a digital state. This portal is its official publication. The citizen card attests membership of the Confederation; it is not an identity or travel document issued by a recognised state.`}</p>`)}
+    ${lgRow(L`Publisher`,`<p>${L`This portal is published on a non-commercial basis by a private individual, whose identity is not made public, as French law allows (Act 2004-575 of 21 June 2004, Article 1-1, II). Requests for a right of reply go to the host, which forwards them to the publisher.`}</p><p>${lgMail()}</p>`)}
+    ${lgRow(L`Host`,`<p translate="no">GitHub Pages, GitHub, Inc.<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA</p>`)}
+    ${lgRow(L`Authentic texts`,`<p>${L`The versions of the Constitution in the three regional standards are equally authentic (Art. 151). The English text is published for information; the French text is a working text.`}</p>`)}
+    ${lgRow(L`Reuse`,`<p>${L`The texts of this portal may be reused under the ${cc} licence, with credit to the Balkan Confederation. Flags, arms and emblems: all rights reserved, except elements in the public domain or under a free licence.`}</p>`)}
+    ${lgRow(L`Sources`,`<p>${L`Boundaries: GADM, geoBoundaries, Natural Earth. Population: national censuses and registers. GDP: Eurostat regional accounts, 2023.`}</p>`)}
+    ${lgRow(L`Photographs`,`<p>${L`The films of these States animate photographs under free licences from Wikimedia Commons. Each animated shot keeps the licence of its photograph.`}</p>
+      <ul class="lgcred">${CREDITS.films.map(cred).join('')}</ul>`)}
+  </section>`;
+}
+function vPrivacy(){
+  return lgHead('l_privacy','Data protection',L`What this portal records, why, and your rights.`)+`
+  <section class="section reveal">
+    ${apiOn()?'':`<div class="notice" style="margin-bottom:26px">${L`The confederal register is not open yet. Until it opens, what you enter in the form stays in your browser.`}</div>`}
+    ${lgRow(L`Visits`,`<p>${L`This portal sets no cookies and measures no audience. Your choices of language, script and theme stay in your browser. The host, GitHub, records the IP address of visitors for security.`}</p>`)}
+    ${lgRow(L`What is recorded`,`<p>${PRIV.what()}</p>`)}
+    ${lgRow(L`National register`,`<p>${PRIV.nation()}</p>`)}
+    ${lgRow(L`Storage and deletion`,`<p>${PRIV.store()}</p>`)}
+    ${lgRow(L`Your rights`,`<p>${L`You may ask to access, correct or delete your data, or withdraw your consent, by writing to ${lgMail()}. You may also lodge a complaint with your data protection authority, in France the CNIL.`}</p>`)}
+    ${lgRow(L`Controller`,`<p>${REGISTRE.controller?`<span translate="no">${esc(REGISTRE.controller)}</span>`:L`The controller will be named here before the confederal register opens. Until then, no registration data are sent to the Confederation.`}</p>`)}
+  </section>`;
+}
+function vContact(){
+  return lgHead('l_contact','Contact',L`One address for every request, and two public accounts for the news of the Confederation.`)+`
+  <section class="section reveal">
+    ${lgRow(L`Write to us`,`<p>${lgMail('lgmail')}</p><p>${L`Questions, press, or an error to report in a text, a map or a flag. For an error, give the page and the article or state code, for example Art. 110 or DR-10.`}</p>`)}
+    ${lgRow(L`Follow us`,`<div class="lgsoc" translate="no"><a class="btn btn-ghost" href="https://x.com/balkangov" rel="me noopener">X @balkangov</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/balkangov" rel="me noopener">Instagram @balkangov</a></div>`)}
+    ${lgRow(L`Your data`,`<p>${L`To view, correct or delete your data: ${`<a href="#/privacy">${T('l_privacy')}</a>`}.`}</p>`)}
+  </section>`;
 }
 
 function vJournal(){
@@ -3576,19 +3657,26 @@ function regMailField(){
       :apiOn()?L`Your citizen card is sent to this address once you confirm it. It is used for nothing else and never published.`
       :L`The card will be e-mailed when the confederal register opens; until then it stays in this browser.`}</div>${regErr('email')}</div>`;
 }
+/* textes communs à la notice du formulaire et à la page #/privacy */
+const PRIV={
+  what:()=>L`The confederal register records what you enter in the registration form: e-mail address, name, sex, date of
+    birth, municipality and state of attachment, residence, card language and, if you choose one, your
+    national register. They serve only to issue your citizen card, to send it to you and to count
+    registrations; published figures are totals, never individual records.`,
+  nation:()=>L`Enrolment in a national register can reveal national origin. It is recorded only with your explicit
+    consent and kept apart from the register of citizens; it serves only the election of the Narodni Sabor.`,
+  store:()=>L`The data are stored by Cloudflare in the European Union and e-mails are sent through Brevo
+    (France). Nothing is sold or shared. Unconfirmed registrations are deleted after seven days. You can
+    view, amend or delete your registration at any time from the link in your card e-mail; deletion is
+    immediate and final.`,
+};
 function regPrivacy(){
   const ct=REGISTRE.contact?' '+L`Contact: <a href="mailto:${esc(REGISTRE.contact)}">${esc(REGISTRE.contact)}</a>.`:'';
   return `<details class="privacy"><summary>${L`Data protection notice`}</summary>
-    <p>${L`The confederal register records what you enter in this form: e-mail address, name, sex, date of
-    birth, municipality and state of attachment, residence, card language and, if you choose one, your
-    national register. They serve only to issue your citizen card, to send it to you and to count
-    registrations; published figures are totals, never individual records.`}</p>
-    <p>${L`Enrolment in a national register can reveal national origin. It is recorded only with your explicit
-    consent and kept apart from the register of citizens; it serves only the election of the Narodni Sabor.`}</p>
-    <p>${L`The data are stored by Cloudflare in the European Union and e-mails are sent through Brevo
-    (France). Nothing is sold or shared. Unconfirmed registrations are deleted after seven days. You can
-    view, amend or delete your registration at any time from the link in your card e-mail; deletion is
-    immediate and final.`}${ct}</p></details>`;
+    <p>${PRIV.what()}</p>
+    <p>${PRIV.nation()}</p>
+    <p>${PRIV.store()}${ct}</p>
+    <p><a href="#/privacy">${T('l_privacy')}</a></p></details>`;
 }
 const regMore=h=>`<details class="privacy"><summary>${L`Learn more`}</summary>${h}</details>`;
 function regStepHTML(i){
@@ -4422,13 +4510,14 @@ const ROUTES={
  'dashboard':[vDashboard,'#/participation'],'register':[vRegister,'#/participation'],
  'citizen':[vCitizen,'#/participation'],'confirm':[vConfirm,'#/participation'],
  'card':[vCardLink,'#/participation'],'access':[vAccess,'#/participation'],
- 'verify':[vVerify,'#/participation'],'minor':[vMinor,'#/participation']
+ 'verify':[vVerify,'#/participation'],'minor':[vMinor,'#/participation'],
+ 'legal':[vLegal,'#/portal'],'privacy':[vPrivacy,'#/portal'],'contact':[vContact,'#/portal']
 };
 /* Place d'une route dans le fil du portail, comme sur une one page :
    [rang dans la navigation, rang de la route, rang fin (code d'État, titre de
    la constitution)]. Sert au sens du glissement ; deux places égales = même page. */
 const NAV_ORDER=['#/home','#/states','#/map','#/institutions','#/security',
-  '#/constitution','#/identity','#/participation'];
+  '#/constitution','#/identity','#/participation','#/portal'];   // #/portal : pages du pied de page, sans entrée de navigation
 function routePlace(h){
   const p=(h||'#/home').replace(/^#\//,'').split('/');
   const keys=Object.keys(ROUTES);
@@ -4683,6 +4772,9 @@ const SB_PAGES=[
  [N('Citizen card'),N('Your confederal citizen card'),'#/citizen'],
  [N('Verify a card'),N('Check the status of a citizen card'),'#/verify'],
  [N('Dashboard'),N('Confederal indicators'),'#/dashboard'],
+ [N('Legal notice'),N('Publisher, host, authentic texts, credits'),'#/legal'],
+ [N('Data protection'),N('What this portal records, why, and your rights.'),'#/privacy'],
+ [N('Contact'),N('Address and public accounts'),'#/contact'],
 ];
 const _NF={};   // un formateur par langue, créé une fois (toLocaleString en recrée un à chaque appel)
 function fmtN(n){const l=L_LOC[LANG]||'en-GB';return (_NF[l]||(_NF[l]=new Intl.NumberFormat(l))).format(Number(n));}
@@ -5094,7 +5186,7 @@ function miniGeo(code){
    la page (sélection sur la carte, étapes de l'inscription). Table relevée par
    docs/lot1/outils/usage.js : une donnée oubliée donne une page incomplète. Le build inline injecte
    toutes les données et marque chaque clé comme chargée. */
-let PEUPLES={}, STD={}, STATES=[], AUT=[], ALPHA=[], STATE_FLAGS={}, FLAGNOTE={}, GEO={}, CORE=null, CIDX={}, CFULL={}, STATS={}, CARTE=null, COMMUNES=null, OPSTINE=[], VIDEOS={}, I18N={langs:{en:{lab:'EN',html:'en'}},t:{}}, REGISTRE={api:'',turnstileSiteKey:'',contact:''};
+let PEUPLES={}, STD={}, STATES=[], AUT=[], ALPHA=[], STATE_FLAGS={}, FLAGNOTE={}, GEO={}, CORE=null, CIDX={}, CFULL={}, STATS={}, CREDITS={lic:{},films:[]}, CARTE=null, COMMUNES=null, OPSTINE=[], VIDEOS={}, I18N={langs:{en:{lab:'EN',html:'en'}},t:{}}, REGISTRE={api:'',turnstileSiteKey:'',contact:''};
 const byCode=c=>STATES.find(s=>s.c===c);
 const autOf=code=>AUT.filter(a=>a.host===code);
 /* DATA_V : version des données et du code, définie dans <head> (préchargement) */
@@ -5116,6 +5208,7 @@ const DATA_SRC={
   communes:['carte/communes.json',d=>{COMMUNES=d.m;}],   // index des communes pour la recherche
   opstine:['opstine.json',d=>{OPSTINE=d.m;}],
   videos:['videos.json',d=>{VIDEOS=d;}],
+  credits:['credits.json',d=>{CREDITS=d;}],
 };
 /* facultatives : en cas d'échec la page garde la valeur par défaut (anglais, sans films…) */
 /* aperçus et texte des articles du lecteur, par langue, pour la recherche (portail/data/constitution/) */
@@ -5123,7 +5216,7 @@ for(const l of ['en','zap','sre','ist']){
   DATA_SRC['cidx.'+l]=['constitution/idx.'+l+'.json',d=>{CIDX[l]=d;}];
   DATA_SRC['cfull.'+l]=['constitution/full.'+l+'.json',d=>{CFULL[l]=d;}];
 }
-const DATA_OPT=new Set(['i18n','registre','textes','videos']);
+const DATA_OPT=new Set(['i18n','registre','textes','videos','credits']);
 const DATA_CORE=['peuples','etats','aut','i18n','registre'];
 const txL=()=>LANG==='en'?[]:['textes'];
 const D3=['vendor/d3-array.min.js','vendor/d3-geo.min.js'], QR='vendor/qrcode.min.js';
@@ -5142,7 +5235,7 @@ const DATA_ROUTE={
   map:['stats','carte','js/carte.js','css/carte.css'], institutions:['core','stats','js/regles.js'], council:['core','stats'], security:['core'],
   votes:['core','stats','js/regles.js','js/votes.js','css/votes.css'],
   constitution:['core','js/constitution.js','css/constitution.css'], identity:['core'], alphabet:['alfabet'],
-  symbols:['flags'], autonomy:['flags'],
+  symbols:['flags'], autonomy:['flags'], legal:['credits'],
   citizen:withCard, minor:withCard, verify:()=>(location.hash.split('/')[2]?['flags',QR]:[]),
 };
 const DATA_LATER={

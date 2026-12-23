@@ -127,6 +127,10 @@
     "h_rights":       {"en": "Your civic rights", "zap": "Vaše državļanske pravice", "sre": "Vaša građanska prava", "ist": "Vašite graždanski prava"},
     "h_record":       {"en": "Your record", "zap": "Vaš vpis", "sre": "Vaš upis", "ist": "Vašijat zapis"},
     "h_amend":        {"en": "Amend your registration", "zap": "Spremenite prijavo", "sre": "Izměnite prijavu", "ist": "Promenete zajavkata si"},
-    "h_child_card":   {"en": "Child's card", "zap": "Izkaznica otroka", "sre": "Karta děteta", "ist": "Karta na deteto"}
+    "h_child_card":   {"en": "Child's card", "zap": "Izkaznica otroka", "sre": "Karta děteta", "ist": "Karta na deteto"},
+    "f_portal":       {"en": "This portal", "zap": "O portalu", "sre": "O portalu", "ist": "Za portala"},
+    "l_legal":        {"en": "Legal notice", "zap": "Pravno obvestilo", "sre": "Pravne informacije", "ist": "Pravna informacija"},
+    "l_privacy":      {"en": "Data protection", "zap": "Varstvo podatkov", "sre": "Zaštita podataka", "ist": "Zaštita na dannite"},
+    "l_contact":      {"en": "Contact", "zap": "Kontakt", "sre": "Kontakt", "ist": "Kontakt"}
   }
 }
