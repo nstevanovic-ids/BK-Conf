@@ -5,6 +5,9 @@ gen_og.py — images de partage (Open Graph, 1200 × 630) du portail : portail/i
   og-default.jpg   aperçu du site : drapeau civil à sa proportion, titre « Balkan Confederation »
   og-<CODE>.jpg    une image par entité (52 États, Brčko, Mostar) : l'image de son film
                    (portail/videos/<CODE>.jpg) quand il existe, sinon son drapeau
+  og-<section>.jpg une image par section : photo du portail et titre ; carte des États pour la carte
+  og-title-<n>.png, og-art-<n>.png, og-preamble.png   titres et articles de la Constitution : le texte
+                   lui-même (portail/data/constitution/idx.en.json), en palette de 48 couleurs
 
 Les pages d'aperçu générées par build_portail.py (adresses sans #, ADR 2026-12-18-partage.md)
 pointent vers ces images. Drapeaux tirés des sources de images-sources/drapeaux/ (MAPPING de
@@ -14,6 +17,8 @@ portail/images/wallet-logo.png, jamais redessiné ; polices du portail.
 À relancer après un nouveau film d'État, un drapeau changé ou des chiffres changés :
     python scripts/gen_og.py              # toutes les images
     python scripts/gen_og.py DR-10 GV-11  # seulement ces entités (et l'image par défaut)
+    python scripts/gen_og.py sections     # les sections ; constitution : titres et articles, à relancer
+                                          # après une révision du texte anglais
 
 Demande Pillow et Playwright (Chromium, ou le Chrome du système s'il existe).
 """
@@ -189,6 +194,121 @@ def flag_page(e, s, fl, lion_uri):
 </div>''')
 
 
+# Photo de fond de chaque section (portail/images/), position du cadrage.
+SECTION_PHOTO = {
+    "states": ("home-hero-13", "50% 45%"), "institutions": ("home-assembly", "50% 40%"),
+    "council": ("institutions-hall", "50% 45%"), "votes": ("institutions-hall-2", "50% 55%"),
+    "security": ("security-armed-forces", "50% 40%"),
+    "journal": ("institutions-hall-4", "50% 30%"), "identity": ("identity-people-3", "50% 45%"),
+    "autonomy": ("identity-people-2", "50% 40%"),
+    "popular-votes": ("participation-crowd", "50% 60%"), "participation": ("home-citizen", "50% 45%"),
+    "register": ("home-citizen-4", "50% 45%"), "legal": ("home-closing-2", "50% 50%"),
+    "privacy": ("home-closing-2", "50% 50%"), "contact": ("home-closing-4", "50% 50%"),
+}
+SECTION_TITLE = {"register": "Become a citizen", "identity": "Language, alphabet and symbols",
+                 "participation": "Digital citizenship", "council": "Konfederalno Veće"}
+SHADE = "linear-gradient(180deg,rgba(10,24,56,.55) 0%,rgba(10,24,56,.05) 30%,rgba(10,24,56,.35) 48%,rgba(10,24,56,.94) 82%)"
+
+
+def brand(lion_uri):
+    return (f'<div class="brand" style="position:absolute;left:64px;top:44px"><img src="{lion_uri}">'
+            '<span>Balkan Confederation</span></div>')
+
+
+def section_page(title, photo, pos, lion_uri):
+    src = (PORTAIL / "images" / f"{photo}.jpg").as_uri()
+    return page(f'''
+<div style="position:absolute;inset:0;background:url('{src}') {pos}/cover"></div>
+<div style="position:absolute;inset:0;background:{SHADE}"></div>{brand(lion_uri)}
+<div style="position:absolute;left:64px;right:64px;bottom:54px">
+  <div class="title fit" data-maxh="230">{esc(title)}</div>
+  <div class="url" style="margin-top:22px">balkanconfederation.com</div></div>''')
+
+
+def map_page(title, lion_uri):
+    """Silhouette des entités (carte de marge du lecteur), sans couleur de peuple."""
+    m = json.load(open(DATA / "constitution" / "map.json", encoding="utf-8"))
+    d = "".join(e["d"] for e in m["e"].values() if e.get("d"))
+    return page(f'''{brand(lion_uri)}
+<svg style="position:absolute;right:36px;top:118px" width="820" height="450" viewBox="0 0 {m['w']} {m['h']}">
+<path d="{d}" fill="{GOLD}" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/></svg>
+<div style="position:absolute;left:64px;width:330px;bottom:54px"><div class="title fit" data-maxh="330" style="font-size:104px">{esc(title)}</div>
+<div class="url" style="margin-top:22px;white-space:nowrap">balkanconfederation.com</div></div>''')
+
+
+def alphabet_page(lion_uri):
+    """Les 32 lettres dans les deux écritures, à la même taille (docs/alfabet/cyrillique-confederal.md)."""
+    cyr = dict(zip("AÃBCČĆDĐEĚFGHIJKLĻMNÑOPRSŠTUVXZŽ", "АЪБЦЧЋДЂЕѢФГХИЈКЛЉМНЊОПРСШТУВЏЗЖ"))
+    al = [a["glyph"] for a in json.load(open(DATA / "alfabet.json", encoding="utf-8"))]
+    al = sorted((g for g in al if g in cyr), key=list(cyr).index)
+    if len(al) != 32:
+        raise SystemExit("alfabet.json : 32 lettres attendues")
+    cell = "".join(f'<span style="display:block;width:67px;margin-bottom:20px"><b style="color:#fff">{g}</b><br>{cyr[g]}</span>' for g in al)
+    return page(f'''{brand(lion_uri)}
+<div style="position:absolute;left:64px;right:64px;top:128px;display:flex;flex-wrap:wrap;color:{GOLD};font:800 66px/1 Sofia,Arimo;text-align:center">{cell}</div>
+<div style="position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end">
+<div class="title" style="font-size:78px">One alphabet, 32 letters</div><div class="url">balkanconfederation.com</div></div>''')
+
+
+def flag_section(title, civil, lion_uri):
+    src, ratio = civil
+    fh = min(300, 520 / ratio)
+    return page(f'''{brand(lion_uri)}
+<img src="{src.as_uri()}" style="position:absolute;left:64px;top:{(H - fh) / 2 + 18:.0f}px;height:{fh:.0f}px;width:{fh * ratio:.0f}px">
+<div style="position:absolute;left:{64 + fh * ratio + 56:.0f}px;right:56px;top:{(H - fh) / 2 + 18:.0f}px;height:{fh:.0f}px;display:flex;flex-direction:column">
+<div class="title fit" data-maxh="230">{esc(title)}</div><div class="url" style="margin-top:auto">balkanconfederation.com</div></div>''')
+
+
+def text_page(eyebrow, big, head, text, lion_uri):
+    """Titre ou article de la Constitution : le texte fait l'image."""
+    return page(f'''{brand(lion_uri)}
+<div style="position:absolute;left:64px;right:64px;top:138px;bottom:54px;display:flex;flex-direction:column">
+  <div class="eyebrow">{esc(eyebrow)}</div>
+  <div style="font:800 60px/1 Sofia;color:{GOLD};margin-top:20px">{esc(big)}</div>
+  <div class="title fit" data-maxh="190" style="font-size:92px;line-height:.94;margin-top:8px">{esc(head)}</div>
+  <div class="sub" style="margin-top:22px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{esc(text)}</div>
+  <div class="url" style="margin-top:auto">balkanconfederation.com</div>
+</div>''')
+
+
+def section_jobs(lion_uri, civil):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_portail import SHARE_SECTIONS
+    out = []
+    for route, title, _ in SHARE_SECTIONS:
+        title = SECTION_TITLE.get(route, title)
+        if route == "map":
+            out.append(("og-map", map_page("The map of the 52 States", lion_uri)))
+        elif route == "alphabet":
+            out.append(("og-alphabet", alphabet_page(lion_uri)))
+        elif route == "symbols":
+            out.append(("og-symbols", flag_section("Symbols and heraldry", civil, lion_uri)))
+        elif route == "constitution":
+            core = json.load(open(DATA / "constitution" / "core.json", encoding="utf-8"))
+            out.append(("og-constitution", text_page(
+                "Balkan Confederation", f"{sum(len(t['a']) for t in core['toc'])} articles, {len(core['toc'])} titles",
+                "The Constitution", "Read it in English and in the three regional standards.", lion_uri)))
+        else:
+            out.append((f"og-{route}", section_page(title, *SECTION_PHOTO[route], lion_uri)))
+    return out
+
+
+def constitution_jobs(lion_uri):
+    core = json.load(open(DATA / "constitution" / "core.json", encoding="utf-8"))
+    idx = json.load(open(DATA / "constitution" / "idx.en.json", encoding="utf-8"))
+    out = [("og-preamble", text_page("Constitution of the Balkan Confederation", "Preamble", core["pre"]["en"]["paras"][0].rstrip(","),
+                                       core["pre"]["en"]["paras"][1], lion_uri))]
+    for t in core["toc"]:
+        nums = [idx[f"art-{a}"][0] for a in t["a"]]
+        out.append((f"og-{t['id']}", text_page("Constitution of the Balkan Confederation", f"Title {t['num']}", t["name"][0],
+                                               f"Articles {nums[0]} to {nums[-1]}", lion_uri)))
+        for a in t["a"]:
+            num, head, text = idx[f"art-{a}"]
+            out.append((f"og-art-{a}", text_page(f"Constitution · Title {t['num']}", f"Article {num}", head,
+                                                 text.replace("`", ""), lion_uri)))
+    return out
+
+
 def main(only):
     from playwright.sync_api import sync_playwright
     OUT.mkdir(parents=True, exist_ok=True)
@@ -201,6 +321,10 @@ def main(only):
     civil = flag(ROOT / "images-sources" / "symboles" / "BK-Civil-Flag.png", "civil")
     n_states = sum(1 for e in etats if e["t"] in ("T", "F"))
     jobs = [("og-default", default_page(civil, n_states, len(peoples)))]
+    if not only or "sections" in only:
+        jobs += section_jobs(lion_uri, civil)
+    if not only or "constitution" in only:
+        jobs += constitution_jobs(lion_uri)
     for e in etats:
         if only and e["c"] not in only:
             continue
@@ -222,9 +346,13 @@ def main(only):
             pg.wait_for_timeout(100)
             png = WORK / f"{name}.png"
             pg.screenshot(path=str(png))
-            Image.open(png).convert("RGB").save(OUT / f"{name}.jpg", quality=84, optimize=True, progressive=True)
+            im = Image.open(png).convert("RGB")
+            if name.startswith(("og-title-", "og-art-", "og-preamble", "og-alphabet", "og-constitution")):   # aplats et texte : palette
+                im.quantize(48, dither=Image.Dither.NONE).save(OUT / f"{name}.png", optimize=True)
+            else:
+                im.save(OUT / f"{name}.jpg", quality=84, optimize=True, progressive=True)
         br.close()
-    kb = sum((OUT / f"{n}.jpg").stat().st_size for n, _ in jobs) // 1024
+    kb = sum(next(OUT.glob(f"{n}.*")).stat().st_size for n, _ in jobs) // 1024
     print(f"{len(jobs)} images → {OUT.relative_to(ROOT)}/ ({kb} kB)")
     return 0
 

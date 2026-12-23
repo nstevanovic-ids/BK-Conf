@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Balkan Confederation · Official portal</title>
-<meta name="description" content="The official portal of the Balkan Confederation: 52 States, seven constituent peoples and one Constitution, in English and in the three regional standards.">
+<meta name="description" content="The official portal of the Balkan Confederation: 52 States, 7 constituent peoples and one Constitution, in English and in the three regional standards.">
 <!--partage:début-->
 <!-- Aperçu des liens partagés (ADR 2026-12-18-partage.md) : les robots des réseaux ne lisent que ce
      HTML. Les adresses sans # (/state/DR-10, /constitution/title-4…) ont leur propre page d'aperçu,
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Balkan Confederation">
 <meta property="og:title" content="Balkan Confederation · Official portal">
-<meta property="og:description" content="52 States, seven constituent peoples and one Constitution, in English and in the three regional standards.">
+<meta property="og:description" content="52 States, 7 constituent peoples and one Constitution, in English and in the three regional standards.">
 <meta property="og:url" content="https://balkanconfederation.com/">
 <meta property="og:image" content="https://balkanconfederation.com/images/og/og-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -1483,6 +1483,80 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
     '<div class="hero-scrim"></div><canvas class="arr-cv"></canvas></section>';
 })();
 </script>
+<script>
+/* ADDR : l'adresse de la page (ADR docs/decisions/2026-12-23-adresses-partageables.md). Le portail raisonne en
+   routes « #/state/DA-08 » ; la barre du navigateur montre l'adresse sans #, /state/DA-08/, seule partie que
+   lisent WhatsApp et les réseaux pour l'aperçu. Une route plus fine que sa page d'aperçu garde sa précision
+   après le # (/votes/consent/#/votes/consent/map) ; une page personnelle (carte, liens reçus par e-mail)
+   reste à la racine, derrière le #, qui n'est jamais envoyé à l'hébergeur. Fichier unique et file:// : le #
+   seul, comme avant. Les liens du code restent en « #/… ». */
+const ADDR=(()=>{
+  const SECTIONS=['states','map','institutions','council','votes','security','constitution','journal','identity','alphabet',
+    'symbols','autonomy','popular-votes','participation','register','legal','privacy','contact'];   // = SHARE_SECTIONS du build
+  const VOTES_T=['ordinary-law','consent','urgent-law','amendment','entrenched','popular-initiative','eight-states','twelve-states','council'];
+  const ENT=/^[A-Z]{2}-\d{2}$/, SITE='https://balkanconfederation.com/';
+  const root=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+  const on=/^http/.test(location.protocol)&&typeof BK_INLINE==='undefined';
+  /* page d'aperçu d'une route : la plus précise qui existe ; null, route personnelle */
+  function page(h){
+    const p=h.replace(/^#\/?/,'').split('/').filter(Boolean);
+    if(!p.length||p[0]==='home')return '';
+    if(p[0]==='state')return ENT.test(p[1]||'')?'state/'+p[1]:null;
+    if(!SECTIONS.includes(p[0]))return null;
+    if(p[0]==='map'&&ENT.test(p[1]||''))return 'map/'+p[1];
+    if(p[0]==='votes'&&VOTES_T.includes(p[1]))return 'votes/'+p[1];
+    if(p[0]==='constitution'){
+      if(p[1]==='preamble')return 'constitution/preamble';
+      if(/^title-\d+(bis)?$/.test(p[1]||''))
+        return 'constitution/'+p[1]+(/^art-\d+[a-z]*$/.test(p[2]||'')?'/'+p[2]:'');
+    }
+    return p[0];
+  }
+  function url(h){
+    const r=h.replace(/^#\/?/,'').replace(/\/+$/,''), g=page(h);
+    if(!on||g===null)return root+(r?'#/'+r:'');
+    return root+(g?g+'/':'')+(r===g||!g?'':'#/'+r);
+  }
+  function read(){
+    if(!on||location.hash.startsWith('#/'))return location.hash;
+    const r=location.href.replace(/[?#].*$/,'').slice(root.length).replace(/\/+$/,'');
+    return r&&r!=='index.html'?'#/'+r:'';
+  }
+  let cur=read(), based=false, turn=()=>{};
+  /* les fichiers du portail ont des adresses relatives : elles partent toujours de la racine */
+  function base(){if(based)return;based=true;const b=document.createElement('base');b.href=root;document.head.prepend(b);}
+  /* adresse canonique : celle que le menu « Partager » des navigateurs mobiles envoie */
+  function canon(){const l=document.querySelector('link[rel=canonical]'),g=page(cur);if(l)l.href=SITE+(g?g+'/':'');}
+  function put(m,h,q){base();history[m](null,'',url(h).replace(/(#|$)/,(q||'')+'$1'));cur=read();canon();}
+  const href=a=>a.dataset.route||a.getAttribute('href');
+  const back=()=>document.querySelectorAll('a[data-route]').forEach(a=>{a.setAttribute('href',a.dataset.route);delete a.dataset.route;});
+  if(on){
+    /* lien ouvert ailleurs ou copié (clic droit, appui long, nouvel onglet) : son adresse sans # */
+    const real=e=>{back();const a=e.target.closest&&e.target.closest('a[href^="#/"]');
+      if(a){a.dataset.route=a.getAttribute('href');a.setAttribute('href',url(a.dataset.route));}};
+    addEventListener('pointerdown',real,true);addEventListener('contextmenu',real,true);
+    addEventListener('click',e=>{if(!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))back();},true);
+    addEventListener('click',e=>{
+      const a=!e.defaultPrevented&&!e.button&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)&&e.target.closest&&e.target.closest('a[href^="#/"]');
+      if(!a||a.target)return;
+      e.preventDefault();api.go(a.getAttribute('href'));
+    });
+  }
+  const api={root,url,href,
+    hash:()=>on?cur:location.hash,
+    go(h){if(!on){location.hash=h;return;}
+      const was=cur;if(url(h)===url(was))return;
+      put('pushState',h);if(cur!==was)setTimeout(turn,0);},
+    replace(h){if(on)put('replaceState',h);else history.replaceState(null,'',h);},
+    sync(){if(on)put('replaceState',cur,location.search);},
+    listen(f){turn=f;
+      if(!on){addEventListener('hashchange',f);return;}
+      const seen=()=>{const h=read();if(h===cur)return;cur=h;put('replaceState',h);f();};
+      addEventListener('popstate',seen);addEventListener('hashchange',seen);}
+  };
+  return api;
+})();
+</script>
 
 <div class="scrim" id="searchScrim" onclick="if(event.target===this)closeSearch()">
   <div class="searchbox" role="dialog" aria-modal="true" aria-label="Search the portal" data-i18n-aria="search">
@@ -1921,9 +1995,9 @@ function i18nWatch(){
 }
 /* A change of language or script redraws the page where it stands. */
 function rerender(){
-  if((location.hash||'').startsWith('#/constitution')&&window.CX&&CX.rerender())return;
-  if((location.hash||'').startsWith('#/map')&&window.MAPX&&MAPX.rerender())return;
-  if((location.hash||'').startsWith('#/votes')&&window.VOTES&&VOTES.rerender())return;
+  if((ADDR.hash()||'').startsWith('#/constitution')&&window.CX&&CX.rerender())return;
+  if((ADDR.hash()||'').startsWith('#/map')&&window.MAPX&&MAPX.rerender())return;
+  if((ADDR.hash()||'').startsWith('#/votes')&&window.VOTES&&VOTES.rerender())return;
   const y=window.scrollY;
   renderNow();
   window.scrollTo({top:y,behavior:'instant'});
@@ -1975,7 +2049,7 @@ let _vtDay=vtToday();
 function vtTick(){
   if(document.hidden||vtToday()===_vtDay)return;
   _vtDay=vtToday();
-  if(/^#\/(home|popular-votes)?$/.test(location.hash||'#/home'))rerender();
+  if(/^#\/(home|popular-votes)?$/.test(ADDR.hash()||'#/home'))rerender();
 }
 setInterval(vtTick,60000);document.addEventListener('visibilitychange',vtTick);
 const vPopular=()=>VOTA.html();
@@ -2303,7 +2377,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* Carte de la Confédération : portail/js/carte.js (MAPX), chargé avec la page (ADR 2026-11-23-carte-maplibre.md) */
 function vMap(){
-  return window.MAPX?MAPX.html(location.hash||'#/map'):'';
+  return window.MAPX?MAPX.html(ADDR.hash()||'#/map'):'';
 }
 
 /* ---------- institutions: who elects whom ---------- */
@@ -2690,7 +2764,7 @@ function vInstitutions(){
 
 /* Votes et majorités : portail/js/votes.js (VOTES), chargé avec la page (ADR 2026-11-24-votes-majorites.md) */
 function vVotes(){
-  return window.VOTES?VOTES.html(location.hash||'#/votes'):'';
+  return window.VOTES?VOTES.html(ADDR.hash()||'#/votes'):'';
 }
 
 /* ============================================================
@@ -2849,7 +2923,7 @@ function cIndex(){
 /* Le lecteur (portail/js/constitution.js, chargé avec la page) fournit tout le contenu de #/constitution :
    ouverture, titres, articles, introuvable. ADR 2026-11-23-lecteur-constitution.md. */
 function vConstitution(){
-  return window.CX?CX.html(location.hash||'#/constitution'):'';
+  return window.CX?CX.html(ADDR.hash()||'#/constitution'):'';
 }
 
 /* première phrase d'un texte déjà traduit : point suivi d'une majuscule (« čl. 5 » ne coupe pas) */
@@ -3589,7 +3663,7 @@ function cardBack(c){
 }
 /* Verification QR (register cards) : the public verification page of the portal,
    number and card issue, never personal data. */
-const portalBase=()=>location.origin+location.pathname;
+const portalBase=()=>ADDR.root;
 const verifyLink=c=>portalBase()+'#/verify/'+c.num+'.'+(c.card||1);
 function cardQR(text,x,y,size){
   if(typeof qrcode!=='function')return '';
@@ -4168,8 +4242,8 @@ function linkFail(title,msg){
 /* The token travels in the URL fragment, never sent to the portal's host;
    it is removed from the address bar and history as soon as it is read. */
 function takeToken(route){
-  const t=(location.hash.split('/')[2]||'').trim();
-  history.replaceState(null,'',location.pathname+location.search+'#/'+route);
+  const t=(ADDR.hash().split('/')[2]||'').trim();
+  ADDR.replace('#/'+route);
   return t;
 }
 async function confirmMount(){
@@ -4236,7 +4310,7 @@ async function verifyRun(issue){
     <div><b>${L(st[2])} · <span translate="no" style="display:inline;font-size:inherit;color:inherit">${esc(d.num)}</span></b><span>${detail}</span></div></div>`;
 }
 function verifyMount(){
-  const m=/^#\/verify\/([A-Za-z0-9-]+)(?:\.(\d+))?/.exec(location.hash);
+  const m=/^#\/verify\/([A-Za-z0-9-]+)(?:\.(\d+))?/.exec(ADDR.hash());
   if(m){document.getElementById('vNum').value=m[1].toUpperCase();verifyRun(m[2]);}
 }
 let ACC={ts:'',sent:'',err:'',busy:false};
@@ -4335,7 +4409,7 @@ function minSection(c){
     <a class="btn btn-ghost" style="margin-top:14px" href="#/minor/new">${L`Declare a child`}</a></div>`;
 }
 function vMinor(){
-  const p=citLoad(),seg=location.hash.replace(/^#\/minor\/?/,'').split('/');
+  const p=citLoad(),seg=ADDR.hash().replace(/^#\/minor\/?/,'').split('/');
   const head=t=>crumb([['Home','#/home'],['Participation','#/participation'],['Citizen card','#/citizen'],[t]]);
   if(!p||p.minor)return head(L`Child`)+`<section class="section pagehead reveal"><div class="eyebrow" data-i18n="h_digital">Confederal digital citizenship</div>
     <h1 data-i18n="h_declare_child">Declare a child</h1></section><section class="section"><div class="pending-box">
@@ -4597,7 +4671,7 @@ function citHeader(){
 /* ============================================================
    ROUTER
    ============================================================ */
-function go(h){location.hash=h;}
+function go(h){ADDR.go(h);}
 /* lien d'évitement : le focus va au contenu de la page (le lecteur, l'en-tête de son article), sans
    toucher à l'adresse, qui porte la route */
 function skipTo(){
@@ -4641,7 +4715,7 @@ let _chrome=false;
    seule la dernière demandée s'affiche. Les données des gestes de la page suivent (DATA_LATER). */
 let _want=null;
 function render(){
-  const h=location.hash||'#/home';
+  const h=ADDR.hash()||'#/home';
   _want=h;
   need(routeData(h)).then(()=>h.startsWith('#/constitution')&&window.CX?CX.prepare(h):
     h.startsWith('#/map')&&window.MAPX?MAPX.prepare(h):
@@ -4652,9 +4726,9 @@ function render(){
   },dataFail);
 }
 function renderRoute(){
-  if(!_chrome){_chrome=true;applyChrome();i18nWatch();}
+  if(!_chrome){_chrome=true;applyChrome();i18nWatch();ADDR.sync();}
   toggleMenu(false);
-  const h=location.hash||'#/home', prev=_shown;
+  const h=ADDR.hash()||'#/home', prev=_shown;
   _shown=h; _from=prev;
   const pa=prev===null?null:routePlace(prev), pb=routePlace(h);
   const d=pa?placeCmp(pa,pb):0;
@@ -4692,7 +4766,7 @@ function renderRoute(){
    la page des votes posent le leur en se montant (adresse plus fine : article, État, commune, cas). */
 const OWN_TITLE=/^#\/(constitution|map|votes)(\/|$)/;
 function tabTitle(){
-  const h=location.hash||'#/home';
+  const h=ADDR.hash()||'#/home';
   if(OWN_TITLE.test(h))return;
   const h1=document.querySelector('#app h1'), home=h==='#/home'||h==='#/';
   const page=!home&&h1?h1.innerText.replace(/\s+/g,' ').trim():'';
@@ -4700,7 +4774,7 @@ function tabTitle(){
   document.title=cyrOn()?cyrText(t,LANG):t;
 }
 function renderNow(){
-  const h=location.hash||'#/home';
+  const h=ADDR.hash()||'#/home';
   const app=document.getElementById('app');
   if(window.CX)CX.leave();
   if(window.MAPX)MAPX.leave();
@@ -4724,7 +4798,7 @@ function renderNow(){
   }
   window.scrollTo(0,0);   // avant les montages : leurs mesures partent du haut de page
   document.querySelectorAll('#nav a').forEach(a=>
-    a.classList.toggle('active',a.getAttribute('href')===key));
+    a.classList.toggle('active',ADDR.href(a)===key));
   ['homeCrest','symEmblem','certEmblem'].forEach(id=>{
     const e=document.getElementById(id);
     if(e)e.innerHTML=emblemSVG().replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
@@ -4794,7 +4868,7 @@ document.getElementById('hdEmblem').innerHTML=
   a.addEventListener('click',e=>{
     lion.classList.remove('lit'); void lion.offsetWidth; lion.classList.add('lit');
     if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if(/^(#\/?(home)?)?$/.test(location.hash)){
+    if(/^(#\/?(home)?)?$/.test(ADDR.hash())){
       e.preventDefault();
       if(window.scrollY<4&&window.ARR)ARR.close();   // déjà en haut : la porte se referme
       window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
@@ -4808,7 +4882,7 @@ document.getElementById('langsel').addEventListener('click',e=>{
   try{localStorage.setItem('bk-lang',LANG);}catch(err){}
   /* texte des pages et, sur la Constitution, texte officiel de la nouvelle langue */
   const l=LANG;
-  need(routeData(location.hash||'#/home')).then(()=>{if(LANG===l){applyChrome();rerender();}},dataFail);
+  need(routeData(ADDR.hash()||'#/home')).then(()=>{if(LANG===l){applyChrome();rerender();}},dataFail);
 });
 document.getElementById('scriptsel').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b||!SCRIPTS[LANG]||b.dataset.s===scriptOf())return;
@@ -4816,7 +4890,7 @@ document.getElementById('scriptsel').addEventListener('click',e=>{
   try{localStorage.setItem('bk-script-'+LANG,SCRIPTS[LANG]);}catch(err){}
   applyChrome();rerender();
 });
-window.addEventListener('hashchange',render);
+ADDR.listen(render);
 /* le portail place lui-même la page (haut de page, article, retour à la grille) :
    la restauration du navigateur au retour arrière décalerait la page sortante */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -5345,13 +5419,13 @@ const flagKey=c=>{
 const DATA_ROUTE={
   home:['js/arrivee.js'],
   states:['flags','stats','videos'],
-  state:()=>[...flagKey((location.hash.split('/')[2]||'').toUpperCase()),'flagnotes','geo','stats','videos',...D3],
+  state:()=>[...flagKey((ADDR.hash().split('/')[2]||'').toUpperCase()),'flagnotes','geo','stats','videos',...D3],
   map:['stats','carte','js/carte.js','css/carte.css'], institutions:['core','stats','js/regles.js'], council:['core','stats'], security:['core'],
   votes:['core','stats','js/regles.js','js/votes.js','css/votes.css'],
   constitution:['core','js/constitution.js','css/constitution.css'], identity:['core'], alphabet:['alfabet'],
   symbols:['flags'], autonomy:['flags'], legal:['credits'],
   'popular-votes':['js/votations.js','css/votations.css'],
-  citizen:withCard, minor:withCard, verify:()=>(location.hash.split('/')[2]?['flags',QR]:[]),
+  citizen:withCard, minor:withCard, verify:()=>(ADDR.hash().split('/')[2]?['flags',QR]:[]),
 };
 const DATA_LATER={
   register:['opstine','flags',QR], minor:['opstine','flags',QR], citizen:['flags',QR],
