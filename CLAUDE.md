@@ -280,7 +280,8 @@ infrastructure numérique). Haute exigence de cohérence interne.
   de l'en-tête ramènent à l'accueil (en haut de page si l'on y est déjà) : au clic, une lumière d'or s'allume
   derrière le lion et s'éteint (0,9 s), le lion ne bouge jamais (symbole de l'État), ADR 2026-12-19-lion-accueil.md
 - En-tête mobile (≤ 760 px de large ou ≤ 520 px de haut) : une barre de 56 px (emblème,
-  nom, loupe, burger) ; navigation, langues, Register et thème dans le menu plein écran
+  nom, loupe, burger) ; navigation, langues, Register et thème dans le menu plein écran, qui se déroule
+  sous la barre en 240 ms et se renroule en 190 ms (ADR 2026-12-23-menu-anime.md)
 - Interface dans les trois standards : `portail/data/i18n.json` (en, zap, sre, ist) ; phase 1 :
   en-tête, navigation, recherche, pied de page, fil d'Ariane ; phase 2, étape 1 : titres et
   intertitres des pages (`data-i18n`, observateur sur #app, ADR 2026-10-25-interface-phase-2-titres.md) ;
