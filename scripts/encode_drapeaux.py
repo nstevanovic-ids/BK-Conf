@@ -9,7 +9,7 @@ RÈGLE CRITIQUE : le nom de fichier n'est PAS la source de vérité. L'ordre d'u
 suit l'ordre alphabétique des codes d'États. Le mapping explicite ci-dessous (MAPPING)
 doit être tenu à jour et vérifié visuellement (view) avant chaque run.
 
-Pipeline : ouverture (PIL) → RGB → resize (max 400px large, LANCZOS) →
+Pipeline : ouverture (PIL) → RGB → resize (max 600px large, à la proportion de la source, LANCZOS) →
 mode palette (ADAPTIVE, 64 couleurs, Floyd-Steinberg) → PNG optimisé → base64.
 SVG → cairosvg → PNG d'abord. WebP s'ouvre directement avec PIL.
 
@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "images-sources" / "drapeaux"
 OUT_JSON = ROOT / "portail" / "data" / "state_flags.json"
 
-MAX_WIDTH = 400
+MAX_WIDTH = 600
 PALETTE_COLORS = 64
 
 # Mapping code d'État → fichier source, reconstruit le 2026-10-25 depuis les codes actuels
@@ -127,7 +127,7 @@ def encode_flag(path: Path) -> str:
     img = load_image(path)
     w, h = img.size
     if w > MAX_WIDTH:
-        img = img.resize((MAX_WIDTH, int(h * MAX_WIDTH / w)), Image.LANCZOS)
+        img = img.resize((MAX_WIDTH, round(h * MAX_WIDTH / w)), Image.LANCZOS)   # proportion de la source, toujours
     img_p = img.convert(
         "P", palette=Image.ADAPTIVE, colors=PALETTE_COLORS, dither=Image.FLOYDSTEINBERG
     )
@@ -145,13 +145,22 @@ def verify(flags: dict) -> int:
     """Compare chaque drapeau affiché à toutes les sources ; signale les appariements douteux."""
     import numpy as np
     Image.MAX_IMAGE_PIXELS = None
-    src = {p.name: _thumb(load_image(p)) for p in sorted(SRC_DIR.iterdir()) if p.is_file()}
+    src, ratios = {}, {}
+    for p in sorted(SRC_DIR.iterdir()):
+        if p.is_file():
+            im = load_image(p)
+            src[p.name], ratios[p.name] = _thumb(im), im.width / im.height
     bad = 0
     for code in sorted(flags):
-        cur = _thumb(Image.open(io.BytesIO(base64.b64decode(flags[code].split(",", 1)[1]))))
+        shown = Image.open(io.BytesIO(base64.b64decode(flags[code].split(",", 1)[1])))
+        cur = _thumb(shown)
         ranked = sorted((float(((cur - a) ** 2).mean()), n) for n, a in src.items())
         best = ranked[0][1]
         ok = MAPPING.get(code) == best and ranked[0][0] < 50
+        a, b = shown.width / shown.height, ratios.get(MAPPING.get(code), 0)
+        if abs(a - b) > 0.02:                        # drapeau étiré (ADR 2026-12-23-proportions-drapeaux.md)
+            ok = False
+            print(f"  ÉTIRÉ {code}: affiché {a:.3f}, source {b:.3f}")
         bad += not ok
         print(f"  {'ok ' if ok else 'ÉCART'} {code}: {best} ({ranked[0][0]:.1f}) ; "
               f"MAPPING : {MAPPING.get(code)}")
@@ -163,9 +172,8 @@ def main() -> int:
     """
     python scripts/encode_drapeaux.py              encode les États sans drapeau dans state_flags.json
     python scripts/encode_drapeaux.py LK-20 SO-33  ré-encode ces États
-    python scripts/encode_drapeaux.py --all        ré-encode tout (les drapeaux de 600 × 400 px
-                                                   encodés avant le 2026-10-14 passeraient à 400 px)
-    python scripts/encode_drapeaux.py --verify     contrôle le MAPPING contre les drapeaux affichés
+    python scripts/encode_drapeaux.py --all        ré-encode tout
+    python scripts/encode_drapeaux.py --verify     contrôle le MAPPING et les proportions des drapeaux affichés
     """
     flags = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
     args = [a for a in sys.argv[1:]]
