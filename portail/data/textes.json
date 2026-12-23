@@ -1,6 +1,11 @@
 {
  "_": "Texte des pages dans les trois standards (ADR 2026-10-26-traduction-pages.md). Clé = texte anglais du gabarit, espaces réduits, variables {0}, {1}… ; généré et contrôlé par scripts/textes.py.",
  "t": {
+  "100 days from publication": {
+   "zap": "100 dni od objave",
+   "sre": "100 dana od objave",
+   "ist": "100 dni ot publikuvaneto"
+  },
   "14 judges, two per people": {
    "sre": "14 sudija, po dva iz svakog naroda",
    "ist": "14 sãdii, po dvama ot vseki narod",
@@ -15,6 +20,11 @@
    "sre": "150.000 državļana ili 12 država, od kojih najviše polovina pripada istom narodu, traže glasañe u roku od 100 dana. Zakon se stavļa na glasañe građana i odbijen je ako većina glasa protiv.",
    "ist": "150 000 graždani ili 12 dãržavi, ot koito ne poveče ot polovinata prinadležat kãm edin i sãšt narod, iskat glasuvane v srok ot 100 dni. Zakonãt se podlaga na referendum i se othvãrļa, ako mnozinstvoto glasuva protiv nego.",
    "zap": "150.000 državļanov ali 12 držav, od katerih največ polovica pripada istemu narodu, v 100 dneh zahteva glasovañe. O zakonu odloča ļudstvo; zavrñen je, če večina glasuje proti ñemu."
+  },
+  "18 months": {
+   "zap": "18 mesecev",
+   "sre": "18 měseci",
+   "ist": "18 meseca"
   },
   "24 recognised minority communities": {
    "zap": "24 priznanih mañšinskih skupnosti",
@@ -186,6 +196,16 @@
    "sre": "Zajednički odbor od četrnaest članova, po dva iz svakog naroda, nadzire sve tri službe i ima pristup tajnim podacima.",
    "ist": "Sãvmestna komisija ot četirinadeset členove, po dvama ot vseki narod, kontrolira trite službi i ima dostãp do klasificiranite dokumenti."
   },
+  "A majority of voters": {
+   "zap": "Večina glasujočih",
+   "sre": "Većina glasova građana",
+   "ist": "Mnozinstvo ot glasuvalite"
+  },
+  "A majority of voters and {0} of the {1} States": {
+   "zap": "Večina glasujočih in {0} od {1} držav",
+   "sre": "Većina glasova građana i {0} od {1} država",
+   "ist": "Mnozinstvo ot glasuvalite i {0} ot {1} dãržavi"
+  },
   "A majority votes no. The law does not enter into force.": {
    "sre": "Većina glasa protiv. Zakon ne stupa na snagu.",
    "ist": "Mnozinstvoto glasuva „protiv“. Zakonãt ne vliza v sila.",
@@ -216,10 +236,20 @@
    "sre": "Opština porěkla roditeļa, děda ili bake",
    "ist": "Obštinata na proizhod na roditel, djado ili baba"
   },
+  "A partial revision passes with a majority of voters and of States": {
+   "zap": "Delna sprememba je sprejeta z večino glasujočih in večino držav",
+   "sre": "Dělimična revizija usvaja se većinom glasova građana i većinom država",
+   "ist": "Častičnoto izmenenie se priema s mnozinstvo ot glasuvalite i ot dãržavite"
+  },
   "A public view of confederal digital citizenship: confirmed registrations by national register and by state, with the daily series. Totals only, never individual records.": {
    "zap": "Javni pregled konfederalnega digitalnega državļanstva: potrjene prijave po narodnih registrih in po državah, z dnevnimi podatki. Samo skupna števila, nikoli posamezni vpisi.",
    "ist": "Publičen pregled na konfederalnoto digitalno graždanstvo: potvãrdeni zajavki po narodni registri i po dãržavi, s dnevni danni. Samo obobšteni stojnosti, nikoga individualni zapisi.",
    "sre": "Javni pregled konfederalnog digitalnog državļanstva: potvrđene prijave po narodnim registrima i po državama, s dnevnim podacima. Samo zbirni podaci, nikad pojedinačni zapisi."
+  },
+  "A revision of the Constitution, total or partial": {
+   "zap": "Celotna ali delna sprememba Ustave",
+   "sre": "Potpuna ili dělimična revizija Ustava",
+   "ist": "Pãlno ili častično izmenenie na Konstitucijata"
   },
   "A semester elsewhere": {
    "zap": "Semester drugje",
@@ -245,6 +275,16 @@
    "zap": "Vzdržani",
    "sre": "Uzdržani",
    "ist": "Vãzdãržali se"
+  },
+  "Acceptance of the Constitution": {
+   "zap": "Sprejem Ustave",
+   "sre": "Prihvatañe Ustava",
+   "ist": "Priemane na Konstitucijata"
+  },
+  "Accepted": {
+   "zap": "Sprejeto",
+   "sre": "Usvojeno",
+   "ist": "Prieto"
   },
   "Access to your card": {
    "zap": "Dostop do izkaznice",
@@ -386,6 +426,11 @@
    "ist": "Drug registãr šte vi bãde dostãpen ot {0}, petnadeset godini sled vpisvaneto vi (čl. 102).",
    "zap": "Drug register vam bo dostopen od {0}, petnajst let po vašem vpisu (čl. 102)."
   },
+  "Any law passed by the Kongres, and major treaties": {
+   "zap": "Vsak zakon, ki ga sprejme Kongres, in pomembne mednarodne pogodbe",
+   "sre": "Svaki zakon koji usvoji Kongres i važni međunarodni ugovori",
+   "ist": "Vseki zakon, priet ot Kongresa, i važni meždunarodni dogovori"
+  },
   "Any part of the Constitution can be revised, by the chambers or by the citizens, and every revision goes to the people and the States. Five guarantees, on which the union of the peoples rests, can be revised only if each of the seven national delegations agrees ({0}).": {
    "zap": "Vsak del Ustave je mogoče spremeniti, na pobudo domov ali državļanov, in o vsaki spremembi odločata ļudstvo in države. Pet jamstev, na katerih temeļi zveza narodov, je mogoče spremeniti le, če se s tem striña vsaka od sedmih narodnih delegacij ({0}).",
    "sre": "Svaka odredba Ustava može se revidirati, odlukom domova ili na inicijativu građana, a o svakoj reviziji glasaju građani i države. Pet garancija na kojima počiva savez naroda može se revidirati samo ako se s tim složi svaka od sedam narodnih delegacija ({0}).",
@@ -445,6 +490,11 @@
    "sre": "čl. {0}",
    "ist": "čl. {0}",
    "zap": "čl. {0}"
+  },
+  "Article": {
+   "zap": "Člen",
+   "sre": "Član",
+   "ist": "Člen"
   },
   "Article 1 ter, Sarajevo, Beograd, Zagreb and Sofija.": {
    "sre": "Član 1 ter, Sarajevo, Beograd, Zagreb i Sofija.",
@@ -595,6 +645,11 @@
    "zap": "Postanite državļan v treh korakih",
    "sre": "Postanite državļanin u tri koraka",
    "ist": "Stanete graždanin v tri stãpki"
+  },
+  "Become a citizen to vote": {
+   "zap": "Postanite državļan in glasujte",
+   "sre": "Postanite državļanin i glasajte",
+   "ist": "Stanete graždanin, za da glasuvate"
   },
   "Begin reading": {
    "sre": "Počnite čitati",
@@ -1446,6 +1501,11 @@
    "ist": "Informacija za zaštitata na ličnite danni",
    "zap": "Obvestilo o varstvu osebnih podatkov"
   },
+  "Date": {
+   "zap": "Datum",
+   "sre": "Datum",
+   "ist": "Data"
+  },
   "Date of birth": {
    "zap": "Datum rojstva",
    "sre": "Datum rođeña",
@@ -1541,10 +1601,20 @@
    "ist": "Prjaka konfederalna jurisdikcija",
    "zap": "Neposredna konfederalna jurisdikcija"
   },
+  "Direct democracy": {
+   "zap": "Neposredna demokracija",
+   "sre": "Neposredna demokratija",
+   "ist": "Prjaka demokracija"
+  },
   "Directory of the 52 states": {
    "zap": "Imenik 52 držav",
    "sre": "Imenik 52 države",
    "ist": "Ukazatel na vsičkite 52 dãržavi"
+  },
+  "Do you accept the Constitution of the Balkan Confederation?": {
+   "zap": "Ali sprejemate Ustavo Balkanske Konfederacije?",
+   "sre": "Prihvatate li Ustav Balkanske Konfederacije?",
+   "ist": "Priemate li Konstitucijata na Balkanskata Konfederacija?"
   },
   "Double majority: a majority of voters across the Confederation and a majority of the States, 27 of 52. Each State counts as one vote, decided by its own voters.": {
    "sre": "Dvostruka većina: većina birača u čitavoj Konfederaciji i većina država, 27 od 52. Svaka država ima jedan glas, o kojem odlučuju ñeni birači.",
@@ -1610,6 +1680,11 @@
    "zap": "Prebivalstvo vsake volilne enote se deli s skupnim deliteļem, tu {0}, in zaokroži na najbližje celo število; deliteļ je izbran tako, da je zasedenih vseh 250 sedežev, z najmañ 2 in največ 20 sedeži na državo ter najmañ 1 za Brčko in Mostar. Podatki popisa so isti kot na straneh držav; Konfederalni svet razdelitev potrdi po vsakem popisu ({1}).",
    "ist": "Naselenieto na vseki izbiratelen rajon se deli na obšt delitel, tuk {0}, i se zakrãgļava do naj-blizkoto cjalo čislo; deliteļat se izbira taka, če da bãdat zaeti vsičkite 250 mesta, kato vsjaka dãržava polučava naj-malko 2 i naj-mnogo 20 mesta, a Brčko i Mostar naj-malko po 1. Dannite ot prebrojavanijata sa sãštite kato na stranicite na dãržavite; Konfederalnijat sãvet potvãrždava razpredelenieto sled vsjako prebrojavane ({1}).",
    "sre": "Broj stanovnika svake izborne jedinice děli se zajedničkim děliocem, u ovom slučaju {0}, i zaokružuje na najbliži cěli broj; dělilac se bira tako da se popuni svih 250 mandata, s najmañe 2 i najviše 20 mandata po državi i najmañe 1 za Brčko i Mostar. Podaci popisa isti su kao na stranicama država; Konfederalno Veće potvrđuje raspored mandata nakon svakog popisa ({1})."
+  },
+  "Each State has one vote, decided by its own citizens. The four confederal territories count as States; Brčko and Mostar vote with the nearest one (Art. 124).": {
+   "zap": "Vsaka država ima en glas, o katerem odločijo ñeni državļani. Štiri konfederalna ozemļa štejejo kot države; Brčko in Mostar glasujeta z najbližjim (čl. 124).",
+   "sre": "Svaka država ima jedan glas, o kojem odlučuju ñeni građani. Četiri konfederalne teritorije računaju se kao države; Brčko i Mostar glasaju s najbližom (čl. 124).",
+   "ist": "Vsjaka dãržava ima edin glas, kojto se opredeļa ot nejnite graždani. Četirite konfederalni teritorii se brojat za dãržavi; Brãčko i Mostar glasuvat s naj-blizkata (čl. 124)."
   },
   "Eastern standard": {
    "zap": "Vzhodni standard",
@@ -1766,10 +1841,20 @@
    "sre": "Svaki državļanin može se upisati u registar konstitutivnog naroda po svom izboru. Izbor je lični i dobrovoļan i ne mora odgovarati narodu vaše države. Prvi upis ima probni rok od tri godine i može se jednom ispraviti; nakon toga upis u drugi registar moguć je tek petnaest godina od vašeg upisa. Iz registra možete istupiti u svako doba. Upis se računa za Narodni Sabor od prvih izbora održanih više od godinu dana kasnije (čl. 102).",
    "ist": "Vseki graždanin može da se vpiše v registãra na konstitutivnija narod po svoj izbor. Izborãt e ličen i dobrovolen i ne e nužno da sãvpada s naroda na vašata dãržava. Pãrvoto vpisvane e s izpitatelen srok ot tri godini i može da bãde popraveno vednãž; sled tova drug registãr e dostãpen edva petnadeset godini sled vpisvaneto vi. Možete da se otteglite po vsjako vreme. Vpisvaneto važi za Sãbranieto na narodite ot pãrvite izbori, provedeni poveče ot godina po-kãsno (čl. 102)."
   },
+  "Every citizen of the Confederation aged 18 or over. Your vote counts twice: once among all voters, and once in your State, which follows from your municipality of origin (Art. 38).": {
+   "zap": "Vsak državļan Konfederacije, star 18 let ali več. Vaš glas šteje dvakrat: enkrat med vsemi glasujočimi in enkrat v vaši državi, ki jo določa vaša občina izvora (čl. 38).",
+   "sre": "Svaki državļanin Konfederacije s navršenih 18 godina. Vaš glas računa se dva puta: jednom među svim glasovima i jednom u vašoj državi, koju određuje vaša opština porěkla (čl. 38).",
+   "ist": "Vseki graždanin na Konfederacijata, navãršil 18 godini. Vašijat glas se broi dva pãti: vednãž sred vsički glasuvali i vednãž vãv vašata dãržava, kojato se opredeļa ot vašata obština na proizhod (čl. 38)."
+  },
   "Every confederal law passes the Kongres. The Narodni Sabor guards the matters that touch the peoples, and the citizens keep the last word through the referendum. Choose a case to follow it step by step.": {
    "zap": "Vsak konfederalni zakon gre skozi Kongres. Skupščina narodov bdi nad vprašañi, ki se tičejo narodov, državļani pa imajo z referendumom zadño besedo. Izberite primer in ga spremļajte korak za korakom.",
    "sre": "Svaki konfederalni zakon mora proći kroz Kongres. Narodni Sabor bdi nad pitañima koja se tiču naroda, a građani putem referenduma zadržavaju pravo konačne odluke. Izaberite slučaj i pratite ga korak po korak.",
    "ist": "Vseki konfederalen zakon se priema ot Kongresa. Sãbranieto na narodite bdi nad vãprosite, koito zasjagat narodite, a poslednata duma ostava za graždanite črez referenduma. Izberete slučaj, za da go prosledite stãpka po stãpka."
+  },
+  "Every constitutional amendment, joining a supranational community or a collective security organisation, and some urgent laws": {
+   "zap": "Vsaka sprememba Ustave, pristop k nadnacionalni skupnosti ali organizaciji za kolektivno varnost in nekateri nujni zakoni",
+   "sre": "Svaka izměna Ustava, pristupañe nadnacionalnoj zajednici ili organizaciji kolektivne sigurnosti i neki hitni zakoni",
+   "ist": "Vsjako izmenenie na Konstitucijata, prisãediñavane kãm nadnacionalna obštnost ili organizacija za kolektivna sigurnost i ñakoi spešni zakoni"
   },
   "Every four years, on the first Sunday of October, each citizen casts two ballots. The first elects the Kongres, in the State to which the citizen is attached. The second elects the Narodni Sabor, in the national register the citizen has chosen to join. A first enrolment may be rectified once within three years; after that, another register is open only fifteen years after enrolment. An enrolment counts from the first election held more than a year later. A citizen who joins no register keeps every other right: he votes for the Kongres and in all referendums.": {
    "sre": "Svake četiri godine, prve neděļe u oktobru, svaki državļanin popuñava dva glasačka listića. Prvim bira Kongres, u državi kojoj pripada. Drugim bira Narodni Sabor, u narodnom registru u koji se odlučio upisati. Prvi upis može se jednom ispraviti u roku od tri godine; nakon toga drugi registar dostupan je tek petnaest godina od upisa. Upis važi od prvih izbora održanih više od godinu dana kasnije. Državļanin koji se ne upiše ni u jedan registar zadržava sva ostala prava: glasa za Kongres i na svim referendumima.",
@@ -1915,6 +2000,11 @@
    "zap": "Štirje svetniki za, trije proti",
    "sre": "Četiri većnika za, tri protiv",
    "ist": "Četirima sãvetnici „za“, trima „protiv“"
+  },
+  "Four Sundays a year are reserved for the people. The whole Confederation votes on the same day (Art. 124 bis).": {
+   "zap": "Štiri nedeļe na leto so namenjene ļudstvu. Vsa Konfederacija glasuje na isti dan (čl. 124 bis).",
+   "sre": "Četiri neděļe godišñe određene su za glasañe građana. Cěla Konfederacija glasa istog dana (čl. 124 bis).",
+   "ist": "Četiri nedeli v godinata sa otredeni za naroda. Cjalata Konfederacija glasuva v edin i sãšt den (čl. 124 bis)."
   },
   "Free choice of a national register, no compulsion to declare one, and the right to join none.": {
    "zap": "Svobodna izbira narodnega registra, brez prisile k izjavi in s pravico ostati zunaj vseh registrov.",
@@ -2116,6 +2206,11 @@
    "sre": "Hosting",
    "ist": "Hosting"
   },
+  "How a question reaches the people": {
+   "zap": "Kako vprašañe pride pred ļudstvo",
+   "sre": "Kako pitañe dolazi pred građane",
+   "ist": "Kak edin vãpros stiga do naroda"
+  },
   "How the confederal institutions are elected": {
    "zap": "Kako se volijo konfederalne institucije",
    "ist": "Kak se izbirat konfederalnite institucii",
@@ -2206,6 +2301,11 @@
    "ist": "V sila.",
    "zap": "V veļavi."
   },
+  "In progress": {
+   "zap": "V teku",
+   "sre": "U toku",
+   "ist": "V hod"
+  },
   "In the Confederation": {
    "zap": "V Konfederaciji",
    "sre": "U Konfederaciji",
@@ -2225,6 +2325,11 @@
    "zap": "V vojnem času",
    "sre": "U ratu",
    "ist": "Vãv voenno vreme"
+  },
+  "In {0} days": {
+   "zap": "Čez {0} {0#one:dan;two:dneva;few:dni;other:dni}",
+   "sre": "Za {0} {0#one:dan;few:dana;other:dana}",
+   "ist": "Sled {0} dni"
   },
   "Inhabitants per delegate, on average": {
    "zap": "Povprečno število prebivalcev na delegata",
@@ -2546,6 +2651,11 @@
    "sre": "Muški",
    "ist": "Mãž"
   },
+  "Mandatory referendum": {
+   "zap": "Obvezni referendum",
+   "sre": "Obavezni referendum",
+   "ist": "Zadãlžitelen referendum"
+  },
   "Membership dashboard": {
    "zap": "Pregled članstva",
    "ist": "Pregled na členstvoto",
@@ -2570,6 +2680,11 @@
    "sre": "Država Crnogoraca · sědište {0}",
    "ist": "Dãržava na černogorcite · administrativen centãr {0}",
    "zap": "Država Črnogorcev · sedež {0}"
+  },
+  "More than half is needed": {
+   "zap": "Potrebna je več kot polovica",
+   "sre": "Potrebno je više od polovine",
+   "ist": "Neobhodima e poveče ot polovinata"
   },
   "Municipal boundaries, demographic and economic indicators by state.": {
    "zap": "Meje občin ter demografski in gospodarski kazalniki po državah.",
@@ -2631,6 +2746,16 @@
    "ist": "Tãmnosiño pole sãs zlatnija krãgãl medaļon na Republika Zapadna Hercegovina: hãrvatskata červeno-srebãrna šahmatna šarka v lavrov venec i nadpis REPUBLIKA ZAPADNA HERCEGOVINA sãs zlatni glavni bukvi.",
    "sre": "Tamnoplavo poļe sa zlatnim medaļonom Republike Zapadne Hercegovine: hrvatska crveno-srebrna šahovnica u lovorovom věncu, s natpisom REPUBLIKA ZAPADNA HERCEGOVINA zlatnim velikim slovima."
   },
+  "Needed to pass": {
+   "zap": "Potrebno za sprejem",
+   "sre": "Potrebno za usvajañe",
+   "ist": "Neobhodimo za priemane"
+  },
+  "Neither majority is reached.": {
+   "zap": "Nobena od obeh večin ni dosežena.",
+   "sre": "Nijedna od dvě većine nije postignuta.",
+   "ist": "Nito edno ot dvete mnozinstva ne e postignato."
+  },
   "New in v3 (<span translate=\"no\">ě, ñ, ļ</span>)": {
    "zap": "Novost različice v3 (<span translate=\"no\">ě, ñ, ļ</span>)",
    "sre": "Novo u v3 (<span translate=\"no\">ě, ñ, ļ</span>)",
@@ -2640,6 +2765,11 @@
    "sre": "Naredna",
    "ist": "Sledvašta",
    "zap": "Nasledñe"
+  },
+  "Next vote": {
+   "zap": "Nasledñe glasovañe",
+   "sre": "Slědeće glasañe",
+   "ist": "Sledvašto glasuvane"
   },
   "No annual count exists yet (Art. 115 bis): each register is given the census population of the territorial States attached to its people.": {
    "zap": "Letnega štetja še ni (čl. 115 bis): vsakemu registru je pripisano prebivalstvo po popisu teritorialnih držav, ki pripadajo ñegovemu narodu.",
@@ -2671,6 +2801,11 @@
    "ist": "Ne e neobhodimo sãglasie. V prodãlženie na 30 dni vsjaka narodna delegacija može da zadejstva alarmenija zvãnec; nikoja ne go pravi.",
    "zap": "Soglasje ni potrebno. Vsaka narodna delegacija lahko 30 dni sproži postopek alarmnega zvonca; nobena tega ne stori."
   },
+  "No item yet": {
+   "zap": "Še brez predmeta",
+   "sre": "Još bez predmeta",
+   "ist": "Vse ošte bez predmet"
+  },
   "No longer valid": {
    "sre": "Više ne važi",
    "ist": "Veče ne e validna",
@@ -2685,6 +2820,11 @@
    "zap": "Nobena občina ne ustreza iskañu „{0}“. Poskusite z uradnim imenom, brez „Grad“ ali „Općina“.",
    "sre": "Nijedna opština ne odgovara upitu „{0}“. Pokušajte sa službenim nazivom, bez rěči „Grad“ ili „Općina“.",
    "ist": "Ñama obština, otgovarjašta na „{0}“. Opitajte s oficialnoto ime, bez „Grad“ ili „Općina“."
+  },
+  "No one: the vote is automatic": {
+   "zap": "Nihče: glasovañe je samodejno",
+   "sre": "Bez zahtěva: glasañe je obavezno",
+   "ist": "Nikoj: glasuvaneto e avtomatično"
   },
   "No ordinary policing inside a State unless it asks, save under a confirmed state of emergency with five delegations; never against political, associative or trade-union gatherings.": {
    "zap": "Brez običajnih policijskih nalog v državi, razen na ñeno zahtevo ali v potrjenem izrednem stañu z odobritvijo petih delegacij; nikoli proti političnim, društvenim ali sindikalnim zborovañem.",
@@ -2886,6 +3026,11 @@
    "sre": "Ohrid · Cetiñe",
    "ist": "Ohrid · Cetiñe"
   },
+  "On what": {
+   "zap": "O čem",
+   "sre": "O čemu",
+   "ist": "Za kakvo"
+  },
   "Once both chambers confirm a state of emergency, an ordinance may send the Gendarmerie into a State without its request, for a set area and period and with the approval of five delegations of the Narodni Sabor, but never against gatherings. Human dignity, life, the ban on torture, freedom of conscience and the presumption of innocence are never suspended, and the Ustavni Sud reviews every measure ({0}).": {
    "zap": "Ko oba domova potrdita izredno stañe, lahko uredba napoti Žandarmerijo v državo brez ñene zahteve, za določeno območje in čas ter z odobritvijo petih delegacij Skupščine narodov, nikoli pa proti zborovañem. Človekovo dostojanstvo, živļeñe, prepoved mučeña, svoboda vesti in domneva nedolžnosti se nikoli ne smejo začasno odpraviti, Ustavno sodišče pa preizkusi vsak ukrep ({0}).",
    "sre": "Kada oba doma potvrde vanredno stañe, uredbom se Žandarmerija može uputiti u neku državu i bez ñenog zahtěva, za određeno područje i određeni period i uz odobreñe pet delegacija Narodnog Sabora, ali nikada protiv skupova. Ļudsko dostojanstvo, život, zabrana mučeña, sloboda savěsti i pretpostavka nevinosti nikada se ne stavļaju izvan snage, a Ustavni Sud preispituje svaku měru ({0}).",
@@ -3016,6 +3161,16 @@
    "ist": "Učastie",
    "sre": "Participacija"
   },
+  "Passes with a majority of voters and of States": {
+   "zap": "Sprejeto z večino glasujočih in večino držav",
+   "sre": "Usvaja se većinom glasova građana i većinom država",
+   "ist": "Priema se s mnozinstvo ot glasuvalite i ot dãržavite"
+  },
+  "Past votes": {
+   "zap": "Pretekla glasovaña",
+   "sre": "Protekla glasaña",
+   "ist": "Minali glasuvanija"
+  },
   "Peace · unity": {
    "sre": "Mir · jedinstvo",
    "ist": "Mir · edinstvo",
@@ -3086,6 +3241,11 @@
    "ist": "Obiknoven horizontalen trikoļor v nebesnosiño, červeno i srebãrno, obštoslovensko zname na zemite otvãd Mura, s plãtni ivici bez figuri.",
    "sre": "Tri jednostavne horizontalne trake, nebeskoplava, crvena i srebrna, sveslovenački barjak prekomurskog kraja, čiste trake bez heraldičkih likova."
   },
+  "Play it State by State →": {
+   "zap": "Preizkusite po državah →",
+   "sre": "Isprobajte po državama →",
+   "ist": "Izprobvajte dãržava po dãržava →"
+  },
   "Please complete the anti-robot check.": {
    "sre": "Potvrdite da niste robot.",
    "ist": "Moļa, preminete proverkata sreštu roboti.",
@@ -3110,6 +3270,16 @@
    "zap": "Državļanska pobuda",
    "sre": "Građanska inicijativa",
    "ist": "Graždanska iniciativa"
+  },
+  "Popular initiatives": {
+   "zap": "Državļanske pobude",
+   "sre": "Građanske inicijative",
+   "ist": "Graždanski iniciativi"
+  },
+  "Popular votes": {
+   "zap": "Ļudska glasovaña",
+   "sre": "Glasaña građana",
+   "ist": "Glasuvanija na naroda"
   },
   "Population": {
    "zap": "Prebivalstvo",
@@ -3266,6 +3436,11 @@
    "ist": "Mjasto {0} ot {1}",
    "zap": "{0}. mesto od {1}"
   },
+  "Read the text": {
+   "zap": "Preberite besedilo",
+   "sre": "Pročitajte tekst",
+   "ist": "Pročetete teksta"
+  },
   "Red": {
    "sre": "Crvena",
    "ist": "Červeno",
@@ -3280,6 +3455,11 @@
    "sre": "Referendum",
    "ist": "Referendum",
    "zap": "Referendum"
+  },
+  "Referendum requests": {
+   "zap": "Zahteve za referendum",
+   "sre": "Zahtěvi za referendum",
+   "ist": "Iskanija za referendum"
   },
   "Referendums": {
    "zap": "Referendumi",
@@ -3411,6 +3591,11 @@
    "ist": "Zajavki · poslednite 30 dni",
    "zap": "Prijave · zadñih 30 dni"
   },
+  "Rejected": {
+   "zap": "Zavrñeno",
+   "sre": "Odbijeno",
+   "ist": "Othvãrleno"
+  },
   "Rejected by the people.": {
    "sre": "Odbijen na glasañu građana.",
    "ist": "Othvãrlen ot izbiratelite.",
@@ -3430,6 +3615,16 @@
    "zap": "prebivališče",
    "sre": "prebivalište",
    "ist": "mestoživeene"
+  },
+  "Result": {
+   "zap": "Izid",
+   "sre": "Rezultat",
+   "ist": "Rezultat"
+  },
+  "Result to be published": {
+   "zap": "Izid bo objavļen",
+   "sre": "Rezultat će se objaviti",
+   "ist": "Rezultatãt predstoi da bãde publikuvan"
   },
   "Reuse": {
    "zap": "Ponovna uporaba",
@@ -3500,6 +3695,11 @@
    "zap": "Varnost in obramba →",
    "sre": "Sigurnost i odbrana →",
    "ist": "Sigurnost i otbrana →"
+  },
+  "See the vote": {
+   "zap": "Oglejte si glasovañe",
+   "sre": "Pogledajte glasañe",
+   "ist": "Vižte glasuvaneto"
   },
   "Select an institution in the diagram to see how it is formed and what it does.": {
    "zap": "Izberite institucijo v diagramu, da vidite, kako je sestavļena in kakšne naloge ima.",
@@ -3670,6 +3870,11 @@
    "sre": "Prikažite podatke u tabeli",
    "ist": "Pokažete dannite v tablica",
    "zap": "Prikaži podatke v tabeli"
+  },
+  "Signatures can be collected once the confederal register is open.": {
+   "zap": "Podpise bo mogoče zbirati, ko bo odprt konfederalni register.",
+   "sre": "Potpisi se mogu prikupļati kad se otvori konfederalni registar.",
+   "ist": "Podpisi šte mogat da se sãbirat, kogato bãde otkrit konfederalnijat registãr."
   },
   "Six delegations of seven on an entrenched guarantee": {
    "zap": "Šest od sedmih delegacij pri utrjenem jamstvu",
@@ -3850,6 +4055,11 @@
    "zap": "Najprej države",
    "sre": "Prvo države",
    "ist": "Pãrvo dãržavite"
+  },
+  "States in favour": {
+   "zap": "Države za",
+   "sre": "Države za",
+   "ist": "Dãržavi za"
   },
   "States represented": {
    "sre": "Zastupļene države",
@@ -4166,10 +4376,20 @@
    "sre": "Dvostruki kļuč priměñuje se i na šest od sedam delegacija: šest je „najmañe pet od sedam“ (čl. 110).",
    "ist": "Dvojnijat kļuč se prilaga i za šest ot sedemte delegacii: šest sa „pone pet ot sedemte“ (čl. 110)."
   },
+  "The double majority": {
+   "zap": "Dvojna večina",
+   "sre": "Dvostruka većina",
+   "ist": "Dvojnoto mnozinstvo"
+  },
   "The films of these States animate photographs under free licences from Wikimedia Commons. Each animated shot keeps the licence of its photograph.": {
    "zap": "Filmi teh držav oživļajo fotografije pod prostimi licencami iz zbirke Wikimedia Commons. Vsak animirani posnetek ohrani licenco svoje fotografije.",
    "sre": "Filmovi ovih država animiraju fotografije pod slobodnim licencama iz zbirke Wikimedia Commons. Svaki animirani kadar zadržava licencu svoje fotografije.",
    "ist": "Filmite za tezi dãržavi animirat snimki pod svobodni licenzi ot Wikimedia Commons. Vseki animiran kadãr zapazva licenza na svojata snimka."
+  },
+  "The first popular vote. The Constitution enters into force once the people and the States have accepted it (Art. 151).": {
+   "zap": "Prvo ļudsko glasovañe. Ustava začne veļati, ko jo sprejmejo ļudstvo in države (čl. 151).",
+   "sre": "Prvo glasañe građana. Ustav stupa na snagu kad ga prihvate građani i države (čl. 151).",
+   "ist": "Pãrvoto glasuvane na naroda. Konstitucijata vliza v sila, sled kato narodãt i dãržavite ja priemat (čl. 151)."
   },
   "The four confederal institutions": {
    "zap": "Štiri konfederalne institucije",
@@ -4211,6 +4431,11 @@
    "sre": "Konfederalni Istražni Ured postaje Konfederalni Istražni Biro (KIB). Na bugarskom i makedonskom уред znači uređaj; biro se razumě u sva tri standarda (biro, бюро, биро). Ñegove nadležnosti, sědište u Zagrebu i amblem, vaga i mač, ostaju isti.",
    "ist": "Konfederalni Istražni Ured stava Konfederalni Istražni Biro (KIB), na iztočnija standart Konfederalno bjuro za razsledvane (KBR). Na bãlgarski i makedonski уред označava aparat; biro se razbira i v trite standarta (biro, бюро, биро). Kompetenciite mu, sedališteto v Zagreb i emblemata mu (vezni i meč) ne se promeñat."
   },
+  "The Konfederalno Veće reserves the four dates in advance. A date with no item to vote on is cancelled. States and municipalities may vote on the same days.": {
+   "zap": "Konfederalni svet štiri datume določi vnaprej. Datum, na katerega ni predmeta glasovaña, se odpove. Države in občine lahko glasujejo na iste dni.",
+   "sre": "Konfederalno Veće unaprěd određuje četiri datuma. Datum za koji nema predmeta glasaña otkazuje se. Države i opštine mogu glasati istih dana.",
+   "ist": "Konfederalnijat sãvet predvaritelno opredeļa četirite dati. Data, za kojato ñama predmet na glasuvane, se otmeña. Dãržavite i obštinite mogat da glasuvat v sãštite dni."
+  },
   "The Kongres adopts the amendment.": {
    "sre": "Kongres usvaja amandman.",
    "ist": "Kongresãt priema izmenenieto.",
@@ -4251,6 +4476,11 @@
    "ist": "Zakonãt vliza v sila. Bez sãglasieto na Sãbranieto na narodite tova ne bi bilo vãzmožno.",
    "zap": "Zakon začne veļati. Brez soglasja Skupščine narodov ne bi mogel začeti veļati."
   },
+  "The law falls if a majority of voters reject it": {
+   "zap": "Zakon pade, če ga zavrne večina glasujočih",
+   "sre": "Zakon pada ako ga odbije većina građana koji su glasali",
+   "ist": "Zakonãt otpada, ako mnozinstvoto ot glasuvalite go othvãrli"
+  },
   "The letters <span translate=\"no\" style=\"display:inline\">ñ</span> and <span translate=\"no\" style=\"display:inline\">ļ</span> now apply to every official word, not only to place names: the card reads <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> and <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, the feminine forms are <span translate=\"no\" style=\"display:inline\">Srpkiña</span> and <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, and the central standard is the <span translate=\"no\" style=\"display:inline\">središñi</span> standard (Constitution v4.11, Art. 128). Names of persons are never rewritten.": {
    "sre": "Slova <span translate=\"no\" style=\"display:inline\">ñ</span> i <span translate=\"no\" style=\"display:inline\">ļ</span> sada važe za svaku službenu rěč, a ne samo za toponime: na karti stoji <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> i <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, ženski oblici su <span translate=\"no\" style=\"display:inline\">Srpkiña</span> i <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, a naziv standarda piše se <span translate=\"no\" style=\"display:inline\">središñi</span> standard (Ustav v4.11, čl. 128). Imena osoba nikad se ne měñaju.",
    "ist": "Bukvite <span translate=\"no\" style=\"display:inline\">ñ</span> i <span translate=\"no\" style=\"display:inline\">ļ</span> veče se prilagat vãv vsjaka oficialna duma, a ne samo v imenata na mesta: na kartata piše <span translate=\"no\" style=\"display:inline\">Državļanska karta</span>, <span translate=\"no\" style=\"display:inline\">Datum rođeña</span> i <span translate=\"no\" style=\"display:inline\">Konfederalni registar državļana</span>, ženskite formi sa <span translate=\"no\" style=\"display:inline\">Srpkiña</span> i <span translate=\"no\" style=\"display:inline\">Bošñakiña</span>, a centralnijat standart se nariča <span translate=\"no\" style=\"display:inline\">središñi</span> standart (Konstitucija v4.11, čl. 128). Imenata na licata nikoga ne se promeñat.",
@@ -4281,10 +4511,25 @@
    "sre": "Nacionalni jezik je <b>južnoslovenski jezik</b>, koji se ostvaruje kroz tri ravnopravna standarda: zapadni (slovenački govori), središñi (štokavski govori) i istočni (bugarsko-makedonski govori). Jat <b translate=\"no\">ě</b> ostvaruje se slobodno (e / je / ije / i / ja), u skladu sa standardom u kojem se tekst čita. Ćirilica ostaje u slobodnoj upotrebi.",
    "ist": "Nacionalnijat ezik e <b>južnoslavjanskijat ezik</b>, kojto se izrazjava črez tri ravnopravni standarta: zapaden (slovenski govori), centralen (štokavski govori) i iztočen (bãlgaro-makedonski govori). Jatãt <b translate=\"no\">ě</b> se izgovarja svobodno (e / je / ije / i / ja) spored standarta na čitateļa. Kirilicata ostava v svobodna upotreba."
   },
+  "The next voting Sundays": {
+   "zap": "Prihodñe nedeļe za glasovañe",
+   "sre": "Naredne neděļe za glasañe",
+   "ist": "Sledvaštite nedeli za glasuvane"
+  },
   "The official names of the confederal organs are now translated into each standard. The središñi keeps the reference names, also used in English; the zapadni and istočni texts give them in their own language: Skupščina narodov and Sãbranie na narodite for the Narodni Sabor, Konfederalni svet and Konfederalen sãvet for the Konfederalno Veće, Ustavno sodišče and Konstitucionen sãd for the Ustavni Sud. In istočni, Narodno sãbranie, the name of the parliament of Bulgaria, was set aside.": {
    "zap": "Uradna imena konfederalnih organov se odslej prevajajo v vsak standard. Osredñi standard ohrani referenčna imena, ki se uporabļajo tudi v angleščini; zahodni in vzhodni jih navajata v svojem jeziku: Skupščina narodov in Sãbranie na narodite za Narodni Sabor, Konfederalni svet in Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče in Konstitucionen sãd za Ustavni Sud. Za istočni standard ime Narodno sãbranie, ki je ime bolgarskega parlamenta, ni bilo izbrano.",
    "sre": "Službena imena konfederalnih organa odsad se prevode na svaki standard. Središñi zadržava referentna imena, koja se koriste i na engleskom; zapadni i istočni ih navode na svom jeziku: Skupščina narodov i Sãbranie na narodite za Narodni Sabor, Konfederalni svet i Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče i Konstitucionen sãd za Ustavni Sud. Za istočni nije izabrano ime Narodno sãbranie, naziv parlamenta Bugarske.",
    "ist": "Oficialnite imena na konfederalnite organi veče se preveždat na vseki standart. Centralnijat standart zapazva referentnite imena, koito se izpolzvat i na anglijski; zapadnijat i iztočnijat standart gi davat na svoja ezik: Skupščina narodov i Sãbranie na narodite za Narodni Sabor, Konfederalni svet i Konfederalen sãvet za Konfederalno Veće, Ustavno sodišče i Konstitucionen sãd za Ustavni Sud. Za standarta istočni ne e izbrano imeto Narodno sãbranie, koeto e imeto na parlamenta na Bãlgarija."
+  },
+  "The people and the States both say yes.": {
+   "zap": "Ļudstvo in države so za.",
+   "sre": "I građani i države su za.",
+   "ist": "I narodãt, i dãržavite sa za."
+  },
+  "The people say yes, but not enough States do.": {
+   "zap": "Ļudstvo je za, držav za pa je premalo.",
+   "sre": "Građani su za, ali nema dovoļno država.",
+   "ist": "Narodãt e za, no dãržavite za ne sa dostatãčno."
   },
   "The plain of Plovdiv joins Thrace, which two States now share: Trakija (TR-41) in the west, around Plovdiv, and Tunxa (TU-42) in the east, around Stara Zagora, named after its river. The province of Ruse joins Istočna Mizija and the eastern Rhodopes join Rodopi; every Bulgarian State now has its seat within its own borders. The Confederation counts 50 States, 46 of them territorial; Vrhbosna, Istočen Vardar, Zapaden Vardar and Zagorje take the codes VB-43, VI-44, VZ-45 and ZA-46.": {
    "zap": "Plovdivska ravnina se pridruži Trakiji, ki si jo zdaj delita dve državi: Trakija (TR-41) na zahodu, okoli Plovdiva, in Tunxa (TU-42) na vzhodu, okoli Stare Zagore, imenovana po svoji reki. Oblast Ruse se pridruži državi Istočna Mizija, vzhodni Rodopi pa državi Rodopi; vsaka bolgarska država ima zdaj sedež znotraj svojih meja. Konfederacijo sestavļa 50 držav, od tega 46 teritorialnih; Vrhbosna, Istočen Vardar, Zapaden Vardar in Zagorje dobijo kode VB-43, VI-44, VZ-45 in ZA-46.",
@@ -4390,6 +4635,11 @@
    "sre": "Državnu zastavu ističu sve konfederalne institucije, vojne jedinice, diplomatska predstavništva i sědišta državnih organa. Vertikalna crvena traka uz kopļe nosi zrakasto sunce na kojem je crveni lav; horizontalno poļe plavo, srebrno i plavo, a središña běla traka obrubļena je frizovima nadahnutim balkanskom tekstilnom tradicijom.",
    "ist": "Dãržavnoto zname se izdiga ot vsički konfederalni institucii, voenni formirovanija i posolstva i na sedalištata na dãržavnata vlast. Vertikalna červena ivica otkãm drevkata sãs sijaešto slãnce, natovareno s červenija lãv; horizontalno pole v siño, srebãrno i siño, kato srednata bjala ivica e obramčena s frizove, vdãhnoveni ot balkanskite tãkačni tradicii.",
    "zap": "Državno zastavo izobešajo vse konfederalne institucije, vojaške enote, veleposlaništva in sedeži državnih organov. Navpični rdeči pas ob drogu nosi sijoče sonce z naloženim rdečim levom; vodoravno poļe je modro, srebrno in modro, osredñi beli pas pa obrobļajo frizi, navdihñeni z balkanskimi tekstilnimi tradicijami."
+  },
+  "The States say yes, but the people do not.": {
+   "zap": "Države so za, ļudstvo pa ne.",
+   "sre": "Države su za, ali građani nisu.",
+   "ist": "Dãržavite sa za, no narodãt ne e."
   },
   "The supreme court for confederal law, and the prosecutor who brings the cases of the Konfederalni Istražni Biro to trial.": {
    "zap": "Vrhovno sodišče za konfederalno pravo in tožilstvo, ki zadeve Konfederalnega preiskovalnega biroja privede pred sodišče.",
@@ -4521,6 +4771,16 @@
    "sre": "Tri koraka, nekoliko minuta. Vaša karta nastaje dok popuñavate obrazac.",
    "ist": "Tri stãpki, ñakolko minuti. Kartata vi se oformja, dokato popãlvate formuļara."
   },
+  "Three ways lead to a vote. Two of them start with citizens.": {
+   "zap": "Do glasovaña vodijo tri poti. Dve se začneta pri državļanih.",
+   "sre": "Do glasaña vode tri puta. Dva počiñu od građana.",
+   "ist": "Do glasuvane vodjat tri pãtja. Dva ot tjah započvat ot graždanite."
+  },
+  "Time to collect": {
+   "zap": "Čas za zbirañe podpisov",
+   "sre": "Rok za prikupļañe potpisa",
+   "ist": "Srok za sãbirane na podpisi"
+  },
   "Title III, Chapter 2, Articles 55 to 99: foreign relations, defence, education, culture, environment, transport, road classification, energy, economy and currency, social security, civil and criminal law. 153 articles.": {
    "sre": "Glava III, poglavļe 2, članovi 55 do 99: odnosi sa stranim državama, odbrana, obrazovañe, kultura, životna sredina, transport, razvrstavañe puteva, energija, ekonomija i valuta, socijalna sigurnost, građansko i krivično pravo. 153 člana.",
    "ist": "Glava III, razdel 2, členove ot 55 do 99: vãnšni otnošenija, otbrana, obrazovanie, kultura, okolna sreda, transport, klasifikacija na pãtištata, energetika, ikonomika i parična sistema, socialna sigurnost, graždansko i nakazatelno pravo. 153 člena.",
@@ -4541,10 +4801,30 @@
    "ist": "Vãzstanoveni sa glavi I, II i III: obšti razporedbi, osnovni prava, graždanstvo, socialni celi, dãržavite i obštinite. 106 člena v osem glavi.",
    "zap": "Obnovļena poglavja I, II in III: splošne določbe, temeļne pravice, državļanstvo, socialni ciļi, države in občine. 106 členov v osmih poglavjih."
   },
+  "To be set": {
+   "zap": "Še ni določen",
+   "sre": "Još nije određen",
+   "ist": "Predstoi da se opredeli"
+  },
+  "To change the Constitution, the people and the States must both say yes. Move the two results and see.": {
+   "zap": "Za spremembo Ustave morajo biti za tako ļudstvo kot države. Premaknite oba izida in poglejte.",
+   "sre": "Za izměnu Ustava potrebno je da i građani i države budu za. Poměrite oba rezultata i pogledajte.",
+   "ist": "Za da se izmeni Konstitucijata, trjabva da sa za i narodãt, i dãržavite. Premestete dvata rezultata i vižte."
+  },
   "To view, correct or delete your data: {0}.": {
    "zap": "Za vpogled, popravek ali izbris podatkov: {0}.",
    "sre": "Za uvid, ispravku ili brisañe podataka: {0}.",
    "ist": "Za dostãp, korigirane ili iztrivane na danni: {0}."
+  },
+  "Today": {
+   "zap": "Danes",
+   "sre": "Danas",
+   "ist": "Dnes"
+  },
+  "Tomorrow": {
+   "zap": "Jutri",
+   "sre": "Sutra",
+   "ist": "Utre"
   },
   "Total": {
    "sre": "Ukupno",
@@ -4636,6 +4916,11 @@
    "ist": "Neizvesten nomer",
    "zap": "Neznana številka"
   },
+  "Until the Constitution enters into force, votes held here are consultative.": {
+   "zap": "Do začetka veļavnosti Ustave so glasovaña na tem portalu posvetovalna.",
+   "sre": "Do stupaña Ustava na snagu glasaña na ovom portalu su savětodavna.",
+   "ist": "Do vlizaneto na Konstitucijata v sila glasuvanijata tuk sa konsultativni."
+  },
   "Update my card": {
    "zap": "Posodobi izkaznico",
    "ist": "Obnovjavane na kartata mi",
@@ -4721,6 +5006,11 @@
    "ist": "glasuvat v svojata dãržava",
    "zap": "volijo v svoji državi"
   },
+  "Voters in favour": {
+   "zap": "Glasujoči za",
+   "sre": "Građani za",
+   "ist": "Glasuvali za"
+  },
   "Votes and majorities": {
    "zap": "Glasovaña in večine",
    "sre": "Glasaña i većine",
@@ -4730,6 +5020,16 @@
    "zap": "Glasovaña potekajo ob štirih vnaprej določenih nedeļah na leto, na isti dan v vsej Konfederaciji (čl. 124 bis).",
    "sre": "Glasaña se održavaju četiri neděļe godišñe, unaprěd određene, istog dana u cěloj Konfederaciji (čl. 124 bis).",
    "ist": "Glasuvanijata se proveždat v četiri nedeli, opredeleni predvaritelno vsjaka godina, v edin i sãšti den v cjalata Konfederacija (čl. 124 bis)."
+  },
+  "Voting opens": {
+   "zap": "Začetek glasovaña",
+   "sre": "Početak glasaña",
+   "ist": "Načalo na glasuvaneto"
+  },
+  "Voting Sundays, items, initiatives and referendums": {
+   "zap": "Nedeļe za glasovañe, predmeti, pobude in referendumi",
+   "sre": "Neděļe za glasañe, predmeti, inicijative i referendumi",
+   "ist": "Nedeli za glasuvane, predmeti, iniciativi i referendumi"
   },
   "Vowel": {
    "zap": "Samoglasnik",
@@ -4791,15 +5091,30 @@
    "ist": "Bjalo",
    "zap": "Bela"
   },
+  "Who asks": {
+   "zap": "Kdo zahteva",
+   "sre": "Na čiji zahtěv",
+   "ist": "Koj go iska"
+  },
   "Who publishes this portal, where it is hosted and which texts are authentic.": {
    "zap": "Kdo izdaja ta portal, kje gostuje in katera besedila so verodostojna.",
    "sre": "Izdavač ovog portala, hosting i věrodostojni tekstovi.",
    "ist": "Koj izdava tozi portal, kãde se hostva i koi tekstove sa avtentični."
   },
+  "Who votes": {
+   "zap": "Kdo glasuje",
+   "sre": "Pravo glasa",
+   "ist": "Koj glasuva"
+  },
   "With reduced motion, the discs are not dragged: select one, then place it by clicking or with the arrow keys.": {
    "zap": "Pri zmañšanem gibañu krogov ni mogoče vleči: izberite krog in ga postavite s klikom ali s puščicami.",
    "sre": "Uz smañeno kretañe krugovi se ne prevlače: izaberite krug, a zatim ga postavite klikom ili strelicama.",
    "ist": "Pri namaleno dviženie krãgovete ne se vlačat: izberete krãg i go postavete s štrakvane ili sãs strelkite."
+  },
+  "With the confederal register": {
+   "zap": "Z odprtjem konfederalnega registra",
+   "sre": "S otvarañem konfederalnog registra",
+   "ist": "S otkrivaneto na konfederalnija registãr"
   },
   "within <a href=\"#/state/{0}\" style=\"color:var(--gold-ink);font-weight:600\">{1}</a>": {
    "sre": "u državi <a href=\"#/state/{0}\" style=\"color:var(--gold-ink);font-weight:600\">{1}</a>",
@@ -4996,6 +5311,16 @@
    "ist": "{0} {0#one:člen;other:člena}",
    "zap": "{0} {0#one:člen;two:člena;few:členi;other:členov}"
   },
+  "{0} citizens": {
+   "zap": "{0} državļanov",
+   "sre": "{0} državļana",
+   "ist": "{0} graždani"
+  },
+  "{0} citizens, or 12 States, at most half of them of one people": {
+   "zap": "{0} državļanov ali 12 držav, od katerih največ polovica pripada istemu narodu",
+   "sre": "{0} državļana ili 12 država, od kojih najviše polovina pripada istom narodu",
+   "ist": "{0} graždani ili 12 dãržavi, ot koito ne poveče ot polovinata prinadležat kãm edin i sãšt narod"
+  },
   "{0} confederal municipalities": {
    "zap": "{0} {0#one:konfederalna občina;two:konfederalni občini;few:konfederalne občine;other:konfederalnih občin}",
    "sre": "{0} {0#one:konfederalna opština;few:konfederalne opštine;other:konfederalnih opština}",
@@ -5050,6 +5375,16 @@
    "zap": "Vse občine 52 držav in obe konfederalni občini, skupaj {0}. Sprejemajo se tudi cirilica in zapisi brez diakritičnih znakov.",
    "sre": "{0} {0#one:opština;few:opštine;other:opština} iz 52 države i dvě konfederalne opštine. Možete pisati i ćirilicom i bez dijakritičkih znakova.",
    "ist": "{0} obštini ot vsičkite 52 dãržavi i ot dvete konfederalni obštini. Priemat se izpisvanija na kirilica i bez diakritični znaci."
+  },
+  "{0} of {1}": {
+   "zap": "{0} od {1}",
+   "sre": "{0} od {1}",
+   "ist": "{0} ot {1}"
+  },
+  "{0} of {1} are needed": {
+   "zap": "Potrebnih je {0} od {1}",
+   "sre": "Potrebno je {0} od {1}",
+   "ist": "Neobhodimi sa {0} ot {1}"
   },
   "{0} PPS": {
    "zap": "{0} SKM",

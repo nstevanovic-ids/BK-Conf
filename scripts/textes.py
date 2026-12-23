@@ -229,6 +229,7 @@ JSON_SOURCES = [
     ("peuples.json", lambda d: [v["en"] for v in d.values()]),
     ("entites-autonomes.json", lambda d: sorted({a["com"] for a in d})),
     ("etats.json", lambda d: [s["ch"] for s in d if s["p"] == "fed"]),
+    ("votations.json", lambda d: [i[k] for i in d["items"] for k in ("title", "question", "note") if i.get(k)]),
 ]
 
 # Noms propres qui passent par L() à l'affichage (colonnes mêlant noms et libellés) : ils se

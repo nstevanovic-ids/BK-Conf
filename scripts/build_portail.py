@@ -27,6 +27,7 @@ import json
 import re
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,7 +42,7 @@ SITE = ROOT / "_site"
 DATA_FILES = (
     "peuples.json", "etats.json", "entites-autonomes.json", "alfabet.json", "state_flags.json",
     "flagnotes.json", "geo.json", "stats.json", "opstine.json",
-    "videos.json", "credits.json", "i18n.json", "registre.json", "textes.json",
+    "videos.json", "credits.json", "votations.json", "i18n.json", "registre.json", "textes.json",
 )
 # Données générées, chargées par leur page : lecteur de la Constitution (scripts/build_lecteur.py,
 # build_carte_marge.py) et carte (scripts/build_carte.py) ; publiées en entier. Valeur : le fichier
@@ -158,6 +159,9 @@ SHARE_SECTIONS = (
      "motto Naš dom, Our home."),
     ("autonomy", "Autonomous communities",
      "The {autonomous} autonomous entities within the States of the Balkan Confederation."),
+    ("popular-votes", "Popular votes",
+     "Popular votes in the Balkan Confederation: the next vote, the four voting Sundays of the year, initiatives, "
+     "referendums and the double majority."),
     ("participation", "Confederal digital citizenship",
      "Confederal digital citizenship: how to become a citizen of the Balkan Confederation and take part."),
     ("register", "Become a citizen",
@@ -285,6 +289,7 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
         f"OPSTINE={json.dumps(opstine['m'], ensure_ascii=False, separators=(',', ':'))};\n"
         f"VIDEOS={json.dumps(videos, ensure_ascii=False, separators=(',', ':'))};\n"
         f"CREDITS={json.dumps(credits_, ensure_ascii=False, separators=(',', ':'))};\n"
+        f"VT={{...VT,...{json.dumps(json.loads((DATA / 'votations.json').read_text(encoding='utf-8')), ensure_ascii=False)}}};\n"
         f"I18N={json.dumps(i18n, ensure_ascii=False, separators=(',', ':'))};\n"
         f"TX={json.dumps(textes, ensure_ascii=False, separators=(',', ':'))};\n"
         f"REGISTRE={{...REGISTRE,...{json.dumps(registre, ensure_ascii=False)}}};\n"
@@ -426,7 +431,7 @@ def build_share(tpl: str) -> int:
         print("Image de partage absente : portail/images/og/og-default.jpg (scripts/gen_og.py)", file=sys.stderr)
         return 1
     block = re.search(r"const ROUTES=\{(.*?)\n\};", tpl, re.S)
-    routes = sorted(set(re.findall(r"'(\w+)':\[v", block.group(1))) | {"state"}) if block else []
+    routes = sorted(set(re.findall(r"'([\w-]+)':\[v", block.group(1))) | {"state"}) if block else []
     if not routes:
         print("Table ROUTES introuvable dans le gabarit", file=sys.stderr)
         return 1
@@ -482,6 +487,24 @@ def check_registre() -> int:
         print("registre.json : `api` sans", " ni ".join(missing), file=sys.stderr)
         return 1
     return 0
+
+
+def check_votations() -> int:
+    """Votations (ADR 2026-12-23-votations.md) : quatre dates par an, tous des dimanches (art. 124 bis)."""
+    v = json.loads((DATA / "votations.json").read_text(encoding="utf-8"))
+    bad = [f"année {y} : quatre dates attendues" for y, ds in v["overrides"].items() if len(ds) != 4]
+    if len(v["rule"]) != 4:
+        bad.append("rule : quatre dimanches attendus")
+    dates = [d for ds in v["overrides"].values() for d in ds] + [i["date"] for i in v["items"] if i["date"]]
+    for d in dates:
+        try:
+            if date.fromisoformat(d).weekday() != 6:
+                bad.append(f"{d} n'est pas un dimanche")
+        except ValueError:
+            bad.append(f"date illisible : {d}")
+    if bad:
+        print("votations.json :", " ; ".join(bad), file=sys.stderr)
+    return 1 if bad else 0
 
 
 def check_polices(tpl: str) -> int:
@@ -581,7 +604,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--inline", action="store_true", help="fichier unique à la racine du dépôt")
     args = ap.parse_args()
-    if check_registre():
+    if check_registre() or check_votations():
         return 1
     if args.inline and check_tirets():
         return 1

@@ -36,7 +36,7 @@ const DATA_V='';   // version des données et du code, posée par scripts/build_
   function pl(href,as){var l=document.createElement('link');l.rel='preload';l.href=href+DATA_V;l.as=as;
     if(as==='fetch')l.crossOrigin='anonymous';document.head.appendChild(l);}
   var lang='en';try{lang=localStorage.getItem('bk-lang')||'en';}catch(e){}
-  ['peuples','etats','entites-autonomes','i18n','registre'].forEach(function(f){pl('data/'+f+'.json','fetch');});
+  ['peuples','etats','entites-autonomes','i18n','registre','votations'].forEach(function(f){pl('data/'+f+'.json','fetch');});
   if(lang!=='en')pl('data/textes.json','fetch');
   /* Polices cyrilliques d'emblée si l'interface s'affiche en cyrillique (istočni par défaut, središñi
      au choix ; même lecture que SCRIPTS dans le code) ; sinon le navigateur les demande au besoin. */
@@ -954,6 +954,21 @@ main{max-width:1240px;margin:0 auto;padding:0 28px 90px}
   .scard:hover .vposter{transform:none}
 }
 
+/* ---------- accueil : prochain vote ---------- */
+.hvote{width:100vw;margin-left:calc(50% - 50vw);background:#1f2742;color:#fff}
+.hv-in{max-width:1240px;margin:0 auto;padding:46px 28px 50px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:34px 64px}
+.hvote .eyebrow{color:var(--gold-pale)}
+.hvote h2{color:#fff;font-size:var(--fs-9);line-height:1.08;margin:0 0 10px}
+.hvote p{font-size:var(--fs-5);color:rgba(255,255,255,.86);max-width:48ch;line-height:1.5}
+.hvote h3{font-family:var(--font);font-size:var(--fs-3);font-weight:400;color:rgba(255,255,255,.76);margin-bottom:10px}
+.hvote ul{list-style:none;border-top:1px solid rgba(255,255,255,.24)}
+.hvote li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+.hvote li:last-child{border-bottom:none}
+.hvote li span{color:rgba(255,255,255,.76);text-align:right}
+.hv-btn{margin-top:22px;background:var(--gold-pale);color:#141828;border-color:var(--gold-pale)}
+.hv-btn:hover{background:#fff;border-color:#fff}
+@media(max-width:760px){.hv-in{grid-template-columns:minmax(0,1fr);padding:34px 16px 36px}}
+
 /* ---------- footer ---------- */
 footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
 .fmain{max-width:1240px;margin:0 auto;padding:42px 28px 30px;
@@ -964,10 +979,10 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
 .fmain a:hover{color:#fff}
 .fbrand b{font-family:var(--font);color:#fff;font-size:var(--fs-4);display:block;margin-bottom:7px}
 .fbrand p{font-size:var(--fs-2);line-height:1.55}
-.fsoc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.fmain .fsoc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(233,234,240,.28);
-  border-radius:2px;color:#fff;font-weight:600}
-.fmain .fsoc a:hover{border-color:var(--gold-pale)}
+.fsoc{display:flex;gap:6px;margin:10px 0 0 -12px}
+.fmain .fsoc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:rgba(233,234,240,.8)}
+.fsoc svg{width:20px;height:20px;fill:currentColor}
+.fmain .fsoc a:hover{color:var(--gold-pale)}
 
 /* ---------- pages légales : intitulé à gauche, texte à droite ---------- */
 .lgrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 34px;padding:24px 0;
@@ -977,7 +992,10 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
 .lgrow p+p,.lgrow p+ul{margin-top:10px}
 .lgrow a:not(.btn){color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
 .lgrow .lgmail{font-size:var(--fs-6);font-weight:700;overflow-wrap:anywhere}
-.lgrow .lgsoc{display:flex;flex-wrap:wrap;gap:12px}
+.lgrow .lgsoc{display:flex;flex-wrap:wrap;gap:6px 32px}
+.lgrow .lgsoc a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.lgrow .lgsoc a:hover{color:var(--gold-ink)}
+.lgsoc svg{width:22px;height:22px;fill:currentColor}
 .lgcred{list-style:none;font-size:var(--fs-3);line-height:1.6;color:var(--ink-2)}
 .lgcred li{padding:10px 0;border-top:1px solid var(--line)}
 .lgcred b{color:var(--ink)}
@@ -1403,8 +1421,8 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
     <a href="#/states" data-i18n="nav_states">States</a>
     <a href="#/map" data-i18n="nav_map">Map</a>
     <a href="#/institutions" data-i18n="nav_institutions">Institutions</a>
-    <a href="#/security" data-i18n="nav_security">Security</a>
     <a href="#/constitution" data-i18n="nav_constitution">Constitution</a>
+    <a href="#/popular-votes" data-i18n="nav_votes">Votes</a>
     <a href="#/identity" data-i18n="nav_identity">Identity</a>
     <a href="#/participation" data-i18n="nav_participation">Participation</a>
   </div></nav>
@@ -1454,9 +1472,11 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
       <p data-i18n="f_tag">The official digital portal of the Balkan Confederation, a confederation of
       52 states and seven constituent peoples. Documentary reference and
       participatory infrastructure.</p>
+      <!-- logos vectoriels officiels, Simple Icons 16.41.0 (CC0, vendor/README.md) ; repris par la page Contact -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol></svg>
       <div class="fsoc" translate="no">
-        <a href="https://x.com/balkangov" rel="me noopener">X @balkangov</a>
-        <a href="https://www.instagram.com/balkangov" rel="me noopener">Instagram @balkangov</a>
+        <a href="https://x.com/balkangov" rel="me noopener" aria-label="X, @balkangov"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+        <a href="https://www.instagram.com/balkangov" rel="me noopener" aria-label="Instagram, @balkangov"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
       </div>
     </div>
     <div>
@@ -1476,6 +1496,7 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
     </div>
     <div>
       <h2 data-i18n="f_part">Participate</h2>
+      <a href="#/popular-votes" data-i18n="h_popular_votes">Popular votes</a>
       <a href="#/register" data-i18n="l_become">Become a citizen</a>
       <a href="#/citizen" data-i18n="l_card">Citizen card</a>
       <a href="#/dashboard" data-i18n="l_dashboard">Membership dashboard</a>
@@ -1826,7 +1847,7 @@ function cyrApply(n){
 const CRUMB_KEYS={'Home':'nav_home','States':'nav_states','Map':'nav_map','Institutions':'nav_institutions',
   'Security and Defence':'l_security','Constitution':'nav_constitution','Identity':'nav_identity',
   'Participation':'nav_participation','Official Journal':'l_journal','Citizen card':'l_card',
-  'Legal notice':'l_legal','Data protection':'l_privacy','Contact':'l_contact'};
+  'Legal notice':'l_legal','Data protection':'l_privacy','Contact':'l_contact','Popular votes':'h_popular_votes'};
 function applyChrome(){
   if(!(I18N.langs||{})[LANG])LANG='en';
   document.documentElement.lang=cyrOn()?(LANG==='ist'?'bg':'sh-Cyrl'):(I18N.langs[LANG].html||'en');
@@ -1875,6 +1896,50 @@ function crumb(parts){
     : `<b${k(p[0])}>${lab(p[0])}</b>`).join('')+`</div>`;
 }
 
+/* Votations (art. 124 bis ; ADR 2026-12-23-votations.md) : les dates ne sont écrites nulle part. Règle de
+   data/votations.json (n-ième ou dernier dimanche d'un mois), ou dates arrêtées pour une année (overrides) ;
+   seules celles à venir s'affichent, jour du visiteur, et la page se met à jour quand le jour change. */
+let VT={rule:[[3,2],[6,2],[9,-1],[11,-1]],overrides:{},items:[],initiatives:0,referendums:0};
+const vtIso=t=>new Date(t).toISOString().slice(0,10);
+function vtToday(){const d=new Date();return vtIso(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));}
+const vtDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+function vtSunday(y,m,k){
+  if(k>0){const w=new Date(Date.UTC(y,m-1,1)).getUTCDay();return vtIso(Date.UTC(y,m-1,1+(7-w)%7+7*(k-1)));}
+  const e=new Date(Date.UTC(y,m,0));return vtIso(Date.UTC(y,m-1,e.getUTCDate()-e.getUTCDay()));
+}
+const vtYear=y=>(VT.overrides||{})[y]||VT.rule.map(r=>vtSunday(y,r[0],r[1]));
+function votingDays(n,from){
+  const t=from||vtToday(),out=[];
+  for(let y=+t.slice(0,4);out.length<n;y++)out.push(...vtYear(y).filter(d=>d>=t).sort());
+  return out.slice(0,n);
+}
+const itemsOn=d=>VT.items.filter(i=>i.date===d);
+const pastItems=()=>{const t=vtToday();return VT.items.filter(i=>i.date&&i.date<t).sort((a,b)=>a.date<b.date?1:-1);};
+/* prochain objet : le premier daté à venir, sinon le premier sans date */
+function nextItem(){const t=vtToday();
+  return VT.items.filter(i=>i.date>=t&&i.date).sort((a,b)=>a.date<b.date?-1:1)[0]||VT.items.find(i=>!i.date);}
+function vtIn(d){const n=vtDiff(vtToday(),d);return n===0?L`Today`:n===1?L`Tomorrow`:L`In ${n} days`;}
+const vtStates=()=>{const n=STATES.filter(s=>s.t!=='M').length;return {n,need:Math.floor(n/2)+1};};
+function homeVote(){
+  const i=nextItem();
+  return `<section class="hvote"><div class="hv-in">
+    <div>${i?`<div class="eyebrow">${L`Next vote`}</div>
+      <h2>${L(i.title)}</h2><p>${L(i.question)}</p>
+      <a class="btn hv-btn" href="#/popular-votes">${L`See the vote`}</a>`:
+      `<h2 data-i18n="h_popular_votes">Popular votes</h2><a class="btn hv-btn" href="#/popular-votes">${L`Open`}</a>`}</div>
+    <div><h3>${L`The next voting Sundays`}</h3><ul>${votingDays(4).map(d=>{const it=itemsOn(d);
+      return `<li><b><time datetime="${d}">${fmtD(d)}</time></b><span>${it.length?L(it[0].title):vtIn(d)}</span></li>`;}).join('')}</ul></div>
+  </div></section>`;
+}
+let _vtDay=vtToday();
+function vtTick(){
+  if(document.hidden||vtToday()===_vtDay)return;
+  _vtDay=vtToday();
+  if(/^#\/(home|popular-votes)?$/.test(location.hash||'#/home'))rerender();
+}
+setInterval(vtTick,60000);document.addEventListener('visibilitychange',vtTick);
+const vPopular=()=>VOTA.html();
+
 function vHome(){
   return `
   <section class="hero-full">
@@ -1896,6 +1961,7 @@ function vHome(){
     <a class="hero-cue" href="#/home" aria-label="${L`Scroll down`}"
        onclick="event.preventDefault();window.scrollBy({top:window.innerHeight*0.82,behavior:'smooth'})"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></a>
   </section>
+  ${homeVote()}
 
   <section class="section io" style="padding-top:56px">
     <div class="eyebrow" data-i18n="h_union">The union</div>
@@ -2686,7 +2752,7 @@ function vSecurity(){
    [N('No political policing'),N('No surveillance of lawful political, associative or union life; no files on nationality, religion or politics.'),[137,145]],
    [N('Two chambers watching'),N('A joint committee of fourteen, two per people, oversees all three services with access to classified files.'),['138 ter']],
    [N('A door for complaints'),N('Any person may apply to the Inspector General; his findings can be challenged before the Court of Justice.'),['138 bis']]];
-  return crumb([['Home','#/home'],['Security and Defence']])+`
+  return crumb([['Home','#/home'],['Institutions','#/institutions'],['Security and Defence']])+`
   <section class="section pagehead reveal">
     <div class="eyebrow" data-i18n="h_security_eye">Confederal security</div>
     <h1 data-i18n="l_security">Security and Defence</h1>
@@ -2792,8 +2858,8 @@ function vContact(){
   return lgHead('l_contact','Contact',L`One address for every request, and two public accounts for the news of the Confederation.`)+`
   <section class="section reveal">
     ${lgRow(L`Write to us`,`<p>${lgMail('lgmail')}</p><p>${L`Questions, press, or an error to report in a text, a map or a flag. For an error, give the page and the article or state code, for example Art. 110 or DR-10.`}</p>`)}
-    ${lgRow(L`Follow us`,`<div class="lgsoc" translate="no"><a class="btn btn-ghost" href="https://x.com/balkangov" rel="me noopener">X @balkangov</a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/balkangov" rel="me noopener">Instagram @balkangov</a></div>`)}
+    ${lgRow(L`Follow us`,`<div class="lgsoc" translate="no"><a href="https://x.com/balkangov" rel="me noopener" aria-label="X, @balkangov"><svg aria-hidden="true"><use href="#i-x"/></svg>@balkangov</a>
+      <a href="https://www.instagram.com/balkangov" rel="me noopener" aria-label="Instagram, @balkangov"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@balkangov</a></div>`)}
     ${lgRow(L`Your data`,`<p>${L`To view, correct or delete your data: ${`<a href="#/privacy">${T('l_privacy')}</a>`}.`}</p>`)}
   </section>`;
 }
@@ -4503,7 +4569,7 @@ function skipTo(){
 }
 const ROUTES={
  'home':[vHome,'#/home'],'states':[vStates,'#/states'],'map':[vMap,'#/map'],
- 'institutions':[vInstitutions,'#/institutions'],'council':[vCouncil,'#/institutions'],'votes':[vVotes,'#/institutions'],'security':[vSecurity,'#/security'],'constitution':[vConstitution,'#/constitution'],
+ 'institutions':[vInstitutions,'#/institutions'],'council':[vCouncil,'#/institutions'],'votes':[vVotes,'#/institutions'],'security':[vSecurity,'#/institutions'],'constitution':[vConstitution,'#/constitution'],
  'journal':[vJournal,'#/constitution'],'identity':[vIdentity,'#/identity'],
  'alphabet':[vAlphabet,'#/identity'],'symbols':[vSymbols,'#/identity'],
  'autonomy':[vAutonomy,'#/states'],'participation':[vParticipation,'#/participation'],
@@ -4511,13 +4577,14 @@ const ROUTES={
  'citizen':[vCitizen,'#/participation'],'confirm':[vConfirm,'#/participation'],
  'card':[vCardLink,'#/participation'],'access':[vAccess,'#/participation'],
  'verify':[vVerify,'#/participation'],'minor':[vMinor,'#/participation'],
+ 'popular-votes':[vPopular,'#/popular-votes'],
  'legal':[vLegal,'#/portal'],'privacy':[vPrivacy,'#/portal'],'contact':[vContact,'#/portal']
 };
 /* Place d'une route dans le fil du portail, comme sur une one page :
    [rang dans la navigation, rang de la route, rang fin (code d'État, titre de
    la constitution)]. Sert au sens du glissement ; deux places égales = même page. */
-const NAV_ORDER=['#/home','#/states','#/map','#/institutions','#/security',
-  '#/constitution','#/identity','#/participation','#/portal'];   // #/portal : pages du pied de page, sans entrée de navigation
+const NAV_ORDER=['#/home','#/states','#/map','#/institutions',
+  '#/constitution','#/popular-votes','#/identity','#/participation','#/portal'];   // #/portal : pages du pied de page, sans entrée de navigation
 function routePlace(h){
   const p=(h||'#/home').replace(/^#\//,'').split('/');
   const keys=Object.keys(ROUTES);
@@ -4635,6 +4702,7 @@ function renderNow(){
   if(h.startsWith('#/confirm'))confirmMount();
   if(h.startsWith('#/card'))cardLinkMount();
   if(h.startsWith('#/access')){ACC={ts:'',sent:'',err:'',busy:false};accRender();}
+  if(h.startsWith('#/popular-votes'))VOTA.sim();
   if(h.startsWith('#/dashboard'))dashMount();
   if(h.startsWith('#/verify'))verifyMount();
   if(h.startsWith('#/minor/'))minRender();
@@ -4767,6 +4835,7 @@ const SB_PAGES=[
  [N('Identity'),N('Language, alphabet and symbols'),'#/identity'],
  [N('Alphabet'),N('Unified South Slavic Latin alphabet'),'#/alphabet'],
  [N('Symbols'),N('Emblem, flag and palette'),'#/symbols'],
+ [N('Popular votes'),N('Voting Sundays, items, initiatives and referendums'),'#/popular-votes'],
  [N('Participation'),N('Register and take part'),'#/participation'],
  [N('Registration'),N('Become a citizen in three steps'),'#/register'],
  [N('Citizen card'),N('Your confederal citizen card'),'#/citizen'],
@@ -5209,6 +5278,7 @@ const DATA_SRC={
   opstine:['opstine.json',d=>{OPSTINE=d.m;}],
   videos:['videos.json',d=>{VIDEOS=d;}],
   credits:['credits.json',d=>{CREDITS=d;}],
+  votations:['votations.json',d=>{VT={...VT,...d};}],
 };
 /* facultatives : en cas d'échec la page garde la valeur par défaut (anglais, sans films…) */
 /* aperçus et texte des articles du lecteur, par langue, pour la recherche (portail/data/constitution/) */
@@ -5216,8 +5286,8 @@ for(const l of ['en','zap','sre','ist']){
   DATA_SRC['cidx.'+l]=['constitution/idx.'+l+'.json',d=>{CIDX[l]=d;}];
   DATA_SRC['cfull.'+l]=['constitution/full.'+l+'.json',d=>{CFULL[l]=d;}];
 }
-const DATA_OPT=new Set(['i18n','registre','textes','videos','credits']);
-const DATA_CORE=['peuples','etats','aut','i18n','registre'];
+const DATA_OPT=new Set(['i18n','registre','textes','videos','credits','votations']);
+const DATA_CORE=['peuples','etats','aut','i18n','registre','votations'];
 const txL=()=>LANG==='en'?[]:['textes'];
 const D3=['vendor/d3-array.min.js','vendor/d3-geo.min.js'], QR='vendor/qrcode.min.js';
 const withCard=()=>citLoad()?['flags',QR]:[];    // carte citoyenne dessinée : drapeau de l'État, code QR
@@ -5236,6 +5306,7 @@ const DATA_ROUTE={
   votes:['core','stats','js/regles.js','js/votes.js','css/votes.css'],
   constitution:['core','js/constitution.js','css/constitution.css'], identity:['core'], alphabet:['alfabet'],
   symbols:['flags'], autonomy:['flags'], legal:['credits'],
+  'popular-votes':['js/votations.js','css/votations.css'],
   citizen:withCard, minor:withCard, verify:()=>(location.hash.split('/')[2]?['flags',QR]:[]),
 };
 const DATA_LATER={
