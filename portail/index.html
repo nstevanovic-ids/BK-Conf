@@ -428,7 +428,7 @@ main{max-width:1240px;margin:0 auto;padding:0 28px 90px}
 .coacard .coa-wrap{display:flex;justify-content:center;padding:8px 0 2px}
 .coacard .coa-wrap img{max-width:62%;height:auto;max-height:320px;
   filter:drop-shadow(0 8px 18px rgba(20,24,40,.16))}
-.flagcard .fbig{aspect-ratio:3/2;border:1px solid var(--line);border-radius:2px;
+.flagcard .fbig{aspect-ratio:var(--fr,1.5);width:min(100%,100%*var(--fr,1.5)/1.5);margin:0 auto;border:1px solid var(--line);border-radius:2px;
   overflow:hidden;background:var(--surface-2)}
 .flagcard .fbig svg{width:100%;height:100%;display:block}
 .flagcard .fcap{font-size:var(--fs-1);color:var(--ink-2);margin-top:11px;line-height:1.5}
@@ -1740,10 +1740,21 @@ function roundel(code){
    `<text x="45" y="35.6" text-anchor="middle" font-family="Arimo,sans-serif" `+
    `font-size="13" font-weight="600" fill="#1f2742">${code}</text>`;
 }
-function flagSVG(s){
-  const v='viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg"';
-  if(STATE_FLAGS[s.c]) return `<svg ${v}><image href="${STATE_FLAGS[s.c]}" `+
-    `x="0" y="0" width="90" height="60" preserveAspectRatio="xMidYMid slice"/></svg>`;
+/* Proportion d'un drapeau (largeur sur hauteur), lue dans l'en-tête du PNG. Jamais étiré : la fiche d'État le
+   montre entier (full) ; un cadre 3:2 coupe les côtés d'un drapeau plus long, mais montre entier un drapeau
+   presque carré, dont il couperait les meubles (ADR 2026-12-23-proportions-drapeaux.md). */
+function flagRatio(uri){
+  const m=/^data:image\/png;base64,(.{44})/.exec(uri||'');if(!m)return 1.5;
+  const b=atob(m[1]),n=i=>b.charCodeAt(i+2)*256+b.charCodeAt(i+3);
+  return n(16)/n(20)||1.5;
+}
+const flagFit=uri=>flagRatio(uri)<1.4?'xMidYMid meet':'xMidYMid slice';
+function flagSVG(s,full){
+  const v='viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg"', f=STATE_FLAGS[s.c];
+  if(f&&full){const w=(60*flagRatio(f)).toFixed(2);
+    return `<svg viewBox="0 0 ${w} 60" xmlns="http://www.w3.org/2000/svg"><image href="${f}" x="0" y="0" width="${w}" height="60"/></svg>`;}
+  if(f) return `<svg ${v}><image href="${f}" `+
+    `x="0" y="0" width="90" height="60" preserveAspectRatio="${flagFit(f)}"/></svg>`;
   if(s.k==='SP') return `<svg ${v}><rect width="90" height="20" fill="#ffffff"/>`+
     `<rect y="20" width="90" height="20" fill="#1f7a48"/><rect y="40" width="90" height="20" fill="#c8312b"/>`+
     `<g fill="#23304a"><path d="M30 41h30v3H30z"/><path d="M32 22h5v19h-5zM41 18h7v23h-7zM52 24h5v17h-5z"/>`+
@@ -2281,7 +2292,7 @@ function vState(code){
     <div class="detail">
       <div>
         <div class="flagcard">
-          <div class="fbig">${flagSVG(s)}</div>
+          <div class="fbig"${STATE_FLAGS[s.c]?` style="--fr:${flagRatio(STATE_FLAGS[s.c]).toFixed(4)}"`:''}>${flagSVG(s,true)}</div>
           <div class="fcap">${L(note)}</div>
         </div>
         ${COA_HAS===null||COA_HAS.includes(s.c)?`<div class="flagcard coacard" style="margin-top:14px">
@@ -3650,7 +3661,7 @@ function cardBack(c){
     ${cardLabel(L,'auth',40,244)}${cardValue(CARD_AUTH,40,270,540,17)}
     ${c.remote&&c.num?`
     <rect x="665.5" y="35.5" width="151" height="101" fill="#ffffff" stroke="${CK.line}"/>
-    <image href="${flag}" x="666" y="36" width="150" height="100" preserveAspectRatio="xMidYMid slice"/>
+    <image href="${flag}" x="666" y="36" width="150" height="100" preserveAspectRatio="${flagFit(flag)}"/>
     <text x="741" y="155" font-size="11.5" font-weight="600" fill="${CK.azur}" text-anchor="middle">${esc(s.n)}</text>
     <text x="741" y="170" font-size="10" fill="${CK.ink2}" text-anchor="middle" letter-spacing="1.4">${esc(s.c)}</text>
     ${cardQR(verifyLink(c),724,186,92)}
@@ -3658,7 +3669,7 @@ function cardBack(c){
     <image href="${STATE_FLAG_DATA}" x="40" y="288" width="36" height="24" preserveAspectRatio="xMidYMid slice"/>
     <text x="86" y="304" font-size="10" fill="${CK.ink2}" font-style="italic">Naš dom</text>`:`
     <rect x="639.5" y="39.5" width="177" height="119" fill="#ffffff" stroke="${CK.line}"/>
-    <image href="${flag}" x="640" y="40" width="176" height="118" preserveAspectRatio="xMidYMid slice"/>
+    <image href="${flag}" x="640" y="40" width="176" height="118" preserveAspectRatio="${flagFit(flag)}"/>
     <text x="728" y="182" font-size="12.5" font-weight="600" fill="${CK.azur}" text-anchor="middle">${esc(s.n)}</text>
     <text x="728" y="199" font-size="10.5" fill="${CK.ink2}" text-anchor="middle" letter-spacing="1.4">${esc(s.c)}</text>
     <image href="${STATE_FLAG_DATA}" x="640" y="232" width="42" height="28" preserveAspectRatio="xMidYMid slice"/>

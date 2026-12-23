@@ -377,8 +377,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
 
 ## Pipeline drapeaux
 - Sources brutes : `images-sources/drapeaux/` (jamais modifiées)
-- `scripts/encode_drapeaux.py` → PNG palette base64 (max 400px, 64 couleurs,
-  Floyd-Steinberg) → `portail/data/state_flags.json`
+- `scripts/encode_drapeaux.py` → PNG palette base64 (max 600px, 64 couleurs,
+  Floyd-Steinberg) → `portail/data/state_flags.json` ; toujours à la proportion de la source, jamais étiré
+  (`--verify` ; ADR 2026-12-23-proportions-drapeaux.md)
 - SVG → cairosvg → PNG avant encodage. WebP s'ouvre directement avec PIL.
 - Blasons : sources `images-sources/symboles/<Nom>-CoA.*` →
   `scripts/encode_blason.py <code> <source>` → `portail/images/coa-<code>.webp` (fond clair
