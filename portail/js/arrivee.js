@@ -1,0 +1,120 @@
+/* Arrivée de l'accueil : on entre par le nom (ADR docs/decisions/2026-12-23-arrivee-accueil.md).
+   Un aplat de la couleur de l'en-tête couvre la photo ; « Naš dom » et « Наш дом », à la même taille, y
+   sont découpés et laissent voir le paysage. « Enter » (ou un clic sur les lettres) fait passer à travers
+   la première lettre. L'écriture placée en premier change à chaque arrivée. Une fois entré, le visiteur
+   retrouve la photo pour le reste de sa visite (sessionStorage) ; un clic sur le lion, en haut de
+   l'accueil, referme la porte. Le canvas n'est redessiné que pendant un mouvement ou un changement de
+   taille. Tracés écrits par scripts/gen_devise.py. */
+(function(){
+/*tracés:début*/const G={"Naš":[1117,"M52 0Q43 0 43 -11V-644Q43 -655 52 -655H167Q176 -655 177 -648L268 -317Q275 -292 283 -261Q290 -230 298 -198Q305 -167 309 -143H311Q310 -163 308 -190Q307 -216 306 -245Q304 -273 304 -300Q303 -326 303 -346V-645Q303 -655 312 -655H392Q402 -655 402 -645V-11Q402 0 393 0H279Q272 0 269 -7L178 -330Q165 -377 155 -424Q145 -470 138 -509H136Q137 -480 139 -442Q140 -403 141 -365Q143 -326 143 -297V-11Q143 0 133 0ZM678 0Q669 0 668 -10Q666 -26 664 -52Q662 -79 661 -98L652 -109V-358Q652 -390 645 -402Q637 -415 615 -415Q593 -415 585 -400Q576 -386 579 -355Q580 -344 569 -344H497Q486 -344 485 -358Q480 -425 514 -461Q548 -497 618 -497Q690 -497 722 -465Q754 -433 754 -357V-125Q754 -82 755 -55Q755 -28 757 -12Q758 0 749 0ZM558 6Q516 6 493 -29Q470 -63 470 -126Q470 -195 501 -235Q532 -275 604 -284L660 -291V-226L624 -221Q595 -218 582 -197Q568 -177 568 -139Q568 -110 576 -94Q585 -78 600 -78Q614 -78 629 -90Q645 -103 666 -134L674 -69Q641 -28 616 -11Q591 6 558 6ZM951 6Q878 6 846 -32Q814 -71 820 -146Q821 -157 830 -157H907Q916 -157 915 -147Q913 -108 921 -91Q930 -75 952 -75Q990 -75 990 -126Q990 -150 982 -165Q973 -180 953 -196L883 -249Q852 -272 837 -302Q821 -332 821 -374Q821 -434 854 -466Q887 -497 953 -497Q1023 -497 1056 -462Q1089 -427 1085 -363Q1085 -352 1076 -352H999Q996 -352 993 -355Q990 -357 991 -365Q993 -390 985 -404Q977 -418 956 -418Q922 -418 922 -377Q922 -356 930 -342Q939 -328 956 -312L1025 -261Q1060 -234 1076 -205Q1092 -176 1092 -131Q1092 -63 1056 -29Q1021 6 951 6ZM945 -553 867 -596Q862 -600 862 -608V-665Q862 -675 872 -670L951 -630L1030 -670Q1040 -674 1040 -665V-608Q1040 -600 1036 -596L957 -553Q951 -550 945 -553Z"],"dom":[1278,"M124 6Q78 6 56 -25Q33 -56 33 -123V-353Q33 -425 61 -461Q88 -497 141 -497Q169 -497 193 -490Q218 -483 237 -472V-392Q201 -410 178 -410Q157 -410 146 -394Q135 -378 135 -344V-133Q135 -107 143 -96Q151 -86 168 -86Q184 -86 200 -98Q216 -109 234 -134L246 -74Q222 -37 191 -16Q160 6 124 6ZM251 0Q243 0 241 -10Q238 -29 237 -55Q235 -82 235 -98L225 -113V-672Q225 -683 235 -683H318Q327 -683 327 -672V-125Q327 -87 328 -59Q329 -31 330 -12Q332 0 322 0ZM546 6Q472 6 434 -36Q395 -78 395 -162V-330Q395 -413 434 -455Q472 -497 546 -497Q621 -497 659 -455Q697 -413 697 -330V-162Q697 -78 659 -36Q621 6 546 6ZM546 -86Q572 -86 584 -104Q596 -121 596 -163V-328Q596 -370 584 -388Q572 -406 546 -406Q520 -406 509 -388Q497 -370 497 -328V-163Q497 -121 509 -104Q521 -86 546 -86ZM774 0Q765 0 765 -11V-367Q765 -405 765 -432Q764 -460 762 -479Q761 -491 770 -491H843Q851 -491 852 -482Q853 -470 854 -457Q855 -443 856 -430Q882 -460 909 -479Q936 -497 971 -497Q1000 -497 1019 -482Q1039 -467 1047 -435Q1071 -463 1097 -480Q1124 -497 1156 -497Q1198 -497 1219 -468Q1240 -438 1240 -378V-11Q1240 0 1231 0H1147Q1138 0 1138 -11V-365Q1138 -386 1131 -396Q1125 -406 1110 -406Q1097 -406 1083 -397Q1069 -387 1054 -368V-11Q1054 0 1045 0H961Q952 0 952 -11V-365Q952 -386 945 -396Q938 -406 924 -406Q911 -406 896 -397Q882 -387 867 -368V-11Q867 0 858 0Z"],"Naš dom":[2521,"M52 0Q43 0 43 -11V-644Q43 -655 52 -655H167Q176 -655 177 -648L268 -317Q275 -292 283 -261Q290 -230 298 -198Q305 -167 309 -143H311Q310 -163 308 -190Q307 -216 306 -245Q304 -273 304 -300Q303 -326 303 -346V-645Q303 -655 312 -655H392Q402 -655 402 -645V-11Q402 0 393 0H279Q272 0 269 -7L178 -330Q165 -377 155 -424Q145 -470 138 -509H136Q137 -480 139 -442Q140 -403 141 -365Q143 -326 143 -297V-11Q143 0 133 0ZM678 0Q669 0 668 -10Q666 -26 664 -52Q662 -79 661 -98L652 -109V-358Q652 -390 645 -402Q637 -415 615 -415Q593 -415 585 -400Q576 -386 579 -355Q580 -344 569 -344H497Q486 -344 485 -358Q480 -425 514 -461Q548 -497 618 -497Q690 -497 722 -465Q754 -433 754 -357V-125Q754 -82 755 -55Q755 -28 757 -12Q758 0 749 0ZM558 6Q516 6 493 -29Q470 -63 470 -126Q470 -195 501 -235Q532 -275 604 -284L660 -291V-226L624 -221Q595 -218 582 -197Q568 -177 568 -139Q568 -110 576 -94Q585 -78 600 -78Q614 -78 629 -90Q645 -103 666 -134L674 -69Q641 -28 616 -11Q591 6 558 6ZM951 6Q878 6 846 -32Q814 -71 820 -146Q821 -157 830 -157H907Q916 -157 915 -147Q913 -108 921 -91Q930 -75 952 -75Q990 -75 990 -126Q990 -150 982 -165Q973 -180 953 -196L883 -249Q852 -272 837 -302Q821 -332 821 -374Q821 -434 854 -466Q887 -497 953 -497Q1023 -497 1056 -462Q1089 -427 1085 -363Q1085 -352 1076 -352H999Q996 -352 993 -355Q990 -357 991 -365Q993 -390 985 -404Q977 -418 956 -418Q922 -418 922 -377Q922 -356 930 -342Q939 -328 956 -312L1025 -261Q1060 -234 1076 -205Q1092 -176 1092 -131Q1092 -63 1056 -29Q1021 6 951 6ZM945 -553 867 -596Q862 -600 862 -608V-665Q862 -675 872 -670L951 -630L1030 -670Q1040 -674 1040 -665V-608Q1040 -600 1036 -596L957 -553Q951 -550 945 -553ZM1367 6Q1321 6 1299 -25Q1276 -56 1276 -123V-353Q1276 -425 1304 -461Q1331 -497 1384 -497Q1412 -497 1436 -490Q1461 -483 1480 -472V-392Q1444 -410 1421 -410Q1400 -410 1389 -394Q1378 -378 1378 -344V-133Q1378 -107 1386 -96Q1394 -86 1411 -86Q1427 -86 1443 -98Q1459 -109 1477 -134L1489 -74Q1465 -37 1434 -16Q1403 6 1367 6ZM1494 0Q1486 0 1484 -10Q1481 -29 1480 -55Q1478 -82 1478 -98L1468 -113V-672Q1468 -683 1478 -683H1561Q1570 -683 1570 -672V-125Q1570 -87 1571 -59Q1572 -31 1573 -12Q1575 0 1565 0ZM1789 6Q1715 6 1677 -36Q1638 -78 1638 -162V-330Q1638 -413 1677 -455Q1715 -497 1789 -497Q1864 -497 1902 -455Q1940 -413 1940 -330V-162Q1940 -78 1902 -36Q1864 6 1789 6ZM1789 -86Q1815 -86 1827 -104Q1839 -121 1839 -163V-328Q1839 -370 1827 -388Q1815 -406 1789 -406Q1763 -406 1752 -388Q1740 -370 1740 -328V-163Q1740 -121 1752 -104Q1764 -86 1789 -86ZM2017 0Q2008 0 2008 -11V-367Q2008 -405 2008 -432Q2007 -460 2005 -479Q2004 -491 2013 -491H2086Q2094 -491 2095 -482Q2096 -470 2097 -457Q2098 -443 2099 -430Q2125 -460 2152 -479Q2179 -497 2214 -497Q2243 -497 2262 -482Q2282 -467 2290 -435Q2314 -463 2340 -480Q2367 -497 2399 -497Q2441 -497 2462 -468Q2483 -438 2483 -378V-11Q2483 0 2474 0H2390Q2381 0 2381 -11V-365Q2381 -386 2374 -396Q2368 -406 2353 -406Q2340 -406 2326 -397Q2312 -387 2297 -368V-11Q2297 0 2288 0H2204Q2195 0 2195 -11V-365Q2195 -386 2188 -396Q2181 -406 2167 -406Q2154 -406 2139 -397Q2125 -387 2110 -368V-11Q2110 0 2101 0Z"],"Наш":[1335,"M53 0Q43 0 43 -11V-644Q43 -655 53 -655H138Q148 -655 148 -644V-383H296V-644Q296 -655 306 -655H391Q401 -655 401 -644V-11Q401 0 391 0H306Q296 0 296 -11V-288H148V-11Q148 0 138 0ZM677 0Q668 0 667 -10Q665 -26 663 -52Q661 -79 660 -98L651 -109V-358Q651 -390 644 -402Q636 -415 614 -415Q592 -415 584 -400Q575 -386 578 -355Q579 -344 568 -344H496Q485 -344 484 -358Q479 -425 513 -461Q547 -497 617 -497Q689 -497 721 -465Q753 -433 753 -357V-125Q753 -82 754 -55Q754 -28 756 -12Q757 0 748 0ZM557 6Q515 6 492 -29Q469 -63 469 -126Q469 -195 500 -235Q531 -275 603 -284L659 -291V-226L623 -221Q594 -218 581 -197Q567 -177 567 -139Q567 -110 575 -94Q584 -78 599 -78Q613 -78 628 -90Q644 -103 665 -134L673 -69Q640 -28 615 -11Q590 6 557 6ZM912 6Q868 6 848 -24Q827 -54 827 -113V-480Q827 -491 836 -491H920Q929 -491 929 -480V-127Q929 -106 936 -96Q942 -86 957 -86Q969 -86 983 -96Q997 -105 1012 -123V-480Q1012 -491 1020 -491H1105Q1114 -491 1114 -480V-127Q1114 -106 1120 -96Q1127 -86 1141 -86Q1153 -86 1167 -96Q1180 -105 1195 -123V-480Q1195 -491 1204 -491H1288Q1297 -491 1297 -480V-125Q1297 -87 1298 -59Q1299 -31 1300 -12Q1301 0 1292 0H1221Q1213 0 1211 -10Q1210 -20 1209 -34Q1208 -47 1207 -61Q1182 -30 1155 -12Q1128 6 1095 6Q1065 6 1046 -9Q1027 -25 1018 -56Q994 -27 969 -11Q944 6 912 6Z"],"дом":[1158,"M176 191Q100 191 68 155Q36 119 41 57Q42 49 45 47Q48 45 53 45H126Q135 45 135 56Q134 82 144 94Q154 106 176 106Q203 106 213 89Q223 73 223 35V-18Q223 -32 223 -44Q223 -55 224 -67H222Q199 -44 173 -30Q148 -17 120 -17Q74 -17 52 -47Q31 -76 31 -139V-339Q31 -422 65 -460Q100 -497 167 -497Q211 -497 249 -490Q286 -482 325 -479V28Q325 110 289 151Q253 191 176 191ZM165 -109Q179 -109 194 -119Q209 -129 223 -146V-403Q213 -405 202 -407Q190 -410 178 -410Q155 -410 144 -393Q133 -375 133 -338V-155Q133 -131 140 -120Q148 -109 165 -109ZM544 6Q470 6 432 -36Q393 -78 393 -162V-330Q393 -413 432 -455Q470 -497 544 -497Q619 -497 657 -455Q695 -413 695 -330V-162Q695 -78 657 -36Q619 6 544 6ZM544 -86Q570 -86 582 -104Q594 -121 594 -163V-328Q594 -370 582 -388Q570 -406 544 -406Q518 -406 507 -388Q495 -370 495 -328V-163Q495 -121 507 -104Q519 -86 544 -86ZM770 0Q760 0 760 -11L766 -481Q766 -491 776 -491H864Q871 -491 874 -483L942 -226L1010 -483Q1012 -491 1020 -491H1109Q1118 -491 1118 -481L1124 -11Q1124 0 1114 0H1039Q1030 0 1030 -10V-186Q1030 -206 1031 -235Q1032 -264 1034 -294Q1035 -324 1037 -348H1035Q1028 -315 1020 -286Q1011 -256 1004 -232L954 -67Q953 -62 951 -60Q948 -58 942 -58Q937 -58 934 -60Q932 -62 930 -67L879 -232Q872 -255 864 -285Q856 -315 849 -348H847Q849 -324 851 -294Q853 -264 854 -235Q855 -206 855 -187L854 -11Q854 0 845 0Z"],"Наш дом":[2619,"M53 0Q43 0 43 -11V-644Q43 -655 53 -655H138Q148 -655 148 -644V-383H296V-644Q296 -655 306 -655H391Q401 -655 401 -644V-11Q401 0 391 0H306Q296 0 296 -11V-288H148V-11Q148 0 138 0ZM677 0Q668 0 667 -10Q665 -26 663 -52Q661 -79 660 -98L651 -109V-358Q651 -390 644 -402Q636 -415 614 -415Q592 -415 584 -400Q575 -386 578 -355Q579 -344 568 -344H496Q485 -344 484 -358Q479 -425 513 -461Q547 -497 617 -497Q689 -497 721 -465Q753 -433 753 -357V-125Q753 -82 754 -55Q754 -28 756 -12Q757 0 748 0ZM557 6Q515 6 492 -29Q469 -63 469 -126Q469 -195 500 -235Q531 -275 603 -284L659 -291V-226L623 -221Q594 -218 581 -197Q567 -177 567 -139Q567 -110 575 -94Q584 -78 599 -78Q613 -78 628 -90Q644 -103 665 -134L673 -69Q640 -28 615 -11Q590 6 557 6ZM912 6Q868 6 848 -24Q827 -54 827 -113V-480Q827 -491 836 -491H920Q929 -491 929 -480V-127Q929 -106 936 -96Q942 -86 957 -86Q969 -86 983 -96Q997 -105 1012 -123V-480Q1012 -491 1020 -491H1105Q1114 -491 1114 -480V-127Q1114 -106 1120 -96Q1127 -86 1141 -86Q1153 -86 1167 -96Q1180 -105 1195 -123V-480Q1195 -491 1204 -491H1288Q1297 -491 1297 -480V-125Q1297 -87 1298 -59Q1299 -31 1300 -12Q1301 0 1292 0H1221Q1213 0 1211 -10Q1210 -20 1209 -34Q1208 -47 1207 -61Q1182 -30 1155 -12Q1128 6 1095 6Q1065 6 1046 -9Q1027 -25 1018 -56Q994 -27 969 -11Q944 6 912 6ZM1637 191Q1561 191 1529 155Q1497 119 1502 57Q1503 49 1506 47Q1509 45 1514 45H1587Q1596 45 1596 56Q1595 82 1605 94Q1615 106 1637 106Q1664 106 1674 89Q1684 73 1684 35V-18Q1684 -32 1684 -44Q1684 -55 1685 -67H1683Q1660 -44 1634 -30Q1609 -17 1581 -17Q1535 -17 1513 -47Q1492 -76 1492 -139V-339Q1492 -422 1526 -460Q1561 -497 1628 -497Q1672 -497 1710 -490Q1747 -482 1786 -479V28Q1786 110 1750 151Q1714 191 1637 191ZM1626 -109Q1640 -109 1655 -119Q1670 -129 1684 -146V-403Q1674 -405 1663 -407Q1651 -410 1639 -410Q1616 -410 1605 -393Q1594 -375 1594 -338V-155Q1594 -131 1601 -120Q1609 -109 1626 -109ZM2005 6Q1931 6 1893 -36Q1854 -78 1854 -162V-330Q1854 -413 1893 -455Q1931 -497 2005 -497Q2080 -497 2118 -455Q2156 -413 2156 -330V-162Q2156 -78 2118 -36Q2080 6 2005 6ZM2005 -86Q2031 -86 2043 -104Q2055 -121 2055 -163V-328Q2055 -370 2043 -388Q2031 -406 2005 -406Q1979 -406 1968 -388Q1956 -370 1956 -328V-163Q1956 -121 1968 -104Q1980 -86 2005 -86ZM2231 0Q2221 0 2221 -11L2227 -481Q2227 -491 2237 -491H2325Q2332 -491 2335 -483L2403 -226L2471 -483Q2473 -491 2481 -491H2570Q2579 -491 2579 -481L2585 -11Q2585 0 2575 0H2500Q2491 0 2491 -10V-186Q2491 -206 2492 -235Q2493 -264 2495 -294Q2496 -324 2498 -348H2496Q2489 -315 2481 -286Q2472 -256 2465 -232L2415 -67Q2414 -62 2412 -60Q2409 -58 2403 -58Q2398 -58 2395 -60Q2393 -62 2391 -67L2340 -232Q2333 -255 2325 -285Q2317 -315 2310 -348H2308Q2310 -324 2312 -294Q2314 -264 2315 -235Q2316 -206 2316 -187L2315 -11Q2315 0 2306 0Z"]};/*tracés:fin*/
+const KEY='bk-entree', ORDER='bk-ecriture';
+const IN=900, GO=1700, BACK=1100;   // ms : entrée des lettres, traversée, fermeture
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P={};                         // tracé → Path2D
+let passed=null;                    // déjà entré pendant cette visite
+let cyr=null;                       // écriture placée en premier
+let el=null, cv=null, raf=0, mode='', t0=0, ro=null, mo=null, geo=null;
+
+function seen(){
+  if(passed===null){try{passed=sessionStorage.getItem(KEY)==='1';}catch(e){passed=false;}}
+  return passed;
+}
+function setSeen(v){passed=v;try{v?sessionStorage.setItem(KEY,'1'):sessionStorage.removeItem(KEY);}catch(e){}}
+function flip(){
+  if(cyr===null){try{cyr=localStorage.getItem(ORDER)==='cyr';}catch(e){cyr=false;}
+    if(!cyr)try{cyr=localStorage.getItem(ORDER)===null&&Math.random()<.5;}catch(e){}}
+  else cyr=!cyr;
+  try{localStorage.setItem(ORDER,cyr?'lat':'cyr');}catch(e){}   // la prochaine arrivée commence par l'autre
+}
+const path=w=>P[w]||(P[w]=new Path2D(G[w][1]));
+
+/* Mise en page : deux lignes si l'écran est large, quatre s'il est haut ; les lettres remplissent la
+   place laissée au-dessus du pied. Point visé par la traversée : le milieu du premier fût. */
+function layout(ctx){
+  const W=el.clientWidth, H=el.clientHeight, gate=el.querySelector('.arr-gate');
+  const free=H-(gate?gate.offsetHeight:0), wide=W>=free*1.05;
+  const lat=wide?['Naš dom']:['Naš','dom'], cy=wide?['Наш дом']:['Наш','дом'];
+  const lines=cyr?cy.concat(lat):lat.concat(cy), n=lines.length, LH=.92;
+  const pad=W>=760?Math.max(48,(W-1240)/2+28):20;
+  const size=Math.min((W-2*pad)*1000/Math.max(...lines.map(l=>G[l][0])), free*.94/((n-1)*LH+1.04));
+  const block=((n-1)*LH+1.04)*size, x0=pad-size*.02, y0=(free-block)/2+size*.84;
+  const p=path(lines[0]), y=-200;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  let a=0;while(a<400&&!ctx.isPointInPath(p,a,y))a++;
+  let b=a;while(b<600&&ctx.isPointInPath(p,b,y))b++;
+  ctx.restore();
+  return {W,H,lines,size,lh:LH*size,x0,y0,fx:x0+(a+b)/2000*size,fy:y0+y/1000*size,stem:Math.max(4,(b-a)/1000*size)};
+}
+/* z : 0, devise entière ; 1, l'écran tient dans le fût de la première lettre. */
+function draw(z,t){
+  const D=Math.min(2,window.devicePixelRatio||1), ctx=cv.getContext('2d');
+  const w=Math.round(el.clientWidth*D), h=Math.round(el.clientHeight*D);
+  if(!w||!h)return;
+  if(cv.width!==w||cv.height!==h||!geo){cv.width=w;cv.height=h;geo=layout(ctx);}
+  const g=geo, s=Math.pow(Math.max(g.W,g.H)*2.4/g.stem,z);
+  ctx.setTransform(D,0,0,D,0,0);
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  ctx.clearRect(0,0,g.W,g.H);
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--indigo').trim()||'#1f2742';
+  ctx.fillRect(0,0,g.W,g.H);
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';
+  const px=g.fx+(g.W/2-g.fx)*z, py=g.fy+(g.H/2-g.fy)*z, u=g.size/1000;
+  g.lines.forEach((l,i)=>{
+    const a=Math.min(1,Math.max(0,(t-i*110)/(IN-330))), e=1-Math.pow(1-a,4);
+    if(!e)return;
+    ctx.globalAlpha=e;
+    ctx.setTransform(D,0,0,D,0,0);
+    ctx.translate(px,py);ctx.scale(s,s);
+    ctx.translate(g.x0-g.fx,g.y0+i*g.lh+(1-e)*g.size*.12-g.fy);
+    ctx.scale(u,u);ctx.fill(path(l));
+  });
+  cv.classList.add('on');
+}
+const ease=e=>e*e*e*(e*(6*e-15)+10);
+function stop(){cancelAnimationFrame(raf);raf=0;mode='';}
+function run(m){
+  stop();mode=m;t0=performance.now();
+  const step=()=>{
+    if(!cv||!cv.isConnected)return stop();
+    const t=performance.now()-t0;
+    if(mode==='in'){draw(0,t);if(t>=IN)return stop();}
+    if(mode==='go'){draw(ease(Math.min(1,t/GO)),IN);if(t>=GO)return entered();}
+    if(mode==='back'){draw(1-ease(Math.min(1,t/BACK)),IN);if(t>=BACK){el.classList.remove('is-going');return stop();}}
+    raf=requestAnimationFrame(step);
+  };
+  step();
+}
+function entered(){
+  stop();el.classList.remove('is-door','is-going');
+  const h=el.querySelector('h1');if(h)h.focus({preventScroll:true});
+}
+function enter(){
+  if(!el||!el.classList.contains('is-door')||mode==='go')return;
+  setSeen(true);
+  if(calm())return entered();
+  el.classList.add('is-going');run('go');
+}
+/* Lion de l'en-tête, déjà en haut de l'accueil : la porte se referme, l'autre écriture passe en premier. */
+function close(){
+  if(!el||!el.isConnected||el.classList.contains('is-door'))return;
+  flip();setSeen(false);geo=null;
+  el.classList.add('is-door');
+  if(calm()){draw(0,IN);return;}
+  el.classList.add('is-going');run('back');
+}
+function mounted(){
+  const again=!!el;                 // même arrivée redessinée (langue, écriture) : pas de nouvelle entrée
+  el=document.getElementById('arr');if(!el)return;
+  cv=el.querySelector('canvas');geo=null;
+  cv.onclick=enter;el.querySelector('.arr-enter').onclick=enter;
+  if(ro)ro.disconnect();
+  ro=new ResizeObserver(()=>{geo=null;if(el.classList.contains('is-door')&&!mode)draw(0,IN);});ro.observe(el);
+  if(!mo){mo=new MutationObserver(()=>{if(el&&el.classList.contains('is-door')&&!mode)draw(0,IN);});
+    mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}
+  if(!el.classList.contains('is-door'))return;
+  if(!again||cyr===null)flip();
+  if(again||calm())draw(0,IN);else run('in');
+}
+function leave(){stop();if(ro)ro.disconnect();ro=null;el=cv=null;}
+window.ARR={door:()=>!seen(),mounted,leave,close};
+})();

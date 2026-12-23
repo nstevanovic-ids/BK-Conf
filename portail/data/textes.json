@@ -61,6 +61,11 @@
    "ist": "48 dãržavi, 4 konfederalni teritorii i 2 konfederalni obštini",
    "sre": "48 država, 4 konfederalne teritorije i 2 konfederalne opštine"
   },
+  "52 states, 7 peoples, one home.": {
+   "zap": "52 držav, 7 narodov, en dom.",
+   "sre": "52 države, 7 naroda, jedan dom.",
+   "ist": "52 dãržavi, 7 naroda, edin dom."
+  },
   "54 constituencies": {
    "sre": "54 izborne jedinice",
    "ist": "54 izbiratelni rajona",
@@ -150,11 +155,6 @@
    "zap": "Skupno jedro zgodovine s soglasjem Skupščine narodov: vojne so prikazane, ne da bi zamolčali zločine ali krivdo pripisali celemu narodu.",
    "sre": "Zajedničko jezgro istorije uz pristanak Narodnog Sabora: ratovi se prikazuju bez prikrivaña zločina i bez okrivļavaña čitavog naroda.",
    "ist": "Obšto jadro po istorija sãs sãglasieto na Sãbranieto na narodite: vojnite se predstavjat, bez da se premãlčavat prestãplenijata i bez da se obviñava cjal narod."
-  },
-  "A confederation of fifty-two states and seven constituent South Slavic peoples, united in a Balkan union founded on the equality of states and on direct democracy.": {
-   "zap": "Konfederacija dvainpetdesetih držav in sedmih konstitutivnih južnoslovanskih narodov, združenih v balkansko zvezo, ki temeļi na enakopravnosti držav in neposredni demokraciji.",
-   "ist": "Konfederacija ot petdeset i dve dãržavi i sedem konstitutivni južnoslavjanski naroda, obedineni v balkanski sãjuz, osnovan na ravnopravieto na dãržavite i na prjakata demokracija.",
-   "sre": "Konfederacija pedeset dvě države i sedam konstitutivnih južnoslovenskih naroda, ujediñenih u balkanski savez koji počiva na ravnopravnosti država i na neposrednoj demokratiji."
   },
   "A confirmation has been sent to {0}.": {
    "sre": "Na adresu {0} upućena je potvrda.",
@@ -626,10 +626,10 @@
    "sre": "Nazad na pregled",
    "ist": "Nazad kãm obobštenieto"
   },
-  "Balkan by territory, South Slavic by language and kinship: fifty-two states govern themselves within a single confederal order founded on equality and direct democracy.": {
-   "zap": "Po ozemļu balkanska, po jeziku in sorodstvu južnoslovanska: dvainpetdeset držav se samostojno upravļa v enotnem konfederalnem redu, ki temeļi na enakopravnosti in neposredni demokraciji.",
-   "ist": "Balkanska po teritorija, južnoslavjanska po ezik i rodstvo, Konfederacijata obediñava petdeset i dve dãržavi, koito se samoupravļavat v edinen konfederalen red, osnovan na ravnopravieto i prjakata demokracija.",
-   "sre": "Balkanska po teritoriji, južnoslovenska po jeziku i srodstvu: pedeset dvě države uživaju samoupravu u okviru jedinstvenog konfederalnog poretka koji počiva na ravnopravnosti i neposrednoj demokratiji."
+  "Balkan by territory, South Slavic by language and kinship: 52 states govern themselves within a single confederal order founded on equality and direct democracy.": {
+   "zap": "Po ozemļu balkanska, po jeziku in sorodstvu južnoslovanska: 52 držav se samostojno upravļa v enotnem konfederalnem redu, ki temeļi na enakopravnosti in neposredni demokraciji.",
+   "sre": "Balkanska po teritoriji, južnoslovenska po jeziku i srodstvu: 52 države uživaju samoupravu u okviru jedinstvenog konfederalnog poretka koji počiva na ravnopravnosti i neposrednoj demokratiji.",
+   "ist": "Balkanska po teritorija, južnoslavjanska po ezik i rodstvo, Konfederacijata obediñava 52 dãržavi, koito se samoupravļavat v edinen konfederalen red, osnovan na ravnopravieto i prjakata demokracija."
   },
   "Balkan panorama / Adriatic coast": {
    "zap": "Balkanska panorama / jadranska obala",
@@ -1745,6 +1745,11 @@
    "sre": "Upis je dobrovoļan (čl. 102); državļani bez registra glasaju samo za Kongres.",
    "ist": "Vpisvaneto e dobrovolno (čl. 102); graždanite bez registãr glasuvat samo za Kongresa.",
    "zap": "Vpis je prostovoļen (čl. 102); državļani brez registra volijo samo Kongres."
+  },
+  "Enter": {
+   "zap": "Vstopite",
+   "sre": "Uđite",
+   "ist": "Vlezte"
   },
   "Enter a valid date of birth.": {
    "sre": "Unesite ispravan datum rođeña.",
@@ -3650,11 +3655,6 @@
    "zap": "Sarajevo",
    "sre": "Sarajevo",
    "ist": "Sarajevo"
-  },
-  "Scroll down": {
-   "zap": "Pomaknite se navzdol",
-   "ist": "Prevãrtete nadolu",
-   "sre": "Spustite se niže"
   },
   "Sea and mountains (parallax band)": {
    "zap": "Morje in gore (paralaksni pas)",

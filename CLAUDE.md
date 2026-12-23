@@ -331,6 +331,11 @@ infrastructure numérique). Haute exigence de cohérence interne.
   Institutions) ; `js/votations.js`, `css/votations.css` ; calendrier et bloc de l'accueil dans le gabarit (`votingDays`,
   `nextItem`, `homeVote`) ; dates **calculées** depuis `data/votations.json` (`rule`, `overrides` par année, `items`), jamais
   écrites à la main dans une page ; ne pas confondre avec `#/votes` (simulateur) ; aucun scrutin inventé
+- Arrivée de l'accueil (ADR 2026-12-23-arrivee-accueil.md) : `js/arrivee.js` (`ARR`) ; « Naš dom » et « Наш дом »
+  découpés dans l'aplat de l'en-tête, à la même taille, ordre alterné à chaque arrivée, « Enter » fait traverser la
+  première lettre ; une fois par visite, le lion referme la porte en haut de l'accueil ; tracés par
+  `scripts/gen_devise.py` ; « д » à la bulgare dans cette devise, dans toutes les langues ; jamais la devise en
+  latin seul sur l'accueil ; nombres en chiffres (52, 7), « One home » en lettres
 - Logos X et Instagram : symboles `#i-x` et `#i-instagram` du pied de page (Simple Icons, CC0), sans cadre
 - `scripts/build_portail.py` = assemble `_site/`, le site publié sur Pages (build lié) : gabarit tel
   quel, JSON de la liste blanche `DATA_FILES` (jamais les GeoJSON sources ; le build échoue si la
