@@ -1117,13 +1117,19 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   .menubtn{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;
     background:none;border:none;color:#fff;padding:0}
   .menubtn svg{width:24px;height:24px}
-  .menubtn .ic-close{display:none}
+  /* les trois traits deviennent la croix */
+  .menubtn path{transform-origin:12px 12px;transition:transform .22s cubic-bezier(.3,.7,.2,1),opacity .12s}
+  .menubtn[aria-expanded="true"] path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  .menubtn[aria-expanded="true"] path:nth-child(2){opacity:0;transform:scaleX(.2)}
+  .menubtn[aria-expanded="true"] path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
   nav.primary,.utility{display:none}
   /* menu ouvert : l'en-tête occupe l'écran, la page dessous ne défile plus */
   html.menu-open{overflow:hidden;overflow-anchor:none}
   header.open{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
-  header.open .menubtn .ic-burger{display:none}
-  header.open .menubtn .ic-close{display:block}
+  /* le menu se déroule sous la barre (toggleMenu) : la page reste en place dessous, d'où la marge négative */
+  header.open{margin-bottom:calc(56px - 100vh);margin-bottom:calc(56px - 100dvh)}
+  header.unroll nav.primary a,header.unroll .utility .wrap{animation:menuIn .2s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay:calc(30ms + var(--i,8)*14ms)}
   header.open nav.primary{display:block;order:2;flex:1 0 auto;background:var(--indigo)}
   header.open nav.primary .wrap{flex-direction:column;flex-wrap:nowrap;padding:8px 0}
   header.open nav.primary a{font-family:var(--font-display);font-size:var(--fs-7);font-weight:700;
@@ -1142,6 +1148,8 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
   header.open .masthead{position:sticky;top:0;z-index:1;background:var(--indigo);
     box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
 }
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.menubtn path{transition:none!important}}
 /* téléphone en paysage : la navigation tient sur deux colonnes */
 @media(max-height:520px) and (min-width:560px){
   header.open nav.primary .wrap{display:grid;grid-template-columns:1fr 1fr;padding:6px 0}
@@ -1449,10 +1457,8 @@ footer{background:var(--indigo);color:rgba(233,234,240,.62);margin-top:0}
     </button>
     <button class="menubtn" id="menuBtn" onclick="toggleMenu()" aria-controls="nav"
       aria-expanded="false" aria-label="Open menu" data-i18n-aria="menu">
-      <svg class="ic-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
     </button>
   </div>
   <nav class="primary"><div class="wrap" id="nav">
@@ -4749,7 +4755,7 @@ function renderRoute(){
      vertical. Un seul propriétaire de la transition : le routeur. */
   const ref=h.startsWith('#/constitution')&&window.CX?CX.takeRef():null;
   root.dataset.vt=ref?'ref':(pa[0]===pb[0]?'x-':'y-')+(d<0?'next':'prev');
-  const hd=document.querySelector('body>header');
+  const hd=document.querySelector('body>header.open .masthead')||document.querySelector('body>header');
   root.style.setProperty('--vt-top',Math.max(0,Math.round(hd?hd.getBoundingClientRect().bottom:0))+'px');
   let named=null;
   if(ref)ref.el.style.viewTransitionName='cx-artnum';
@@ -4899,28 +4905,48 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
    MENU MOBILE, en-tête compact (≤ 760 px de large ou ≤ 520 px de haut)
    ============================================================ */
 const MENU_MQ=matchMedia('(max-width:760px),(max-height:520px)');
+/* Ouverture : le menu se déroule sous la barre en 240 ms, ses lignes suivent ; fermeture : il se renroule en
+   190 ms, la classe open part à la fin (closing entre les deux). Un second appui repart de là où il en est.
+   Mouvement réduit : immédiat. ADR 2026-12-23-menu-anime.md */
+let _menuAnim=null;
 function toggleMenu(force){
   const hd=document.querySelector('body>header'), b=document.getElementById('menuBtn');
   if(!hd||!b)return;
-  const was=hd.classList.contains('open'), open=force===undefined?!was:!!force;
+  const was=hd.classList.contains('open')&&!hd.classList.contains('closing'), open=force===undefined?!was:!!force;
   if(open===was)return;
-  const y=window.scrollY;
-  hd.classList.toggle('open',open);
+  const calm=!MENU_MQ.matches||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const y=window.scrollY, end=()=>{
+    if(_menuAnim){_menuAnim.onfinish=null;_menuAnim.cancel();_menuAnim=null;}
+    hd.classList.remove('unroll');
+    if(hd.classList.contains('closing')||calm&&!open){hd.classList.remove('open','closing');setHdr();}
+  };
+  hd.classList.toggle('closing',!open&&!calm);
+  if(open){hd.classList.add('open');hd.classList.toggle('unroll',!calm);}
   document.documentElement.classList.toggle('menu-open',open);
-  /* l'en-tête reprend sa hauteur : la page reste où elle était (sans l'ancrage
-     de défilement, qui la décalerait de la hauteur du menu) */
-  if(!open)window.scrollTo({top:y,behavior:'instant'});
+  if(!open&&window.scrollY!==y)window.scrollTo({top:y,behavior:'instant'});
   b.setAttribute('aria-expanded',open);
   b.setAttribute('aria-label',open?(cyrOn()?toCyr(L`Close menu`,LANG):L`Close menu`):T('menu'));
+  if(calm)end();
+  else{
+    if(!_menuAnim){
+      const bar=hd.querySelector('.masthead').offsetHeight, shut=`inset(0 0 ${hd.offsetHeight-bar}px 0)`;
+      _menuAnim=hd.animate([{clipPath:shut},{clipPath:'inset(0 0 0 0)'}],
+        {duration:240,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'});
+      if(!open)_menuAnim.currentTime=240;
+    }
+    _menuAnim.onfinish=end;
+    _menuAnim.playbackRate=open?1:-1.25;_menuAnim.play();
+  }
   if(open){hd.scrollTop=0;
     (document.querySelector('#nav a.active')||document.querySelector('#nav a')).focus({preventScroll:true});}
 }
+document.querySelectorAll('#nav a').forEach((a,i)=>a.style.setProperty('--i',i));
 /* un lien du menu ferme le menu (la navigation suit) */
 document.querySelector('body>header').addEventListener('click',e=>{
   if(e.target.closest('a'))toggleMenu(false);});
 document.addEventListener('keydown',e=>{
   const hd=document.querySelector('body>header');
-  if(e.key==='Escape'&&hd.classList.contains('open')){toggleMenu(false);document.getElementById('menuBtn').focus();}
+  if(e.key==='Escape'&&hd.classList.contains('open')&&!hd.classList.contains('closing')){toggleMenu(false);document.getElementById('menuBtn').focus();}
 });
 function setHdr(){
   const hd=document.querySelector('body>header');
