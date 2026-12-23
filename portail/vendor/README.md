@@ -23,3 +23,6 @@ MapLibre GL JS dessine la carte (#/map, ADR 2026-11-23-carte-maplibre.md) : modu
 `import()` depuis `portail/js/carte-gl.js`, seulement sur `#/map`, au repos après le premier rendu ou
 au premier geste. Son worker exige une adresse http(s) : le fichier unique ne l'embarque pas et y
 garde la carte en SVG. `maplibre-gl-shared.mjs`, vide dans le paquet, n'est pas copié.
+
+Logos X et Instagram (symboles du pied de page, `portail/index.html`) : npm `simple-icons` 16.41.0, CC0-1.0,
+tracés inchangés. Les marques restent à leurs propriétaires.

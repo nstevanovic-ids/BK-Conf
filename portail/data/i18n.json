@@ -131,6 +131,8 @@
     "f_portal":       {"en": "This portal", "zap": "O portalu", "sre": "O portalu", "ist": "Za portala"},
     "l_legal":        {"en": "Legal notice", "zap": "Pravno obvestilo", "sre": "Pravne informacije", "ist": "Pravna informacija"},
     "l_privacy":      {"en": "Data protection", "zap": "Varstvo podatkov", "sre": "Zaštita podataka", "ist": "Zaštita na dannite"},
-    "l_contact":      {"en": "Contact", "zap": "Kontakt", "sre": "Kontakt", "ist": "Kontakt"}
+    "l_contact":      {"en": "Contact", "zap": "Kontakt", "sre": "Kontakt", "ist": "Kontakt"},
+    "nav_votes":      {"en": "Votes", "zap": "Glasovaña", "sre": "Glasaña", "ist": "Glasuvanija"},
+    "h_popular_votes":{"en": "Popular votes", "zap": "Ļudska glasovaña", "sre": "Glasaña građana", "ist": "Glasuvanija na naroda"}
   }
 }

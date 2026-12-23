@@ -1,0 +1,19 @@
+{
+ "_": "Votations confédérales (art. 124 bis), page #/popular-votes et bloc de l'accueil (ADR 2026-12-23-votations.md). rule : quatre dimanches de chaque année, [mois, rang du dimanche], -1 = dernier ; le portail calcule les dates et n'affiche que celles à venir. overrides : dates arrêtées par le Konfederalno Veće pour une année, ex. {\"2028\": [\"2028-03-12\", …]}. items : objets soumis au vote ; date vide = à fixer ; result : {\"yes\": 58.2, \"states\": 31}. Textes en anglais, traduits dans textes.json.",
+ "rule": [[3, 2], [6, 2], [9, -1], [11, -1]],
+ "overrides": {},
+ "items": [
+  {
+   "id": "constitution",
+   "date": "",
+   "title": "Acceptance of the Constitution",
+   "question": "Do you accept the Constitution of the Balkan Confederation?",
+   "note": "The first popular vote. The Constitution enters into force once the people and the States have accepted it (Art. 151).",
+   "majority": "double",
+   "link": "#/constitution",
+   "result": null
+  }
+ ],
+ "initiatives": 0,
+ "referendums": 0
+}

@@ -327,6 +327,11 @@ infrastructure numérique). Haute exigence de cohérence interne.
   pied de page, sans entrée de navigation ; **le nom de l'auteur n'est jamais publié** ; contact et responsable du
   traitement dans `registre.json` (build refusé si `api` sans eux) ; crédits des photos de films dans
   `credits.json`, à tenir avec `portail/videos/README.md` ; accueil : quatre derniers actes du Journal
+- Votations (ADR 2026-12-23-votations.md) : `#/popular-votes`, entrée « Votes » du menu (`#/security` se range sous
+  Institutions) ; `js/votations.js`, `css/votations.css` ; calendrier et bloc de l'accueil dans le gabarit (`votingDays`,
+  `nextItem`, `homeVote`) ; dates **calculées** depuis `data/votations.json` (`rule`, `overrides` par année, `items`), jamais
+  écrites à la main dans une page ; ne pas confondre avec `#/votes` (simulateur) ; aucun scrutin inventé
+- Logos X et Instagram : symboles `#i-x` et `#i-instagram` du pied de page (Simple Icons, CC0), sans cadre
 - `scripts/build_portail.py` = assemble `_site/`, le site publié sur Pages (build lié) : gabarit tel
   quel, JSON de la liste blanche `DATA_FILES` (jamais les GeoJSON sources ; le build échoue si la
   liste et les `fetch()` du gabarit divergent), polices, `vendor/`, images, films ; plus le fichier
