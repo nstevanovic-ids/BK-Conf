@@ -323,6 +323,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
   de page dans la langue de l'interface (clé `brand` : Balkan Confederation, Balkanska Konfederacija), devise
   « Naš dom » dessous (ADR 2026-12-19-marque-selon-langue.md) ; *Konfederacija* toujours avec la majuscule,
   dans le nom comme seule, à toutes les formes et dans les deux écritures (ADR 2026-12-19-konfederacija-majuscule.md)
+- Pages légales (ADR 2026-12-23-pages-legales.md) : `#/legal`, `#/privacy`, `#/contact`, colonne « This portal » du
+  pied de page, sans entrée de navigation ; **le nom de l'auteur n'est jamais publié** ; contact et responsable du
+  traitement dans `registre.json` (build refusé si `api` sans eux) ; crédits des photos de films dans
+  `credits.json`, à tenir avec `portail/videos/README.md` ; accueil : quatre derniers actes du Journal
 - `scripts/build_portail.py` = assemble `_site/`, le site publié sur Pages (build lié) : gabarit tel
   quel, JSON de la liste blanche `DATA_FILES` (jamais les GeoJSON sources ; le build échoue si la
   liste et les `fetch()` du gabarit divergent), polices, `vendor/`, images, films ; plus le fichier

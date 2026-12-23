@@ -41,7 +41,7 @@ SITE = ROOT / "_site"
 DATA_FILES = (
     "peuples.json", "etats.json", "entites-autonomes.json", "alfabet.json", "state_flags.json",
     "flagnotes.json", "geo.json", "stats.json", "opstine.json",
-    "videos.json", "i18n.json", "registre.json", "textes.json",
+    "videos.json", "credits.json", "i18n.json", "registre.json", "textes.json",
 )
 # Données générées, chargées par leur page : lecteur de la Constitution (scripts/build_lecteur.py,
 # build_carte_marge.py) et carte (scripts/build_carte.py) ; publiées en entier. Valeur : le fichier
@@ -163,6 +163,12 @@ SHARE_SECTIONS = (
     ("register", "Become a citizen",
      "Become a citizen of the Balkan Confederation: your State follows from your municipality of origin, "
      "diaspora included."),
+    ("legal", "Legal notice",
+     "Legal notice of the portal of the Balkan Confederation: publisher, host, authentic texts, reuse and credits."),
+    ("privacy", "Data protection",
+     "What the portal of the Balkan Confederation records, why, and the rights of visitors and citizens."),
+    ("contact", "Contact",
+     "Write to the Balkan Confederation: one address for every request, and its public accounts."),
 )
 SHARE_PAGE = """<!DOCTYPE html>
 <html lang="en">
@@ -245,6 +251,7 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
     i18n = json.loads((DATA / "i18n.json").read_text(encoding="utf-8"))
     # Texte des pages dans les trois standards (ADR 2026-10-26-traduction-pages.md).
     textes = json.loads((DATA / "textes.json").read_text(encoding="utf-8"))
+    credits_ = json.loads((DATA / "credits.json").read_text(encoding="utf-8"))   # crédits de #/legal
     vfile = DATA / "videos.json"
     videos = json.loads(vfile.read_text(encoding="utf-8")) if vfile.exists() else {}
     if asset_base:
@@ -277,6 +284,7 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
         f"STATS={json.dumps(stats, ensure_ascii=False)};\n"
         f"OPSTINE={json.dumps(opstine['m'], ensure_ascii=False, separators=(',', ':'))};\n"
         f"VIDEOS={json.dumps(videos, ensure_ascii=False, separators=(',', ':'))};\n"
+        f"CREDITS={json.dumps(credits_, ensure_ascii=False, separators=(',', ':'))};\n"
         f"I18N={json.dumps(i18n, ensure_ascii=False, separators=(',', ':'))};\n"
         f"TX={json.dumps(textes, ensure_ascii=False, separators=(',', ':'))};\n"
         f"REGISTRE={{...REGISTRE,...{json.dumps(registre, ensure_ascii=False)}}};\n"
@@ -465,6 +473,17 @@ def check_tirets() -> int:
     return 0
 
 
+def check_registre() -> int:
+    """Registre ouvert (`api`) : l'adresse de contact et le responsable du traitement sont publiés sur
+    #/privacy (ADR 2026-12-23-pages-legales.md)."""
+    r = json.loads((DATA / "registre.json").read_text(encoding="utf-8"))
+    missing = [k for k in ("contact", "controller") if r.get("api") and not r.get(k)]
+    if missing:
+        print("registre.json : `api` sans", " ni ".join(missing), file=sys.stderr)
+        return 1
+    return 0
+
+
 def check_polices(tpl: str) -> int:
     """Un fichier par alphabet (scripts/decoupe_polices.py) : chaque face du gabarit existe dans
     portail/fonts/ et déclare la plage de son alphabet ; chaque fichier découpé est déclaré."""
@@ -562,6 +581,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--inline", action="store_true", help="fichier unique à la racine du dépôt")
     args = ap.parse_args()
+    if check_registre():
+        return 1
     if args.inline and check_tirets():
         return 1
     return build_inline() if args.inline else build_linked()

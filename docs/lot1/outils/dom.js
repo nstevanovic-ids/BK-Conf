@@ -18,7 +18,7 @@ const ROUTES_ALL = ['#/home', '#/states', '#/state/BA-01', '#/state/LK-20', '#/s
   '#/votes/consent/five-delegations/map', '#/votes/council/four-councillors', '#/votes/nimporte', '#/security', '#/constitution',
   '#/constitution/preamble', '#/constitution/title-4', '#/constitution/title-4/art-110', '#/journal', '#/identity',
   '#/alphabet', '#/symbols', '#/autonomy', '#/participation', '#/dashboard', '#/register', '#/citizen', '#/confirm',
-  '#/card', '#/access', '#/verify', '#/minor', '#/nimporte'];
+  '#/card', '#/access', '#/verify', '#/minor', '#/legal', '#/privacy', '#/contact', '#/nimporte'];
 const ROUTES = ROUTES_ALL.filter(r => FILTRE.test(r));
 const NO_CMP = /^#\/map\/[A-Z]{2}-\d{2}\/./;
 const LANGS = {en: ['en', 'lat'], zap: ['zap', 'lat'], 'sre-lat': ['sre', 'lat'], 'sre-cyr': ['sre', 'cyr'],

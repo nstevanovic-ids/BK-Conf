@@ -62,9 +62,13 @@ l'adresse du Worker, du type `https://bk-registre.<sous-domaine>.workers.dev`.
 {
  "api": "https://bk-registre.<sous-domaine>.workers.dev",
  "turnstileSiteKey": "<clé de site Turnstile>",
- "contact": "registar@balkanconfederation.com"
+ "contact": "contact@balkanconfederation.com",
+ "controller": "<nom et adresse du responsable du traitement>"
 }
 ```
+
+`controller` est publié sur la page `#/privacy` (RGPD, art. 13) : le build refuse une `api` sans
+`contact` ni `controller` (ADR 2026-12-23-pages-legales.md).
 
 Le déploiement Pages part tout seul. L'inscription envoie alors un e-mail de
 confirmation, la carte est délivrée avec un numéro définitif `BK-XX-000001`, puis envoyée

@@ -1,0 +1,153 @@
+{
+ "_": "Photos sources des films d'États, sous licence à créditer (page #/legal). Source : portail/videos/README.md, à tenir à jour ensemble ; domaine public non listé.",
+ "lic": {
+  "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+  "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+  "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+  "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "films": [
+  {
+   "c": "DA-08",
+   "p": [
+    {
+     "s": "Split",
+     "a": "dronepicr",
+     "l": "CC BY 2.0"
+    },
+    {
+     "s": "Zlatni rat",
+     "a": "dronepicr",
+     "l": "CC BY 2.0"
+    },
+    {
+     "s": "Skradinski buk",
+     "a": "Skot",
+     "l": "CC BY-SA 4.0"
+    },
+    {
+     "s": "Primošten",
+     "a": "Carsten Steger",
+     "l": "CC BY-SA 4.0"
+    },
+    {
+     "s": "Sinj",
+     "a": "PJL",
+     "l": "CC BY 2.5"
+    },
+    {
+     "s": "Zadar",
+     "a": "MarioMagdic",
+     "l": "CC BY 4.0"
+    }
+   ]
+  },
+  {
+   "c": "DJ-09",
+   "p": [
+    {
+     "s": "Silistra",
+     "a": "Adam Jones",
+     "l": "CC BY-SA 2.0"
+    },
+    {
+     "s": "Srebarna",
+     "a": "Ivelin Minkov",
+     "l": "CC BY-SA 3.0"
+    },
+    {
+     "s": "Balčik",
+     "a": "Flickr",
+     "l": "CC BY-SA 2.0"
+    },
+    {
+     "s": "Kaliakra",
+     "a": "Diego Delso",
+     "l": "CC BY-SA 4.0"
+    },
+    {
+     "s": "Šabla",
+     "a": "MrPanyGoff",
+     "l": "CC BY-SA 3.0"
+    }
+   ]
+  },
+  {
+   "c": "DR-10",
+   "p": [
+    {
+     "s": "Dubrovnik",
+     "a": "Diego Delso",
+     "l": "CC BY-SA 3.0"
+    },
+    {
+     "s": "Mljet",
+     "a": "dronepicr",
+     "l": "CC BY 2.0"
+    },
+    {
+     "s": "Čilipi",
+     "a": "Fridolin freudenfett",
+     "l": "CC BY-SA 4.0"
+    },
+    {
+     "s": "Orebić",
+     "a": "Falk2",
+     "l": "CC BY-SA 4.0"
+    },
+    {
+     "s": "Lastovo",
+     "a": "Dijana Župan",
+     "l": "CC BY-SA 4.0"
+    },
+    {
+     "s": "Cavtat",
+     "a": "Zinneke",
+     "l": "CC BY-SA 3.0"
+    },
+    {
+     "s": "Dubrovnik",
+     "a": "Joanbanjo",
+     "l": "CC BY-SA 3.0"
+    }
+   ]
+  },
+  {
+   "c": "GV-11",
+   "p": [
+    {
+     "s": "Piran",
+     "a": "Petar Milošević",
+     "l": "CC BY-SA 4.0"
+    },
+    {
+     "s": "Soča",
+     "a": "malenki",
+     "l": "CC BY-SA 3.0"
+    },
+    {
+     "s": "Goriška Brda",
+     "a": "neiljs",
+     "l": "CC BY 2.0"
+    },
+    {
+     "s": "Lipica",
+     "a": "KLMircea",
+     "l": "CC BY-SA 2.0"
+    },
+    {
+     "s": "Škocjan",
+     "a": "Jakub Hałun",
+     "l": "CC BY 4.0"
+    },
+    {
+     "s": "Sečovlje",
+     "a": "Ekke",
+     "l": "CC BY 2.0"
+    }
+   ]
+  }
+ ]
+}
