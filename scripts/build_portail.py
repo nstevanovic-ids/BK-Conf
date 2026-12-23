@@ -63,6 +63,7 @@ BOOT_LINE = "need([...DATA_CORE,...txL()]).then(boot,dataFail);   // build inlin
 # Version des données (paramètre ?v= des fetch) posée dans le gabarit publié.
 DATA_V_LINE = "const DATA_V='';"
 COA_LINE = "const COA_HAS=null;"
+ADDR_LINE = "const ADDR=(()=>{"
 
 
 IMGW_LINE = "const IMG_W=null;"
@@ -174,6 +175,18 @@ SHARE_SECTIONS = (
     ("contact", "Contact",
      "Write to the Balkan Confederation: one address for every request, and its public accounts."),
 )
+# Types de décision de la page des votes (slug de portail/js/regles.js) : titre, description.
+SHARE_VOTES = (
+    ("ordinary-law", "Ordinary law", "How an ordinary law is adopted: the majority of the Kongres, the quorum and the alarm."),
+    ("consent", "Consent of the delegations", "Decisions that need the national delegations: five of seven, and the double key."),
+    ("urgent-law", "Urgent law", "How an urgent law is adopted by the Kongres and the national delegations."),
+    ("amendment", "Amendment of the Constitution", "Every majority an amendment of the Constitution must pass, one after the other."),
+    ("entrenched", "Entrenched guarantees", "The guarantees that only the seven national delegations together can revise."),
+    ("popular-initiative", "Popular initiative", "How a popular initiative is adopted: the majority of the people and of the States."),
+    ("eight-states", "Initiative of eight States", "When eight States put a proposal forward, and why no single people can do it alone."),
+    ("twelve-states", "Referendum of twelve States", "When twelve States call a referendum, and why no single people can do it alone."),
+    ("council", "Decision of the Konfederalno Veće", "How the seven councillors decide: consensus, or four who hold the double key, or five."),
+)
 SHARE_PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -196,7 +209,7 @@ SHARE_PAGE = """<!DOCTYPE html>
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@balkangov">
-<script>location.replace('/'+location.search+'#/{route}');</script>
+<script>(function(h){{location.replace('/'+location.search+(h.indexOf('#/')===0?h:'#/{route}'));}})(location.hash);</script>
 </head>
 <body style="font:16px/1.5 Arial,sans-serif;background:#1f2742;color:#fff;padding:48px">
 <p><a href="/#/{route}" style="color:#DFCC68">{title}</a></p>
@@ -218,7 +231,7 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
   var first = (p[0] || '').toLowerCase();
   if (first === 'state' && p[1]) p[1] = p[1].toUpperCase();
   var route = routes.indexOf(first) >= 0 ? [first].concat(p.slice(1)).join('/') : 'home';
-  location.replace('/' + location.search + '#/' + route);
+  location.replace('/' + location.search + (location.hash.indexOf('#/') === 0 ? location.hash : '#/' + route));
 }})();
 </script>
 </head>
@@ -237,6 +250,10 @@ def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
         print(f"ligne absente du gabarit : {COA_LINE}", file=sys.stderr)
         return 1
     src = src.replace(COA_LINE, coa_line())
+    if src.count(ADDR_LINE) != 1:
+        print(f"ligne absente du gabarit : {ADDR_LINE}", file=sys.stderr)
+        return 1
+    src = src.replace(ADDR_LINE, "var BK_INLINE=1;\n" + ADDR_LINE)   # fichier unique : adresses en # seulement
     if src.count(IMGW_LINE) != 1:
         print(f"ligne absente du gabarit : {IMGW_LINE}", file=sys.stderr)
         return 1
@@ -391,17 +408,38 @@ def share_pages() -> list:
     }
     n["states"] = n["territorial"] + n["fed"]
     default = (f"{SITE_URL}/images/og/og-default.jpg", "Civil flag of the Balkan Confederation beside its name")
+
+    def og(name, alt):
+        """Image d'aperçu d'une page (scripts/gen_og.py), à défaut celle du site."""
+        for ext in ("jpg", "png"):
+            if (OG_DIR / f"og-{name}.{ext}").exists():
+                return f"{SITE_URL}/images/og/og-{name}.{ext}", alt
+        print(f"Aperçu : pas d'image pour {name} (scripts/gen_og.py), image par défaut", file=sys.stderr)
+        return default
+
     pages = []
     for route, title, desc in SHARE_SECTIONS:
-        pages.append((route, route, f"{title} · {BRAND}", desc.format(**n), *default))
+        pages.append((route, route, f"{title} · {BRAND}", desc.format(**n), *og(route, title)))
+    for slug, title, desc in SHARE_VOTES:
+        pages.append((f"votes/{slug}", f"votes/{slug}", f"{title} · Votes and majorities · {BRAND}", desc,
+                      *og("votes", "Votes and majorities")))
+    idx = json.loads((DATA / "constitution" / "idx.en.json").read_text(encoding="utf-8"))
     for t in core["toc"]:
         name, first, last = t["name"][0], _article(t["a"][0]), _article(t["a"][-1])
-        pages.append((f"constitution/{t['id']}", f"constitution/{t['id']}",
-                      f"Title {t['num']} · {name} · Constitution · {BRAND}",
+        path = f"constitution/{t['id']}"
+        pages.append((path, path, f"Title {t['num']} · {name} · Constitution · {BRAND}",
                       f"Title {t['num']} of the Constitution of the Balkan Confederation, {name}: "
-                      f"Articles {first} to {last} ({len(t['a'])} articles).", *default))
+                      f"Articles {first} to {last} ({len(t['a'])} articles).", *og(t["id"], f"Title {t['num']}, {name}")))
+        for a in t["a"]:
+            num, head, text = idx[f"art-{a}"]
+            text = " ".join(re.sub(r"[`*_]", "", text).split())
+            if len(text) > 200:
+                text = text[:200].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+            pages.append((f"{path}/art-{a}", f"{path}/art-{a}", f"Art. {num} · {head} · Constitution · {BRAND}", text,
+                          *og(f"art-{a}", f"Article {num}, {head}")))
     pages.append(("constitution/preamble", "constitution/preamble", f"Preamble · Constitution · {BRAND}",
-                  "The preamble of the Constitution of the Balkan Confederation.", *default))
+                  "The preamble of the Constitution of the Balkan Confederation.",
+                  *og("preamble", "Preamble of the Constitution")))
     for e in etats:
         c, s = e["c"], stats.get(e["c"]) or {}
         pop = f"{s['population']:,} inhabitants" if s.get("population") else ""
@@ -415,13 +453,9 @@ def share_pages() -> list:
             kind = "confederal territory" if e["t"] == "F" else "confederal autonomous municipality"
             role = (e["ch"].replace("&amp;", "and").replace("&", "and")).lower()
             desc = f"{e['n']} ({c}), {kind} of the Balkan Confederation: {role}." + (f" {pop}." if pop else "")
-        og = OG_DIR / f"og-{c}.jpg"
-        if og.exists():
-            img = (f"{SITE_URL}/images/og/og-{c}.jpg", f"{e['n']}, {c}, with its flag")
-        else:
-            print(f"Aperçu : pas d'image pour {c} (scripts/gen_og.py), image par défaut", file=sys.stderr)
-            img = default
+        img = og(c, f"{e['n']}, {c}, with its flag")
         pages.append((f"state/{c}", f"state/{c}", f"{e['n']} · {BRAND}", desc, *img))
+        pages.append((f"map/{c}", f"map/{c}", f"{e['n']} on the map · {BRAND}", desc, *img))
     return pages
 
 
@@ -435,6 +469,12 @@ def build_share(tpl: str) -> int:
     if not routes:
         print("Table ROUTES introuvable dans le gabarit", file=sys.stderr)
         return 1
+    # les adresses que le gabarit affiche (ADDR) ont toutes leur page d'aperçu, et réciproquement
+    for const, wanted in (("SECTIONS", SHARE_SECTIONS), ("VOTES_T", SHARE_VOTES)):
+        m = re.search(rf"const {const}=\[(.*?)\]", tpl, re.S)
+        if not m or set(re.findall(r"'([\w-]+)'", m.group(1))) != {x[0] for x in wanted}:
+            print(f"ADDR.{const} (gabarit) et les pages d'aperçu du build ne listent pas les mêmes adresses", file=sys.stderr)
+            return 1
     pages = share_pages()
     for path, route, title, desc, image, alt in pages:
         if path.split("/")[0] not in routes:

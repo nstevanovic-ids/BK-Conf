@@ -323,6 +323,11 @@ infrastructure numérique). Haute exigence de cohérence interne.
   de page dans la langue de l'interface (clé `brand` : Balkan Confederation, Balkanska Konfederacija), devise
   « Naš dom » dessous (ADR 2026-12-19-marque-selon-langue.md) ; *Konfederacija* toujours avec la majuscule,
   dans le nom comme seule, à toutes les formes et dans les deux écritures (ADR 2026-12-19-konfederacija-majuscule.md)
+- Adresses (ADR 2026-12-23-adresses-partageables.md) : la barre montre `/state/DA-08/`, le code raisonne en `#/state/DA-08` ;
+  passer par `ADDR` (`hash`, `go`, `replace`, `url`, `href`), jamais par `location.hash` ni `history` ; pages
+  personnelles et jetons toujours derrière le `#`, à la racine ; une section publique nouvelle s'ajoute à
+  `ADDR.SECTIONS`, à `SHARE_SECTIONS` et à `SECTION_PHOTO` (`gen_og.py sections`) ; `gen_og.py constitution` après une
+  révision du texte anglais ; un aperçu et une image par section, État, titre et article
 - Pages légales (ADR 2026-12-23-pages-legales.md) : `#/legal`, `#/privacy`, `#/contact`, colonne « This portal » du
   pied de page, sans entrée de navigation ; **le nom de l'auteur n'est jamais publié** ; contact et responsable du
   traitement dans `registre.json` (build refusé si `api` sans eux) ; crédits des photos de films dans

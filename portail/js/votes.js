@@ -128,7 +128,7 @@ var VOTES = (function () {
     if (sel && pinned) h += '/' + sel;
     return h;
   }
-  function writeHash() { const h = hashOf(); if (location.hash !== h) history.replaceState(null, '', h); }
+  function writeHash() { const h = hashOf(); if (ADDR.hash() !== h) ADDR.replace(h); }
   /* le vote d'une adresse : composition codée, cas, ou cas par défaut du type */
   function voteOf(r) {
     if (r.code) return REGLES.decode(C, 'vote-' + r.type + '-' + r.code);
@@ -487,7 +487,7 @@ var VOTES = (function () {
       if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); const m = nodes[(n.i + (k === 'ArrowDown' ? 1 : nodes.length - 1)) % nodes.length]; select(m.s.c, pinned); m.el.focus(); }
       else if ((k === 'ArrowLeft' || k === 'ArrowRight') && !inactive(n.s)) { e.preventDefault();
         const i = O3.indexOf(V.st[n.s.c]) + (k === 'ArrowRight' ? 1 : -1); if (i >= 0 && i < 3) setSt(n.s.c, O3[i]); }
-      else if (k === 'Enter') { e.preventDefault(); location.hash = '#/state/' + n.s.c; }
+      else if (k === 'Enter') { e.preventDefault(); ADDR.go('#/state/' + n.s.c); }
       else if (k === ' ') { e.preventDefault(); if (!inactive(n.s)) cycle(n.s.c); }
     }, o);
     /* glisser (souris, stylet) : le disque suit le pointeur, le camp est celui où on le lâche */
@@ -548,7 +548,7 @@ var VOTES = (function () {
     } else apply(true);
   }
   async function copy() {
-    const url = location.href.split('#')[0] + hashOf();
+    const url = ADDR.url(hashOf());
     try { await navigator.clipboard.writeText(url); } catch (e) {
       const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) { /* */ } t.remove(); }
     toast(L`Link copied`);

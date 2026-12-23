@@ -509,7 +509,7 @@ var MAPX = (function () {
     if (r.v !== 'home') return go2('#/map', 'map');
     if (GL) GL.home();
   }
-  function go2(h, src) { S.src = src || ''; if (location.hash === h) inplace(h); else location.hash = h; }
+  function go2(h, src) { S.src = src || ''; if (ADDR.hash() === h) inplace(h); else ADDR.go(h); }
 
   /* ---------------------------------------------------------------- changement de vue sur la page */
   function docTitle() {
@@ -561,7 +561,7 @@ var MAPX = (function () {
   function inplace(h) {
     if (!$('ca')) return false;
     const r = parse(h), from = _from; _from = null;
-    const fix = r2 => { if (hashOf(r2) !== h) history.replaceState(null, '', hashOf(r2)); apply(r2, from); };
+    const fix = r2 => { if (hashOf(r2) !== h) ADDR.replace(hashOf(r2)); apply(r2, from); };
     if (r.v === 'state' || r.v === 'mun') {
       loadMun(r.c).then(d => { if (r.v === 'mun' && !d.by[r.s]) fix({ v: 'state', c: r.c }); else fix(r); })
         .catch(() => fix({ v: 'state', c: r.c }));
@@ -581,7 +581,7 @@ var MAPX = (function () {
     if (off) { off(); off = null; }
     const ca = $('ca'); if (!ca) return;
     document.documentElement.classList.add('ca-on');
-    if (hashOf(S.r) !== (location.hash || '#/map').replace(/\/$/, '')) history.replaceState(null, '', hashOf(S.r));
+    if (hashOf(S.r) !== (ADDR.hash() || '#/map').replace(/\/$/, '')) ADDR.replace(hashOf(S.r));
     S.lang = LANG; S.scr = cyrOn();
     const ac = new AbortController(), sig = { signal: ac.signal };
     off = () => ac.abort();

@@ -264,7 +264,7 @@ var CX = (function () {
   }
   function nfHTML(r) {
     return `<div class="cx-wrap cx-nf"><div class="cx-eyebrow">${ui(L`Constitution`)}</div>
-    <h1>${ui(L`Not found`)}</h1><p class="cx-nfh" translate="no">${esc(decodeURIComponent(location.hash))}</p>
+    <h1>${ui(L`Not found`)}</h1><p class="cx-nfh" translate="no">${esc(decodeURIComponent(ADDR.hash()))}</p>
     <p class="cx-acts"><button type="button" class="btn btn-primary" id="cxNfs">${ui(tk('search'))}</button><a class="btn btn-ghost" href="${hashFor('home')}">${ui(L`Constitution`)}</a></p></div>`;
   }
   /* contenu de #app pour une adresse ; les données ont été chargées par prepare() */
@@ -385,7 +385,7 @@ var CX = (function () {
     const r = S.r;
     if (r.v === 'reader') {
       const want = hashFor(r.art || r.title);
-      if (location.hash !== want) history.replaceState(null, '', want);
+      if (ADDR.hash() !== want) ADDR.replace(want);
     }
     S.lang = LANG; S.shown = r.v === 'reader' ? optNow() : null;
     applyScripts(cx);
@@ -449,7 +449,7 @@ var CX = (function () {
       setProgress(i);
       docTitle(isArt ? `${sc(lab('art', artNum(id), LANG))} · ${nameEl ? nameEl.textContent : ''}` : `${sc(lab('title', tt.num, LANG))} · ${sc(tt.name[li(LANG)])}`);
       const h = hashFor(id);
-      if (location.hash !== h) history.replaceState(null, '', h);
+      if (ADDR.hash() !== h) ADDR.replace(h);
       if (isArt) savePos(LANG, id);
     };
     S.track = () => { cur = null; track(); };
@@ -493,7 +493,7 @@ var CX = (function () {
       const d = e.key === 'j' ? 1 : e.key === 'k' ? -1 : 0; if (!d) return;
       const onArt = cur && cur.startsWith('art-');
       const i = order.indexOf(onArt ? cur : 'art-' + tt.a[0]) + (onArt ? d : (d > 0 ? 0 : -1));
-      if (order[i]) { e.preventDefault(); location.hash = hashFor(order[i]); }
+      if (order[i]) { e.preventDefault(); ADDR.go(hashFor(order[i])); }
     }, sig);
     // instruments : chargés à l'approche de leur article (marges.js)
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountIns(e.target); } }), { rootMargin: '700px 0px' });
@@ -512,11 +512,11 @@ var CX = (function () {
       const on = b.dataset.c === id; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1;
       if (on && focus) b.focus({ preventScroll: true });
     });
-    if (S.r && S.r.v === 'reader') { const h = hashFor(S.here || S.r.art || S.r.title); if (location.hash !== h) history.replaceState(null, '', h); }
+    if (S.r && S.r.v === 'reader') { const h = hashFor(S.here || S.r.art || S.r.title); if (ADDR.hash() !== h) ADDR.replace(h); }
   }
   /* nouveau rendu en place (textes, langue, largeur) : l'unité tenue sous la barre reste à sa hauteur */
   async function remount(anchor, extra = {}) {
-    const h = location.hash;
+    const h = ADDR.hash();
     await prepare(S.r && S.r.v === 'reader' ? hashFor(S.r.art || S.here || S.r.title) : h);
     const app = $('app'); if (!app || !$('cx')) return;
     app.innerHTML = html(S.r && S.r.v === 'reader' ? hashFor(S.here && S.here.startsWith('art-') ? S.here : S.r.art || S.r.title) : h);
