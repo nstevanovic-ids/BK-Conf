@@ -346,6 +346,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
   `scripts/gen_devise.py` ; « д » à la bulgare dans cette devise, dans toutes les langues ; jamais la devise en
   latin seul sur l'accueil ; nombres en chiffres (52, 7), « One home » en lettres
 - Logos X et Instagram : symboles `#i-x` et `#i-instagram` du pied de page (Simple Icons, CC0), sans cadre
+- Hébergement Cloudflare (ADR 2026-12-24-hebergement-cloudflare.md) : `hebergement/` (Workers, fichiers statiques de
+  `_site/`, Worker réservé aux `.mp4`), `cloudflare.yml` inactif sans `PORTAIL_CLOUDFLARE` ; `--hote cloudflare` écrit
+  `_site/_headers` et fixe l'hébergeur des mentions légales (`HOST`) ; tout domaine externe nouveau s'ajoute à la CSP
+  (`headers_file()`) ; le domaine reste chez GitHub Pages jusqu'à la bascule (hebergement/README.md)
 - `scripts/build_portail.py` = assemble `_site/`, le site publié sur Pages (build lié) : gabarit tel
   quel, JSON de la liste blanche `DATA_FILES` (jamais les GeoJSON sources ; le build échoue si la
   liste et les `fetch()` du gabarit divergent), polices, `vendor/`, images, films ; plus le fichier

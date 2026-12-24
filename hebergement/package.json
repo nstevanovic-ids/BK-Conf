@@ -1,0 +1,15 @@
+{
+  "name": "bk-portail",
+  "private": true,
+  "description": "Hébergement du portail sur Cloudflare Workers (fichiers statiques de _site/)",
+  "type": "module",
+  "scripts": {
+    "build": "python3 ../scripts/build_portail.py --hote cloudflare",
+    "dev": "wrangler dev --local --port 8790",
+    "deploy": "wrangler deploy",
+    "test": "node test/http.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.0"
+  }
+}

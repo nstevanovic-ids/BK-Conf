@@ -1,0 +1,18 @@
+# Portail (site statique) sur Cloudflare Workers : fichiers de _site/, plus un petit Worker pour les
+# films. Mise en service : hebergement/README.md · ADR 2026-12-24-hebergement-cloudflare.md
+name = "balkan-confederation"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+# Adresse d'essai *.workers.dev. À passer à false une fois le domaine basculé.
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "../_site"
+binding = "ASSETS"
+not_found_handling = "404-page"
+# Seuls les films passent par le Worker ; tout le reste est servi directement, sans quota.
+run_worker_first = ["/videos/*.mp4"]
+
+# Domaine : à activer seulement à la bascule, quand la zone est chez Cloudflare (README, étape 4).
+# routes = [{ pattern = "balkanconfederation.com", custom_domain = true }]

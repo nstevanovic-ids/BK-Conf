@@ -5450,6 +5450,11 @@
    "zap": "← Nazaj na obrazec",
    "ist": "← Obratno kãm formuļara",
    "sre": "← Nazad na obrazac"
+  },
+  "This portal sets no cookies and measures no audience. Your choices of language, script and theme stay in your browser. The host, Cloudflare, records the IP address of visitors for security.": {
+   "zap": "Ta portal ne uporabļa piškotkov in ne meri obiska. Izbira jezika, pisave in teme ostane v vašem brskalniku. Ponudnik gostovaña Cloudflare zaradi varnosti beleži IP naslove obiskovalcev.",
+   "sre": "Ovaj portal ne koristi kolačiće i ne měri posěćenost. Izbor jezika, pisma i teme ostaje na vašem uređaju. Hosting-provajder Cloudflare iz sigurnosnih razloga biļeži IP adrese s kojih se portal posěćuje.",
+   "ist": "Tozi portal ne izpolzva biskvitki i ne izmerva poseštaemostta. Izborãt na ezik, pismenost i tema ostava vãv vašija brauzãr. Dostavčikãt na hosting Cloudflare zapisva IP adresite na posetitelite ot sãobraženija za sigurnost."
   }
  }
 }
