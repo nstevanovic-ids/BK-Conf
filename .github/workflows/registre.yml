@@ -1,6 +1,7 @@
 name: Deploy confederal register (Cloudflare Worker)
 
 # Déploie registre/ (API du parcours citoyen) : migrations D1 puis Worker.
+# Les actions sont figées sur l'empreinte d'une version : elles reçoivent les secrets du registre.
 # Inactif tant que la variable de dépôt REGISTRE_ENABLED ne vaut pas "true"
 # (Settings > Secrets and variables > Actions). Mise en service : registre/README.md.
 
@@ -15,6 +16,9 @@ on:
       - "portail/data/peuples.json"
       - ".github/workflows/registre.yml"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: registre
@@ -31,10 +35,10 @@ jobs:
         working-directory: registre
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
           cache: npm
@@ -55,7 +59,7 @@ jobs:
           echo "DEPLOY_ARGS=$ARGS" >> "$GITHUB_ENV"
 
       - name: Apply migrations and deploy
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@9681c2997648301493e78cacbfb790a9f19c833f # v3.9.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

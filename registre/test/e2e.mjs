@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { startGoogleMock } from './google-mock.mjs';
+import { mailConfirm, mailHandover } from '../src/mail.js';
 const API = process.env.API || 'http://127.0.0.1:8787';
 const PUB = readFileSync(new URL('./keys/test-sa.pub.pem', import.meta.url), 'utf8');
 const google = await startGoogleMock(PUB);
@@ -18,8 +19,10 @@ async function call(method, path, body, headers = {}) {
   const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
   return { s: r.status, j, h: r.headers };
 }
+const sql = q => execSync('npx wrangler d1 execute bk-registre --local --command "' + q.replace(/\s+/g, ' ') + '"', { stdio: 'ignore' });
+const nightly = async () => { const x = await fetch(API + '/cdn-cgi/handler/scheduled?cron=17+3+*+*+*'); await sleep(900); if (!x.ok) throw new Error('scheduled ' + x.status); };
 const base = {
-  surname: 'Stevanović', given: 'Nikola', sex: 'M', dob: '1990-03-12', basis: 'ancestry',
+  surname: 'Petrović', given: 'Marko', sex: 'M', dob: '1990-03-12', basis: 'ancestry',
   origin: { n: 'Kragujevac', iso: 'SRB' }, res: 'abroad', people: 'srb', showNat: true, std: 'central',
   consent: { accession: true, data: true, register: true }, turnstile: 'dev',
 };
@@ -37,20 +40,34 @@ ok(r.s === 422 && r.j.field === 'res', 'residence basis requires living inside')
 r = await fetch(API + '/v1/registrations', { method: 'POST', body: '{}', headers: { 'Content-Type': 'text/plain' } });
 ok(r.status === 415, 'wrong content type (415)');
 
+for (const given of ['Claim your prize at evil.com now', 'www.evil.com', 't.co', '<b>Ana</b>']) {
+  r = await call('POST', '/v1/registrations', { ...base, email: 'victim@example.org', given });
+  ok(r.s === 422 && r.j.field === 'given', `name refused: ${given}`);
+}
+for (const given of ['J. R.', 'J.R.', 'Jean-P.', "D'Arc", 'Ana Marija']) {
+  r = await call('POST', '/v1/registrations', { ...base, email: `n${given.length}${given.charCodeAt(1)}@example.org`, given });
+  ok(r.s === 202, `name accepted: ${given}`);
+}
+{
+  const c = mailConfirm({ to: 'x@example.org', given: 'PIEGE', surname: 'PIEGE', stateName: 'Šumadija', stateCode: 'SU-36', link: 'https://x/#/confirm/t' });
+  const h = mailHandover({ to: 'x@example.org', given: 'PIEGE', surname: 'PIEGE', num: 'BK-SU-000001', link: 'https://x/#/confirm/t' });
+  ok(!JSON.stringify([c, h]).includes('PIEGE') && !c.name && !h.name, 'mail to an unconfirmed address carries no typed name');
+}
+
 r = await call('POST', '/v1/registrations', { ...base, email: 'v3@example.org', basis: 'own', res: 'in', origin: { n: 'Trebinje', iso: 'BIH' } });
 ok(r.s === 202 && r.j.devToken, 'official municipality name accepted (alias of Trebiñe)');
 r = await call('POST', '/v1/confirm', { token: r.j.devToken });
 ok(r.s === 200 && r.j.card.origin.n === 'Trebiñe' && r.j.card.origin.c === 'HI-12', 'municipality stored in its v3 form');
 await call('DELETE', '/v1/card', undefined, { Authorization: 'Bearer ' + r.j.accessToken });
-r = await call('POST', '/v1/registrations', { ...base, email: 'Nikola@Example.org' });
-ok(r.s === 202 && r.j.status === 'pending' && r.j.devToken && r.j.emailHint === 'n•••@example.org', 'registration accepted (202, pending)');
+r = await call('POST', '/v1/registrations', { ...base, email: 'Marko@Example.org' });
+ok(r.s === 202 && r.j.status === 'pending' && r.j.devToken && r.j.emailHint === 'm•••@example.org', 'registration accepted (202, pending)');
 const t1 = r.j.devToken;
-r = await call('POST', '/v1/registrations', { ...base, email: 'nikola@example.org', given: 'Nikola Petar' });
+r = await call('POST', '/v1/registrations', { ...base, email: 'marko@example.org', given: 'Marko Petar' });
 ok(r.s === 202 && r.j.devToken && r.j.devToken !== t1, 'pending re-registration issues a new link');
 const t2 = r.j.devToken;
 r = await call('POST', '/v1/confirm', { token: t1 }); ok(r.s === 404, 'superseded link invalid');
 r = await call('POST', '/v1/confirm', { token: t2 });
-ok(r.s === 200 && r.j.card.num === 'BK-SU-000001' && r.j.card.given === 'Nikola Petar' && r.j.accessToken, 'confirmation issues BK-SU-000001');
+ok(r.s === 200 && r.j.card.num === 'BK-SU-000001' && r.j.card.given === 'Marko Petar' && r.j.accessToken, 'confirmation issues BK-SU-000001');
 const acc = r.j.accessToken;
 ok(r.j.card.expiry.slice(0, 4) - r.j.card.issued.slice(0, 4) === 10, 'validity 10 years');
 r = await call('POST', '/v1/confirm', { token: t2 }); ok(r.s === 409, 'second confirmation refused (409)');
@@ -69,13 +86,22 @@ const jw = jwtPayload(r.j.url), oid = jw.p.payload.genericObjects[0].id;
 ok(jw.ok && jw.p.aud === 'google' && jw.p.typ === 'savetowallet' && oid.startsWith('3388000000012345678.') && Object.keys(jw.p.payload.genericObjects[0]).length === 1,
   'Google Wallet: JWT signed by the service account, object referenced by id only');
 const ob = google.state.objects[oid];
-ok(ob && google.state.classes['3388000000012345678.bk_citizen_card'] && ob.header.defaultValue.value === 'STEVANOVIĆ Nikola Petar'
+ok(ob && google.state.classes['3388000000012345678.bk_citizen_card'] && ob.header.defaultValue.value === 'PETROVIĆ Marko Petar'
    && ob.barcode.value.endsWith('#/verify/BK-SU-000001.1'), 'Google Wallet: class and pass created with the verification QR');
 ok(!JSON.stringify(ob).includes('1990-03-12') && !/Srbin|srb/.test(JSON.stringify(ob)), 'Google Wallet: no date of birth or nation on the pass');
 r = await call('GET', '/v1/card', undefined, { Authorization: 'Bearer ' + 'x'.repeat(43) }); ok(r.s === 401, 'wrong access link refused');
 
-r = await call('POST', '/v1/registrations', { ...base, email: 'nikola@example.org' });
+r = await call('POST', '/v1/registrations', { ...base, email: 'marko@example.org' });
 ok(r.s === 202 && r.j.status === 'pending' && r.j.devAccess && !r.j.devToken, 'existing citizen: same answer, access link mailed');
+const newer = r.j.devAccess;
+r = await call('GET', '/v1/card', undefined, auth); ok(r.s === 200, 'a requested link that is not opened cancels nothing');
+r = await call('GET', '/v1/card', undefined, { Authorization: 'Bearer ' + newer }); ok(r.s === 200, 'new link opens the card');
+r = await call('GET', '/v1/card', undefined, auth); ok(r.s === 401, 'opening the new link cancels the older one');
+auth.Authorization = 'Bearer ' + newer;
+{
+  const o = JSON.parse(execSync(`npx wrangler d1 execute bk-registre --local --json --command "SELECT expires_at, created_at FROM tokens WHERE kind='access' AND used_at IS NOT NULL"`, { stdio: ['ignore', 'pipe', 'ignore'] }))[0].results[0];
+  ok(Math.round((new Date(o.expires_at) - new Date(o.created_at)) / 864e5) === 90, 'access link valid for 90 days');
+}
 
 // Art. 102 : première inscription probatoire, rectification unique, verrou, retrait, retour.
 r = await call('GET', '/v1/card', undefined, auth);
@@ -108,7 +134,7 @@ r = await call('POST', '/v1/card/mail', { front: PNG, back: PNG }, auth); ok(r.s
 r = await call('POST', '/v1/card/mail', { front: 'PHN2Zz4=' }, auth); ok(r.s === 422, 'non-image attachment refused');
 
 // Mineurs (art. 38 a) : déclaration par un parent, carte de cinq ans, sans registre, passation à 18 ans.
-const kid = { surname: 'Stevanović', given: 'Mila', sex: 'F', dob: '2015-06-01', std: 'central', consent: { declaration: true } };
+const kid = { surname: 'Petrović', given: 'Mila', sex: 'F', dob: '2015-06-01', std: 'central', consent: { declaration: true } };
 r = await call('POST', '/v1/card/minors', { ...kid, dob: '2000-01-01' }, auth); ok(r.s === 422 && r.j.field === 'dob', 'minor: an adult cannot be declared');
 r = await call('POST', '/v1/card/minors', { ...kid, consent: {} }, auth); ok(r.s === 422 && r.j.field === 'consent_declaration', 'minor: declaration required');
 r = await call('POST', '/v1/card/minors', kid);  ok(r.s === 401, 'minor: parent access link required');
@@ -130,7 +156,7 @@ ok(r.s === 200 && r.j.handover && r.j.accessToken && r.j.card.num === mi.num && 
 const accMila = r.j.accessToken;
 r = await call('GET', '/v1/card', undefined, auth); ok(r.j.card.minors.length === 0, 'parent no longer holds the card');
 r = await call('PATCH', '/v1/card/minors/' + mi.num, kid, auth); ok(r.s === 404, 'parent cannot amend it any more');
-r = await call('PATCH', '/v1/card', { ...base, surname: 'Stevanović', given: 'Mila Ana', sex: 'F', dob: '2000-01-01', people: 'srb', basis: 'ancestry',
+r = await call('PATCH', '/v1/card', { ...base, surname: 'Petrović', given: 'Mila Ana', sex: 'F', dob: '2000-01-01', people: 'srb', basis: 'ancestry',
   origin: { n: 'Dubrovnik', iso: 'HRV' }, res: 'in' }, { Authorization: 'Bearer ' + accMila });
 ok(r.s === 200 && r.j.card.people === 'srb' && r.j.card.reg.prob, 'young adult enrols in a register (first, probationary)');
 r = await call('POST', '/v1/card/minors', { ...kid, given: 'Luka', sex: 'M' }, auth);
@@ -145,15 +171,17 @@ r = await call('POST', '/v1/confirm', { token: t3 }); ok(r.s === 200 && r.j.card
 const acc2 = r.j.accessToken;
 
 r = await call('GET', '/v1/stats');
-ok(r.s === 200 && r.j.total === 3 && r.j.minors === 0 && r.j.states['DR-10'] === 3 && r.j.peoples.hrv === 1 && r.j.peoples.srb === 1 && r.j.peoples.cng === 0 && r.j.peoples.none === 1 && r.j.statesRepresented === 1, 'stats: 3 citizens, DR-10, hrv 1, srb 1, withdrawn counted as none');
-ok(Array.isArray(r.j.daily) && r.j.daily.length >= 1 && r.j.last30 === 3, 'stats: daily series and last 30 days');
+ok(r.s === 200 && r.j.total === 3 && r.j.minors === 0 && r.j.states['DR-10'] === 3 && r.j.statesRepresented === 1 && r.j.last30 === 3, 'stats: 3 citizens, DR-10');
+ok(r.j.peoples === null && !/hrv|srb/.test(JSON.stringify(r.j)), 'stats: no figure by national register below 100 citizens');
+ok(Array.isArray(r.j.daily) && r.j.daily.length === 0, 'stats: the current day is not in the daily series');
 
 r = await call('POST', '/v1/access', { email: 'ana@example.org', turnstile: 'dev' }); ok(r.s === 202 && r.j.devAccess, 'access link for a citizen');
 r = await call('POST', '/v1/access', { email: 'nobody@example.org', turnstile: 'dev' }); ok(r.s === 202 && r.j.status === 'sent' && !r.j.devAccess, 'unknown address: same answer, nothing sent');
 
 r = await call('POST', '/v1/card/minors', { ...kid, surname: 'Horvat', given: 'Iva' }, { Authorization: 'Bearer ' + acc2 });
 const anaKid = r.j.card.minors[0].num;
-r = await call('GET', '/v1/stats'); ok(r.j.minors === 1 && r.j.total === 4 && r.j.peoples.none === 1, 'stats: minors counted apart, not as \"no register\"');
+r = await call('GET', '/v1/stats'); ok(r.j.minors === 0 && r.j.total === 3, 'stats: frozen until the next nightly run');
+await nightly(); r = await call('GET', '/v1/stats'); ok(r.j.minors === 1 && r.j.total === 4, 'stats: nightly run, minors counted apart');
 r = await call('POST', '/v1/card/wallet/google', {}, { Authorization: 'Bearer ' + acc2 });
 const oid2 = jwtPayload(r.j.url).p.payload.genericObjects[0].id;
 r = await call('DELETE', '/v1/card', undefined, { Authorization: 'Bearer ' + acc2 }); ok(r.s === 204, 'deletion (204)');
@@ -163,7 +191,25 @@ ok(ob2.state === 'INACTIVE' && ob2.header.defaultValue.value === 'Card cancelled
 r = await call('GET', '/v1/verify/BK-DR-000004'); ok(r.j.status === 'revoked', 'verify: deleted citizen\'s number is revoked');
 r = await call('GET', '/v1/card', undefined, { Authorization: 'Bearer ' + acc2 }); ok(r.s === 401, 'deleted citizen: access link dead');
 r = await call('GET', '/v1/verify/' + anaKid); ok(r.j.status === 'revoked', 'children\'s cards are cancelled with the parent\'s');
-r = await call('GET', '/v1/stats'); ok(r.j.total === 2 && r.j.minors === 0 && r.j.peoples.hrv === 0, 'stats follow deletion');
+await nightly(); r = await call('GET', '/v1/stats'); ok(r.j.total === 2 && r.j.minors === 0, 'stats follow deletion at the next nightly run');
+
+// Répartition par registre : seuil de cent, dizaine inférieure, renouvellement différé.
+const fill = (tag, n, people) => sql(`WITH RECURSIVE k(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM k WHERE i<${n})
+  INSERT INTO citizens(id,email,surname,given,sex,dob,origin_name,origin_iso,state,basis,std,verified_at,num,created_at,updated_at)
+  SELECT '${tag}'||i,'${tag}'||i||'@example.org','X','Y','F','1990-01-01','Dubrovnik','HRV','DR-10','own','central',strftime('%Y-%m-%dT%H:%M:%fZ','now'),'${tag}'||i,'2026-01-01','2026-01-01' FROM k;`
+  + (people ? `INSERT INTO national_register(citizen_id,people,consent_at,since,eff,last_hash) SELECT id,'${people}','2026-01-01','2026-01-01','2027-01-01','x' FROM citizens WHERE id LIKE '${tag}%';` : ''));
+fill('ta', 47, 'hrv'); fill('tb', 9, 'bul'); fill('tc', 60, null);
+await nightly(); r = await call('GET', '/v1/stats');
+ok(r.j.total === 118 && r.j.peoples.hrv === 40 && r.j.peoples.bul === null && r.j.peoples.srb === null && r.j.peoples.none === 60, 'stats: by register from 100 citizens, rounded down, null below ten');
+fill('td', 25, 'hrv');
+await nightly(); r = await call('GET', '/v1/stats');
+ok(r.j.total === 143 && r.j.peoples.hrv === 40, 'stats: by register unchanged before thirty days');
+sql(`UPDATE stats_snapshot SET peoples_at='2026-01-01T00:00:00.000Z'; UPDATE citizens SET verified_at='2025-12-01T00:00:00.000Z' WHERE id LIKE 't%'`);
+await nightly(); r = await call('GET', '/v1/stats');
+ok(r.j.peoples.hrv === 40, 'stats: by register unchanged with fewer than twenty new citizens');
+sql(`UPDATE citizens SET verified_at='2026-02-01T00:00:00.000Z' WHERE id LIKE 'td%'`);
+await nightly(); r = await call('GET', '/v1/stats');
+ok(r.j.peoples.hrv === 70, 'stats: by register renewed after thirty days and twenty new citizens');
 
 r = await call('GET', '/v1/health', undefined, { Origin: 'https://evil.example' }); ok(r.s === 403, 'foreign origin refused');
 r = await call('GET', '/v1/health', undefined, { Origin: 'http://localhost:8000' }); ok(r.h.get('access-control-allow-origin') === 'http://localhost:8000', 'allowed origin gets CORS header');

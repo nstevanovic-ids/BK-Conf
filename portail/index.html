@@ -3287,11 +3287,11 @@ async function statsLoad(){
   return STATS_LIVE;
 }
 // fmtN (en-GB thousands) is defined with the state figures below.
-function vizBars(rows,max){
-  return rows.map(([lab,v,sub])=>`<div class="vbar" tabindex="0" data-tip="${esc(lab)}: ${fmtN(v)}">
+function vizBars(rows,max,f=fmtN){
+  return rows.map(([lab,v,sub])=>`<div class="vbar" tabindex="0" data-tip="${esc(lab)}: ${esc(f(v))}">
     <span class="vl">${esc(lab)}${sub?` <small>${esc(sub)}</small>`:''}</span>
     <span class="vt"><i style="width:${max?(100*v/max).toFixed(2):0}%"></i></span>
-    <span class="vv">${fmtN(v)}</span></div>`).join('');
+    <span class="vv">${esc(f(v))}</span></div>`).join('');
 }
 function vizDaily(daily){
   const days=[],m=new Map(daily);
@@ -3323,9 +3323,11 @@ function vizTip(root){
 async function dashMount(){
   const box=document.getElementById('dashLive');if(!box)return;
   const S=await statsLoad();
-  if(!S){box.innerHTML=`<div class="notice">${apiOn()?L`The confederal register cannot be reached at the moment.`:L`The dashboard activates when the confederal register opens. Figures will be published per state and per people, updated every minute.`}</div>`;return;}
-  const peo=Object.entries(PEUPLES).map(([k,p])=>[L(p.en),S.peoples[k]||0,LANG==='en'?p.name:'']);
-  peo.push([L`No register`,S.peoples.none||0,'']);
+  if(!S){box.innerHTML=`<div class="notice">${apiOn()?L`The confederal register cannot be reached at the moment.`:L`The dashboard activates when the confederal register opens. Figures will be published per state and per people, updated once a day.`}</div>`;return;}
+  /* By register: null as a whole below the publication threshold, null per line below ten (rounded down). */
+  const P=S.peoples,peo=P?Object.entries(PEUPLES).map(([k,p])=>[L(p.en),P[k]||0,LANG==='en'?p.name:'']):[];
+  if(P)peo.push([L`No register`,P.none||0,'']);
+  const pv=v=>v?fmtN(v)+'+':'< 10';
   const st=Object.entries(S.states).map(([c,n])=>{const s=byCode(c);return[s?s.n:c,n,c];}).sort((a,b)=>b[1]-a[1]);
   const pmax=Math.max(0,...peo.map(r=>r[1])),smax=Math.max(0,...st.map(r=>r[1]));
   box.innerHTML=`<div class="kpis k4">
@@ -3337,21 +3339,22 @@ async function dashMount(){
     <section class="section"><div class="h2row"><h2 data-i18n="h_daily">Confirmed registrations, last 90 days</h2></div>
       <div class="panel vpanel">${vizDaily(S.daily||[])}</div></section>
     <section class="section"><div class="split2">
-      <div><div class="h2row"><h2 data-i18n="h_by_register">By national register</h2></div><div class="panel">${vizBars(peo,pmax)}</div>
-        <p class="note" style="margin-top:8px">${L`Enrolment is voluntary (Art. 102); citizens without a register vote for the Kongres only.`}</p></div>
+      <div><div class="h2row"><h2 data-i18n="h_by_register">By national register</h2></div>${P?`<div class="panel">${vizBars(peo,pmax,pv)}</div>`:''}
+        <p class="note" style="margin-top:8px">${L`Enrolment is voluntary (Art. 102); citizens without a register vote for the Kongres only.`}</p>
+        <p class="note" style="margin-top:8px">${L`Figures by national register appear from one hundred adult citizens, rounded down to the nearest ten and renewed at most once a month, so that no one's enrolment can be deduced.`}</p></div>
       <div><div class="h2row"><h2 data-i18n="h_by_state">By state of attachment</h2></div><div class="panel">${st.length?vizBars(st.map(r=>[r[0],r[1],r[2]]),smax):`<p class="note">${L`No registration yet.`}</p>`}</div></div>
     </div>
     <details class="vtable"><summary>${L`Show the figures as a table`}</summary>
       <table class="dtable"><tr><td>${L`Total`}</td><td>${fmtN(S.total)}</td></tr>
       ${st.map(r=>`<tr><td>${esc(r[0])} (${esc(r[2])})</td><td>${fmtN(r[1])}</td></tr>`).join('')}
-      ${peo.map(r=>`<tr><td>${esc(r[0])}</td><td>${fmtN(r[1])}</td></tr>`).join('')}</table></details>
+      ${peo.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(pv(r[1]))}</td></tr>`).join('')}</table></details>
     <p class="note" style="margin-top:14px">${L`Confirmed registrations only. Updated ${esc(new Date(S.updated).toLocaleString('en-GB'))}.`}</p></section>`;
   vizTip(box);
 }
 async function homeCount(){
   const el=document.querySelector('#app .membercount');if(!el)return;
   const S=await statsLoad();if(!S)return;
-  const n=document.querySelector('#app .membernote');if(n)n.textContent=L`Registered citizens · updated every minute`;
+  const n=document.querySelector('#app .membernote');if(n)n.textContent=L`Registered citizens · updated once a day`;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fmtN(S.total);return;}
   const t0=performance.now(),tot=S.total;
   const step=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=fmtN(Math.round(tot*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step);};
@@ -3488,6 +3491,7 @@ function citNumber(k,seed){
   for(const ch of seed){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0;}
   return 'BK-'+k+'-'+String(h%999999+1).padStart(6,'0');
 }
+const nameOK=s=>!!s&&!/\.(?=[\p{L}\p{M}]{2})/u.test(s);   // no web address in a name (same rule as registre/)
 const cleanName=s=>cyr2lat(String(s||'').replace(/\s+/g,' ').trim());
 
 /* --- municipality of origin index (portail/data/opstine.json) --- */
@@ -3787,8 +3791,8 @@ function regDefaultStd(){
 function regErrors(i){
   const e={},R=REG;
   if(i===0){
-    if(!cleanName(R.surname))e.surname=L`Enter your surname.`;
-    if(!cleanName(R.given))e.given=L`Enter your given name or names.`;
+    if(!nameOK(cleanName(R.surname)))e.surname=L`Enter your surname.`;
+    if(!nameOK(cleanName(R.given)))e.given=L`Enter your given name or names.`;
     if(!remoteCit()){const em=String(R.email||'').trim();
       if(apiOn()&&!em)e.email=L`Enter your e-mail address: your card is sent there.`;
       else if(em&&!EMAIL_RE.test(em))e.email=L`Enter a valid e-mail address.`;}
@@ -4400,8 +4404,8 @@ function minOpt(field,val,title,sub){
 }
 function minErrors(){
   const e={},M=MIN,t=isoToday();
-  if(!cleanName(M.surname))e.surname=N('Enter the surname.');
-  if(!cleanName(M.given))e.given=N('Enter the given name or names.');
+  if(!nameOK(cleanName(M.surname)))e.surname=N('Enter the surname.');
+  if(!nameOK(cleanName(M.given)))e.given=N('Enter the given name or names.');
   if(!M.sex)e.sex=N('Choose the sex shown on the card.');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(M.dob||'')||M.dob>t)e.dob=N('Enter a valid date of birth.');
   else if(ageOn(M.dob,t)>=18)e.dob=N('From the age of 18, a citizen registers himself.');

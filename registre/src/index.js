@@ -8,6 +8,9 @@
 //   libre, effet différé d'un an (miroir de citReg / regRule du portail) ;
 // - jetons aléatoires de 256 bits, seule leur empreinte SHA-256 poivrée est stockée ;
 // - jetons transmis dans le fragment d'URL (#/…), jamais vus par l'hébergeur du portail ;
+// - liens d'accès de 90 jours ; ouvrir un nouveau lien annule les précédents ;
+// - aucun texte saisi dans un e-mail envoyé à une adresse non confirmée ;
+// - statistiques relevées une fois par nuit, registres nationaux arrondis (art. 9 RGPD) ;
 // - réponses identiques que l'adresse soit inscrite ou non (pas d'énumération) ;
 // - Turnstile + quotas par IP et par adresse ; échec fermé si un secret manque en production.
 
@@ -25,7 +28,7 @@ const STATE = new Map(ETATS.map(s => [s.c, s]));
 const PEOPLE = Object.keys(PEUPLES);
 const DAY = 86400000;
 const CONFIRM_TTL = 2 * DAY;
-const ACCESS_TTL = 400 * DAY;
+const ACCESS_TTL = 90 * DAY;
 const PENDING_TTL = 7 * DAY;
 const REG_LOCK = 15, REG_PROB = 3;      // art. 102 : verrou, période probatoire (années)
 const MINOR_YEARS = 5, MAX_MINORS = 12;  // carte d'un mineur : validité ; mineurs par parent
@@ -143,7 +146,7 @@ async function send(env, m) {
     headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
       sender: { email: env.MAIL_FROM, name: env.MAIL_FROM_NAME || 'Konfederalni registar državļana' },
-      to: [{ email: m.to, name: m.name }],
+      to: [{ email: m.to, ...(m.name ? { name: m.name } : {}) }],
       subject: m.subject, htmlContent: m.html, textContent: m.text,
       ...(m.attachments.length ? { attachment: m.attachments } : {}),
       tags: ['registre'],
@@ -158,9 +161,12 @@ async function send(env, m) {
 /* ---------- validation (miroir de regErrors côté portail) ---------- */
 const NAME_RE = /^[\p{L}\p{M}](?:[\p{L}\p{M}'’ .-]*[\p{L}\p{M}.])?$/u;
 const EMAIL_RE = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
+// Un point suivi d'un mot (« exemple.com ») ferait un lien dans l'e-mail ; « J. R. », « J.R. » et
+// « J.-P. » restent admis.
+const LINK_RE = /\.(?=[\p{L}\p{M}]{2})/u;
 function vName(v, f) {
   const s = String(v ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
-  if (!s || s.length > 60 || !NAME_RE.test(s)) bad(f, f === 'surname' ? 'Enter a valid surname.' : 'Enter valid given names.');
+  if (!s || s.length > 60 || !NAME_RE.test(s) || LINK_RE.test(s)) bad(f, f === 'surname' ? 'Enter a valid surname.' : 'Enter valid given names.');
   return s;
 }
 function validate(b, { email }) {
@@ -276,7 +282,7 @@ async function minorOf(env, parent, num) {
   if (!m) throw new HttpError(404, 'not_found', 'No such card among your children.');
   return m;
 }
-async function addMinor(req, env, parent, url) {
+async function addMinor(req, env, parent) {
   if (parent.guardian_id) throw new HttpError(403, 'forbidden', 'A minor cannot declare a child.');
   const b = await readJson(req, 8192);
   await limit(env, 'minor:' + parent.id, 10, DAY);
@@ -290,10 +296,9 @@ async function addMinor(req, env, parent, url) {
     VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,'filiation',?10,?11,0,?12,?13,1,?14,?15,?12,?12)`)
     .bind(crypto.randomUUID(), parent.id, d.surname, d.given, d.sex, d.dob, parent.origin_name, parent.origin_iso,
       parent.state, parent.abroad, d.std, t, num, issued, addYears(issued, MINOR_YEARS)).run();
-  await dropStatsCache(url);
   return json({ card: await cardOf(env, await citizen(env, parent.id)) }, 201);
 }
-async function amendMinor(req, env, parent, num, url) {
+async function amendMinor(req, env, parent, num) {
   const m = await minorOf(env, parent, num);
   const b = await readJson(req, 8192);
   await limit(env, 'minor:' + parent.id, 10, DAY);
@@ -305,16 +310,14 @@ async function amendMinor(req, env, parent, num, url) {
       abroad=?10, num=?11, card=?12, issued=?13, expiry=?14, updated_at=?15 WHERE id=?1`)
     .bind(m.id, d.surname, d.given, d.sex, d.dob, d.std, parent.origin_name, parent.origin_iso, parent.state, parent.abroad,
       nnum, moved ? 1 : m.card + 1, issued, addYears(issued, MINOR_YEARS), t).run();
-  await dropStatsCache(url);
   return json({ card: await cardOf(env, await citizen(env, parent.id)) });
 }
-async function deleteMinor(env, parent, num, url) {
+async function deleteMinor(env, parent, num) {
   const m = await minorOf(env, parent, num);
   await env.DB.batch([
     env.DB.prepare('DELETE FROM tokens WHERE citizen_id = ?1').bind(m.id),
     env.DB.prepare('DELETE FROM citizens WHERE id = ?1').bind(m.id),
   ]);
-  await dropStatsCache(url);
   return json({ card: await cardOf(env, await citizen(env, parent.id)) });
 }
 // Passation à 18 ans : le parent indique l'adresse du jeune majeur, qui la confirme.
@@ -334,7 +337,7 @@ async function handover(req, env, parent, num, ip) {
       env.DB.prepare(`DELETE FROM tokens WHERE citizen_id = ?1 AND kind = 'handover'`).bind(m.id),
     ]);
     const tok = await newToken(env, m.id, 'handover', CONFIRM_TTL);
-    await send(env, mailHandover({ to: email, given: m.given, surname: m.surname, num: m.num, link: portal(env) + '#/confirm/' + tok }));
+    await send(env, mailHandover({ to: email, num: m.num, link: portal(env) + '#/confirm/' + tok }));
     if (devLeak(env)) out.devToken = tok;
   }
   return json(out, 202);
@@ -342,11 +345,18 @@ async function handover(req, env, parent, num, ip) {
 async function auth(req, env) {
   const m = /^Bearer\s+([A-Za-z0-9_-]{43})$/.exec(req.headers.get('Authorization') || '');
   if (!m) throw new HttpError(401, 'unauthorized', 'Missing or invalid access link');
-  const row = await env.DB.prepare(`SELECT t.citizen_id, t.expires_at FROM tokens t WHERE t.hash = ?1 AND t.kind = 'access'`)
+  const row = await env.DB.prepare(`SELECT t.hash, t.citizen_id, t.created_at, t.expires_at, t.used_at FROM tokens t WHERE t.hash = ?1 AND t.kind = 'access'`)
     .bind(await tokenHash(env, m[1])).first();
   if (!row || row.expires_at < nowIso()) throw new HttpError(401, 'unauthorized', 'This access link is invalid or has expired. Request a new one.');
   const c = await citizen(env, row.citizen_id);
   if (!c || !c.verified_at) throw new HttpError(401, 'unauthorized', 'This access link is invalid or has expired. Request a new one.');
+  // Première ouverture d'un lien : les liens plus anciens cessent de valoir. À l'ouverture, et non à
+  // la demande : sinon un tiers qui connaît l'adresse pourrait déconnecter le titulaire.
+  if (!row.used_at) await env.DB.batch([
+    env.DB.prepare('UPDATE tokens SET used_at = ?2 WHERE hash = ?1').bind(row.hash, nowIso()),
+    env.DB.prepare(`DELETE FROM tokens WHERE citizen_id = ?1 AND kind = 'access' AND hash <> ?2 AND created_at <= ?3`)
+      .bind(row.citizen_id, row.hash, row.created_at),
+  ]);
   return c;
 }
 async function nextNumber(env, letters) {
@@ -360,10 +370,6 @@ async function registerStmts(env, id, reg, t) {
       VALUES(?1,?2,?3,?4,?5,?6,?7)`).bind(id, reg.people, reg.people ? t : null, reg.since, reg.prob, reg.eff, await regHash(env, id, reg.p)));
   return s;
 }
-async function dropStatsCache(url) {
-  try { await caches.default.delete(new Request(new URL('/v1/stats', url).toString())); } catch (e) { /* workers.dev : sans cache */ }
-}
-
 /* ---------- points d'entrée ---------- */
 async function register(req, env, ip) {
   const b = await readJson(req, 16384);
@@ -395,12 +401,12 @@ async function register(req, env, ip) {
          VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?14)`).bind(id, d.email, ...cols, t)];
   await env.DB.batch([...stmts, ...await registerStmts(env, id, await regNext(env, null, d.people), t)]);
   const tok = await newToken(env, id, 'confirm', CONFIRM_TTL);
-  await send(env, mailConfirm({ to: d.email, given: d.given, surname: d.surname, stateName: s.n, stateCode: s.c, link: portal(env) + '#/confirm/' + tok }));
+  await send(env, mailConfirm({ to: d.email, stateName: s.n, stateCode: s.c, link: portal(env) + '#/confirm/' + tok }));
   if (devLeak(env)) out.devToken = tok;
   return json(out, 202);
 }
 
-async function confirm(req, env, ip, url) {
+async function confirm(req, env, ip) {
   const b = await readJson(req, 1024);
   await limit(env, 'confirm-ip:' + ip, 30, 3600e3);
   const tok = String(b.token || '');
@@ -430,7 +436,6 @@ async function confirm(req, env, ip, url) {
       env.DB.prepare(`INSERT INTO tokens(hash,citizen_id,kind,created_at,expires_at) VALUES(?1,?2,'access',?3,?4)`)
         .bind(await tokenHash(env, acc), c.id, t, later(ACCESS_TTL)),
     ]);
-    await dropStatsCache(url);
     return json({ accessToken: acc, handover: true, card: await cardOf(env, await citizen(env, c.id)) });
   }
   if (c.verified_at) throw new HttpError(409, 'already_confirmed', 'This registration is already confirmed.');
@@ -443,11 +448,10 @@ async function confirm(req, env, ip, url) {
     env.DB.prepare(`INSERT INTO tokens(hash,citizen_id,kind,created_at,expires_at) VALUES(?1,?2,'access',?3,?4)`)
       .bind(await tokenHash(env, access), c.id, t, later(ACCESS_TTL)),
   ]);
-  await dropStatsCache(url);
   return json({ accessToken: access, card: await cardOf(env, await citizen(env, c.id)) });
 }
 
-async function amend(req, env, c, url, ctx) {
+async function amend(req, env, c, ctx) {
   const b = await readJson(req, 16384);
   await limit(env, 'amend:' + c.id, 20, DAY);
   const d = validate(b, { email: false });
@@ -462,14 +466,13 @@ async function amend(req, env, c, url, ctx) {
         num, moved ? 1 : c.card + 1, issued, addYears(issued, 10), t),
     ...await registerStmts(env, c.id, reg, t),
   ]);
-  await dropStatsCache(url);
   const fresh = await citizen(env, c.id);
   if (c.wallet_google && walletConfigured(env))
     ctx.waitUntil(googleRefresh(env, fresh, STATE.get(fresh.state), verifyUrl(env, fresh)).catch(e => console.error('wallet refresh', e.message)));
   return json({ card: await cardOf(env, fresh) });
 }
 
-async function removeCitizen(env, c, url, ctx) {
+async function removeCitizen(env, c, ctx) {
   if (c.wallet_google && walletConfigured(env))
     ctx.waitUntil(googleRevoke(env, c).catch(e => console.error('wallet revoke', e.message)));
   await env.DB.batch([            // les cartes des mineurs déclarés partent avec celle du parent
@@ -478,7 +481,6 @@ async function removeCitizen(env, c, url, ctx) {
     env.DB.prepare('DELETE FROM citizens WHERE guardian_id = ?1').bind(c.id),
     env.DB.prepare('DELETE FROM citizens WHERE id = ?1').bind(c.id),
   ]);
-  await dropStatsCache(url);
   return json(null, 204);
 }
 
@@ -528,35 +530,57 @@ async function access(req, env, ip) {
   return json(out, 202);
 }
 
-async function stats(env, ctx, url) {
-  const key = new Request(new URL('/v1/stats', url).toString());
-  try { const hit = await caches.default.match(key); if (hit) return new Response(hit.body, hit); } catch (e) { /* sans cache */ }
-  const since = later(-30 * DAY);
-  const [tot, rec, abr, st, pe, days, mi] = await env.DB.batch([
+/* ---------- statistiques publiques ----------
+   Un relevé par nuit, jamais en direct : suivi en temps réel, un total qui augmente d'une unité
+   révélerait le registre national (RGPD art. 9) de la personne qui vient de s'inscrire.
+   La répartition par registre n'est publiée qu'à partir de STATS_MIN citoyens majeurs, arrondie
+   à la dizaine inférieure (null au-dessous de dix), et renouvelée seulement après STATS_DAYS
+   jours et STATS_NEW inscriptions confirmées : deux relevés successifs n'isolent personne. */
+const STATS_MIN = 100, STATS_STEP = 10, STATS_DAYS = 30, STATS_NEW = 20;
+const coarse = n => n < STATS_STEP ? null : Math.floor(n / STATS_STEP) * STATS_STEP;
+
+async function refreshStats(env) {
+  const t = nowIso(), today = todayIso();
+  const prev = await env.DB.prepare('SELECT peoples, peoples_at FROM stats_snapshot WHERE id = 1').first();
+  const [tot, rec, abr, st, pe, days, mi, fresh] = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS n FROM citizens WHERE verified_at IS NOT NULL'),
-    env.DB.prepare('SELECT COUNT(*) AS n FROM citizens WHERE verified_at >= ?1').bind(since),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM citizens WHERE verified_at >= ?1').bind(later(-30 * DAY)),
     env.DB.prepare('SELECT COUNT(*) AS n FROM citizens WHERE verified_at IS NOT NULL AND abroad = 1'),
     env.DB.prepare('SELECT state, COUNT(*) AS n FROM citizens WHERE verified_at IS NOT NULL GROUP BY state'),
     env.DB.prepare(`SELECT r.people, COUNT(*) AS n FROM national_register r JOIN citizens c ON c.id = r.citizen_id
                     WHERE c.verified_at IS NOT NULL AND r.people IS NOT NULL GROUP BY r.people`),
-    env.DB.prepare(`SELECT substr(verified_at,1,10) AS d, COUNT(*) AS n FROM citizens WHERE verified_at >= ?1 GROUP BY d ORDER BY d`)
-      .bind(later(-90 * DAY)),
+    env.DB.prepare(`SELECT substr(verified_at,1,10) AS d, COUNT(*) AS n FROM citizens
+                    WHERE verified_at >= ?1 AND verified_at < ?2 GROUP BY d ORDER BY d`).bind(later(-90 * DAY), today),
     env.DB.prepare('SELECT COUNT(*) AS n FROM citizens WHERE verified_at IS NOT NULL AND guardian_id IS NOT NULL'),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM citizens WHERE guardian_id IS NULL AND verified_at > ?1')
+      .bind((prev && prev.peoples_at) || ''),
   ]);
-  const total = tot.results[0].n;
+  const total = tot.results[0].n, minors = mi.results[0].n, adults = total - minors;
+  let peoples = prev ? prev.peoples : null, at = prev ? prev.peoples_at : null;
+  if (adults < STATS_MIN) peoples = null;           // la date reste : une baisse puis une hausse ne rouvre pas le relevé
+  else if (!at || (at <= later(-STATS_DAYS * DAY) && fresh.results[0].n >= STATS_NEW)) {
+    const n = Object.fromEntries(PEOPLE.map(k => [k, 0]));
+    for (const r of pe.results) n[r.people] = r.n;
+    n.none = adults - pe.results.reduce((a, r) => a + r.n, 0);
+    peoples = JSON.stringify(Object.fromEntries(Object.entries(n).map(([k, v]) => [k, coarse(v)])));
+    at = t;
+  }
   const states = Object.fromEntries(st.results.map(r => [r.state, r.n]));
-  const peoples = Object.fromEntries(PEOPLE.map(k => [k, 0]));
-  for (const r of pe.results) peoples[r.people] = r.n;
-  const minors = mi.results[0].n;
-  peoples.none = total - minors - pe.results.reduce((a, r) => a + r.n, 0);
-  const data = {
+  const data = JSON.stringify({
     total, minors, last30: rec.results[0].n, abroad: abr.results[0].n,
-    statesRepresented: Object.keys(states).length, states, peoples,
-    daily: days.results.map(r => [r.d, r.n]), updated: nowIso(),
-  };
-  const res = json(data, 200, { 'Cache-Control': 'public, max-age=60' });
-  try { ctx.waitUntil(caches.default.put(key, res.clone())); } catch (e) { /* sans cache */ }
-  return res;
+    statesRepresented: Object.keys(states).length, states, daily: days.results.map(r => [r.d, r.n]),
+  });
+  await env.DB.prepare(`INSERT INTO stats_snapshot(id,data,peoples,peoples_at,updated_at) VALUES(1,?1,?2,?3,?4)
+    ON CONFLICT(id) DO UPDATE SET data = ?1, peoples = ?2, peoples_at = ?3, updated_at = ?4`).bind(data, peoples, at, t).run();
+}
+
+async function stats(env) {
+  const read = () => env.DB.prepare('SELECT * FROM stats_snapshot WHERE id = 1').first();
+  let r = await read();
+  if (!r) { await refreshStats(env); r = await read(); }      // première demande, avant la première nuit
+  const peoples = r.peoples ? JSON.parse(r.peoples) : null;
+  return json({ ...JSON.parse(r.data), peoples, peoplesUpdated: peoples ? r.peoples_at : null, updated: r.updated_at },
+    200, { 'Cache-Control': 'public, max-age=600' });
 }
 
 async function cleanup(env) {
@@ -606,17 +630,17 @@ async function route(req, env, ctx, url) {
   const ip = req.headers.get('CF-Connecting-IP') || 'local';
   if (p === '/v1/health' && m === 'GET') return json({ ok: true, wallet: { google: walletConfigured(env) } });
   if (p.startsWith('/v1/verify/') && m === 'GET') return verify(env, ip, decodeURIComponent(p.slice(11)), url);
-  if (p === '/v1/stats' && m === 'GET') return stats(env, ctx, url);
+  if (p === '/v1/stats' && m === 'GET') return stats(env);
   if (p === '/v1/registrations' && m === 'POST') return register(req, env, ip);
-  if (p === '/v1/confirm' && m === 'POST') return confirm(req, env, ip, url);
+  if (p === '/v1/confirm' && m === 'POST') return confirm(req, env, ip);
   if (p === '/v1/access' && m === 'POST') return access(req, env, ip);
   const mm = /^\/v1\/card\/minors(?:\/(BK-[A-Z]{2}-\d{6})(\/handover)?)?$/.exec(p);
   if (mm) {
     const c = await auth(req, env);
-    if (!mm[1] && m === 'POST') return addMinor(req, env, c, url);
+    if (!mm[1] && m === 'POST') return addMinor(req, env, c);
     if (mm[1] && mm[2] && m === 'POST') return handover(req, env, c, mm[1], ip);
-    if (mm[1] && !mm[2] && m === 'PATCH') return amendMinor(req, env, c, mm[1], url);
-    if (mm[1] && !mm[2] && m === 'DELETE') return deleteMinor(env, c, mm[1], url);
+    if (mm[1] && !mm[2] && m === 'PATCH') return amendMinor(req, env, c, mm[1]);
+    if (mm[1] && !mm[2] && m === 'DELETE') return deleteMinor(env, c, mm[1]);
     throw new HttpError(405, 'method', 'Method not allowed');
   }
   if (p === '/v1/card' || p === '/v1/card/mail' || p === '/v1/card/wallet/google') {
@@ -624,8 +648,8 @@ async function route(req, env, ctx, url) {
     if (p === '/v1/card/wallet/google' && m === 'POST') return wallet(env, c);
     if (p === '/v1/card/mail' && m === 'POST') return mailMyCard(req, env, c, req.headers.get('Authorization').slice(7).trim());
     if (p === '/v1/card' && m === 'GET') return json({ card: await cardOf(env, c) });
-    if (p === '/v1/card' && m === 'PATCH') return amend(req, env, c, url, ctx);
-    if (p === '/v1/card' && m === 'DELETE') return removeCitizen(env, c, url, ctx);
+    if (p === '/v1/card' && m === 'PATCH') return amend(req, env, c, ctx);
+    if (p === '/v1/card' && m === 'DELETE') return removeCitizen(env, c, ctx);
     throw new HttpError(405, 'method', 'Method not allowed');
   }
   throw new HttpError(404, 'not_found', 'Not found');
@@ -647,5 +671,5 @@ export default {
     for (const [k, v] of Object.entries(h)) res.headers.set(k, v);
     return res;
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(cleanup(env)); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(cleanup(env).then(() => refreshStats(env))); },
 };

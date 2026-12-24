@@ -224,10 +224,11 @@ libellés comme aux noms (*Državļanska*, *rođeña*, *izdavaña*, *Veļa do*, 
   le dernier registre n'est conservé que sous forme d'empreinte poivrée, pour appliquer le
   verrou ; tout est effacé avec le compte.
 - Inscriptions non confirmées supprimées après 7 jours ; suppression par le titulaire
-  immédiate et définitive ; statistiques publiques en totaux uniquement (par État, par
-  registre, série quotidienne).
+  immédiate et définitive ; statistiques publiques en totaux uniquement, relevées chaque nuit (par
+  État, série quotidienne) ; par registre national, à partir de cent citoyens majeurs, à la dizaine
+  inférieure et renouvelées au plus une fois par mois (ADR 2026-12-24-registre-durcissement.md).
 - Jetons de 256 bits dans le fragment d'URL, stockés sous forme d'empreinte poivrée ;
-  aucun mot de passe. Sécurité détaillée : ADR 2026-10-15-registre-confederal.md.
+  aucun mot de passe ; lien d'accès de 90 jours, annulé par l'ouverture d'un plus récent. Sécurité détaillée : ADR 2026-10-15-registre-confederal.md.
 - **Mode prototype** : tant que `portail/data/registre.json` n'a pas d'`api`, la carte
   reste dans le navigateur (`localStorage`, clé `bk-citizen`) avec un numéro provisoire
   (hachage FNV-1a).
