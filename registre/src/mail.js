@@ -1,5 +1,7 @@
 // E-mails du registre : sobres, institutionnels, en anglais (livrable public).
-// Toute donnée saisie par l'utilisateur est échappée avant insertion dans le HTML.
+// Toute donnée saisie par l'utilisateur est échappée avant insertion dans le HTML. Vers une adresse
+// non confirmée (mailConfirm, mailHandover), aucun texte saisi : l'adresse peut être celle d'un tiers,
+// et le champ du nom servirait à lui écrire au nom de la Confédération.
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -43,11 +45,11 @@ function build(to, name, subject, title, paras, button, foot, attachments) {
   };
 }
 
-export function mailConfirm({ to, given, surname, stateName, stateCode, link }) {
-  return build(to, `${given} ${surname}`, 'Confirm your registration · Balkan Confederation',
+export function mailConfirm({ to, stateName, stateCode, link }) {
+  return build(to, undefined, 'Confirm your registration · Balkan Confederation',
     'Confirm your registration',
-    [`Dear ${esc(given)},`,
-     `You asked to become a citizen of the Balkan Confederation, attached to <b>${esc(stateName)}</b> (${esc(stateCode)}), in the name of <b>${esc(surname.toUpperCase())} ${esc(given)}</b>.`,
+    ['Dear citizen,',
+     `You asked to become a citizen of the Balkan Confederation, attached to <b>${esc(stateName)}</b> (${esc(stateCode)}).`,
      'Confirm your e-mail address to have your citizen card issued. The link is valid for 48 hours.'],
     { href: link, label: 'Confirm my registration' },
     'If you did not make this request, ignore this message: no card will be issued and the details will be deleted within seven days.');
@@ -60,16 +62,16 @@ export function mailCard({ to, given, surname, num, stateName, stateCode, expiry
     [`Dear ${esc(given)},`,
      `Your citizen card has been issued. Number <b>${esc(num)}</b>, state of attachment <b>${esc(stateName)}</b> (${esc(stateCode)}), valid until ${esc(expiry)}.`,
      att ? 'The front and back of the card are attached to this message.' : 'Open your card with the link below; you can download the front and back from there.',
-     'Keep this message. The link gives access to your card and lets you amend or delete your registration: do not forward it.'],
+     'The link gives access to your card and lets you amend or delete your registration: do not forward it. It is valid for 90 days; you can request a new one on the portal at any time.'],
     { href: link, label: 'Open my citizen card' },
     'You receive this message because you registered on the portal of the Balkan Confederation.',
     attachments);
 }
 
-export function mailHandover({ to, given, surname, num, link }) {
-  return build(to, `${given} ${surname}`, `Your citizen card ${num} · Balkan Confederation`,
+export function mailHandover({ to, num, link }) {
+  return build(to, undefined, `Your citizen card ${num} · Balkan Confederation`,
     'Take over your citizen card',
-    [`Dear ${esc(given)},`,
+    ['Dear citizen,',
      `Your parent or legal guardian declared you a citizen of the Balkan Confederation when you were a minor. Your card number is <b>${esc(num)}</b>.`,
      'Now that you are of age, confirm this address to manage the card yourself. From then on, only you can amend or delete it, and you may enrol in a national register (Art. 102). The link is valid for 48 hours.'],
     { href: link, label: 'Take over my card' },
@@ -83,7 +85,7 @@ export function mailAccess({ to, given, surname, num, link, reason }) {
   return build(to, `${given} ${surname}`, `Access to your citizen card ${num}`,
     'Access to your citizen card',
     [`Dear ${esc(given)},`, intro,
-     `Card number <b>${esc(num)}</b>. The link below gives access to your card and lets you amend or delete your registration: do not forward it.`],
+     `Card number <b>${esc(num)}</b>. The link below gives access to your card and lets you amend or delete your registration: do not forward it. It is valid for 90 days, and opening it cancels your earlier links.`],
     { href: link, label: 'Open my citizen card' },
     'If you did not make this request, you can ignore this message: nothing has changed.');
 }

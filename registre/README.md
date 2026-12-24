@@ -102,7 +102,7 @@ npm install
 npm run setup:dev                    # .dev.vars (DEV=1) + clé de test du Google Wallet simulé
 npm run migrate:local
 npm run dev                          # http://127.0.0.1:8787
-npm test                             # 42 vérifications ; Google Wallet simulé sur le port 8788
+npm test                             # 88 vérifications ; Google Wallet simulé sur le port 8788
 ```
 
 En mode dev sans `BREVO_API_KEY`, l'API renvoie les jetons dans ses réponses
@@ -113,7 +113,7 @@ En mode dev sans `BREVO_API_KEY`, l'API renvoie les jetons dans ses réponses
 | Méthode | Chemin | Rôle |
 |---|---|---|
 | GET | `/v1/health` | santé |
-| GET | `/v1/stats` | totaux publics (par État, par registre, série quotidienne) |
+| GET | `/v1/stats` | totaux publics relevés chaque nuit (par État, série quotidienne) ; par registre à partir de cent citoyens majeurs, à la dizaine inférieure, renouvelés au plus une fois par mois (`peoples` null au-dessous) |
 | GET | `/v1/verify/BK-XX-NNNNNN?issue=n` | statut public d'une carte : valid, superseded, expired, revoked, unknown (aucune donnée personnelle) |
 | POST | `/v1/registrations` | inscription ; envoie le lien de confirmation (réponse 202 identique dans tous les cas) |
 | POST | `/v1/confirm` | confirme l'adresse, attribue le numéro, renvoie la carte et le jeton d'accès ; confirme aussi la passation d'une carte de mineur à 18 ans |
@@ -129,4 +129,5 @@ En mode dev sans `BREVO_API_KEY`, l'API renvoie les jetons dans ses réponses
 | POST | `/v1/card/wallet/google` | crée ou met à jour le pass Google Wallet, renvoie le lien d'ajout |
 
 Une tâche planifiée quotidienne supprime les inscriptions non confirmées de plus de sept
-jours et les jetons expirés.
+jours et les jetons expirés, puis refait le relevé des statistiques publiques. Un lien d'accès vaut
+90 jours ; en ouvrir un nouveau annule les précédents (ADR 2026-12-24-registre-durcissement.md).

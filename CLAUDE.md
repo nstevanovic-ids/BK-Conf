@@ -308,7 +308,10 @@ infrastructure numérique). Haute exigence de cohérence interne.
   2026-10-25-registre-phase-0.md) : `registre/` (Cloudflare Worker + D1 UE + Brevo + Turnstile),
   déployé par `.github/workflows/registre.yml` ; le portail l'appelle si
   `portail/data/registre.json` a une `api`, sinon mode prototype ; art. 102 appliqué côté
-  serveur (probation, verrou, retrait, effet différé). Mise en service : registre/README.md
+  serveur (probation, verrou, retrait, effet différé). Mise en service : registre/README.md ; statistiques
+  relevées chaque nuit, jamais en direct, registres nationaux arrondis et sous seuil ; aucun texte saisi dans un
+  e-mail vers une adresse non confirmée ; lien d'accès de 90 jours ; actions du workflow figées par empreinte
+  (ADR 2026-12-24-registre-durcissement.md)
 - Mineurs (ADR 2026-10-25-mineurs.md) : déclarés par un parent titulaire d'une carte (`#/minor`),
   rattachement par filiation (commune et État du parent), sans registre national ni vote,
   carte de cinq ans ; passation à 18 ans par e-mail, même numéro

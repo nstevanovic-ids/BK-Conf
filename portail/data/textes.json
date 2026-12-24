@@ -1931,6 +1931,11 @@
    "ist": "Pole · razbiratelstvo",
    "zap": "Poļe · sloga"
   },
+  "Figures by national register appear from one hundred adult citizens, rounded down to the nearest ten and renewed at most once a month, so that no one's enrolment can be deduced.": {
+   "zap": "Podatki po narodnih registrih se prikažejo od sto polnoletnih državļanov naprej, zaokroženi navzdol na desetico in posodobļeni največ enkrat na mesec, da iz ñih ni mogoče sklepati o vpisu posameznika.",
+   "sre": "Podaci po narodnim registrima objavļuju se od sto punolětnih državļana, zaokruženi naniže na deseticu i ažurirani najviše jednom měsečno, tako da se iz ñih ne može zakļučiti ničiji upis.",
+   "ist": "Dannite po narodni registri se publikuvat pri pone sto pãlnoletni graždani, zakrãgleni nadolu do desetica i obnovjavani naj-mnogo vednãž mesečno, taka če da ne može da se napravi izvod za vpisvaneto na otdelen čovek."
+  },
   "filiation": {
    "zap": "po starših",
    "sre": "po roditeļu",
@@ -3531,10 +3536,10 @@
    "ist": "Registriranite graždani izbirat Kongresa v svojata dãržava; vpisanite v naroden registãr izbirat i Sãbranieto na narodite. Brojačãt v realno vreme šte zaraboti s puskaneto na platformata za učastie.",
    "sre": "Prijavļeni državļani biraju Kongres u svojoj državi; oni koji su upisani u narodni registar biraju i Narodni Sabor. Brojač uživo počiñe raditi s pokretañem platforme za participaciju."
   },
-  "Registered citizens · updated every minute": {
-   "zap": "Prijavļeni državļani · posodobitev vsako minuto",
-   "ist": "Registrirani graždani · obnovjavane vsjaka minuta",
-   "sre": "Prijavļeni državļani · ažurirañe svakih 60 sekundi"
+  "Registered citizens · updated once a day": {
+   "zap": "Prijavļeni državļani · posodobitev enkrat na dan",
+   "sre": "Prijavļeni državļani · ažurirañe jednom dnevno",
+   "ist": "Registrirani graždani · obnovjavane vednãž dnevno"
   },
   "Registered from abroad": {
    "sre": "Prijavļeni izvan Konfederacije",
@@ -4341,10 +4346,10 @@
    "ist": "Sãvetãt razpredeļa resorite; nikoj narod ne rãkovodi edin i sãšt resor dva poredni mandata.",
    "sre": "Veće raspoređuje resore; nijedan narod ne rukovodi istim resorom dva mandata zaredom."
   },
-  "The dashboard activates when the confederal register opens. Figures will be published per state and per people, updated every minute.": {
-   "sre": "Pregled članstva počiñe raditi kad se otvori konfederalni registar. Podaci će se objavļivati po državama i po narodima i ažurirati svakih 60 sekundi.",
-   "ist": "Tabloto šte zaraboti s otkrivaneto na konfederalnija registãr. Dannite šte se publikuvat po dãržavi i po narodi i šte se obnovjavat vsjaka minuta.",
-   "zap": "Pregled se vkļuči, ko začne delovati konfederalni register. Podatki bodo objavļeni po državah in po narodih ter posodobļeni vsako minuto."
+  "The dashboard activates when the confederal register opens. Figures will be published per state and per people, updated once a day.": {
+   "zap": "Pregled se vkļuči, ko začne delovati konfederalni register. Podatki bodo objavļeni po državah in po narodih ter posodobļeni enkrat na dan.",
+   "sre": "Pregled članstva počiñe raditi kad se otvori konfederalni registar. Podaci će se objavļivati po državama i po narodima i ažurirati jednom dnevno.",
+   "ist": "Tabloto šte zaraboti s otkrivaneto na konfederalnija registãr. Dannite šte se publikuvat po dãržavi i po narodi i šte se obnovjavat vednãž dnevno."
   },
   "The data are stored by Cloudflare in the European Union and e-mails are sent through Brevo (France). Nothing is sold or shared. Unconfirmed registrations are deleted after seven days. You can view, amend or delete your registration at any time from the link in your card e-mail; deletion is immediate and final.": {
    "sre": "Podatke čuva Cloudflare u Evropskoj uniji, a e-poruke se šaļu preko servisa Brevo (Francuska). Ništa se ne prodaje niti ustupa drugima. Nepotvrđene prijave brišu se nakon sedam dana. Svoju prijavu možete u svakom trenutku pregledati, izměniti ili izbrisati preko linka iz e-poruke s kartom; brisañe je trenutno i konačno.",
