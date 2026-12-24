@@ -18,6 +18,7 @@ Le gabarit vit dans portail/index.html, les données dans portail/data/*.json.
 Usage :
     python scripts/build_portail.py            # _site/ (build lié + export), comme le déploiement
     python scripts/build_portail.py --inline   # fichier unique à la racine du dépôt
+    python scripts/build_portail.py --hote cloudflare   # idem, plus _headers (hebergement/)
     cd _site && python -m http.server 8000     # puis http://localhost:8000
 """
 import argparse
@@ -64,10 +65,48 @@ BOOT_LINE = "need([...DATA_CORE,...txL()]).then(boot,dataFail);   // build inlin
 DATA_V_LINE = "const DATA_V='';"
 COA_LINE = "const COA_HAS=null;"
 ADDR_LINE = "const ADDR=(()=>{"
+# Hébergeur nommé par les mentions légales (ADR 2026-12-24-hebergement-cloudflare.md) ; --hote le fixe.
+HOST_LINE = "const HOST='github';"
+HOTES = ("github", "cloudflare")
+HOTE = "github"
 
 
 IMGW_LINE = "const IMG_W=null;"
 HERO = "home-hero"   # image d'ouverture de l'accueil, écrite en dur dans le <head> et le premier rendu
+
+
+def read_template() -> str:
+    tpl = TEMPLATE.read_text(encoding="utf-8")
+    if tpl.count(HOST_LINE) != 1:
+        sys.exit(f"ligne absente du gabarit : {HOST_LINE}")
+    return tpl.replace(HOST_LINE, f"const HOST='{HOTE}';")
+
+
+def headers_file() -> str:
+    """_site/_headers : en-têtes HTTP servis par Cloudflare (GitHub Pages n'en permet aucun).
+    script-src garde 'unsafe-inline' : le gabarit a des scripts et des gestionnaires dans le HTML."""
+    api = json.loads((DATA / "registre.json").read_text(encoding="utf-8")).get("api") or ""
+    origin = "/".join(api.split("/")[:3])
+    ts = "https://challenges.cloudflare.com"      # Turnstile (formulaires du registre)
+    csp = "; ".join((
+        "default-src 'none'", f"script-src 'self' 'unsafe-inline' {ts}", "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:", "font-src 'self' data:", "media-src 'self'",
+        "connect-src 'self' data:" + (f" {origin}" if origin else ""), "worker-src 'self' blob:",
+        f"frame-src {ts}", "manifest-src 'self'", "base-uri 'self'", "form-action 'self'",
+        "frame-ancestors 'none'", "upgrade-insecure-requests"))
+    rules = {
+        "Content-Security-Policy": csp,
+        "Strict-Transport-Security": "max-age=31536000",   # sans includeSubDomains : autodiscover est chez IONOS
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+        "Cache-Control": "public, max-age=600",            # comme GitHub Pages
+    }
+    return ("/*\n" + "".join(f"  {k}: {v}\n" for k, v in rules.items())
+            + "\n# Adresse d'essai : hors des moteurs de recherche\nhttps://:projet.:compte.workers.dev/*\n"
+              "  X-Robots-Tag: noindex\n")
 
 
 def webp_width(path: Path) -> int:
@@ -245,7 +284,7 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
 def build_inline(out: Path = OUT_INLINE, asset_base: str = "") -> int:
     """Fichier unique. asset_base préfixe les liens restés relatifs (images, films, icône) :
     '' pour un fichier posé à côté de images/ et videos/, '../' pour _site/export/."""
-    src = TEMPLATE.read_text(encoding="utf-8")
+    src = read_template()
     if src.count(COA_LINE) != 1:
         print(f"ligne absente du gabarit : {COA_LINE}", file=sys.stderr)
         return 1
@@ -571,7 +610,7 @@ def check_polices(tpl: str) -> int:
 
 def build_linked() -> int:
     """_site/ : gabarit, données de la liste blanche, fichiers, export du fichier unique."""
-    tpl = TEMPLATE.read_text(encoding="utf-8")
+    tpl = read_template()
     # Chaque fichier de la table DATA_SRC du gabarit doit être publié, et réciproquement.
     fetched = set(re.findall(r":\['([\w.-]+\.json)',d=>", tpl))
     if fetched != set(DATA_FILES):
@@ -632,6 +671,9 @@ def build_linked() -> int:
     if rc:
         return rc
 
+    if HOTE == "cloudflare":
+        (SITE / "_headers").write_text(headers_file(), encoding="utf-8")
+
     data_kb = sum(f.stat().st_size for f in (SITE / "data").rglob("*.json")) // 1024
     print(f"Build lié → {SITE.relative_to(ROOT)}/ (index.html "
           f"{(SITE / 'index.html').stat().st_size // 1024} kB, data/ {data_kb} kB en "
@@ -643,7 +685,10 @@ def build_linked() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--inline", action="store_true", help="fichier unique à la racine du dépôt")
+    ap.add_argument("--hote", choices=HOTES, default="github", help="hébergeur du site publié")
     args = ap.parse_args()
+    global HOTE
+    HOTE = args.hote
     if check_registre() or check_votations():
         return 1
     if args.inline and check_tirets():
