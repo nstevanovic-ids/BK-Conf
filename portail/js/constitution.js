@@ -84,11 +84,13 @@ var CX = (function () {
   const ORDER = () => S.order || (S.order = CORE.toc.flatMap(t => t.a.map(a => 'art-' + a)));
   const li = l => LANGS.indexOf(l);
   /* une seule sélection : un texte dans une seule écriture, choisis ensemble dans la barre du lecteur.
-     Un texte s'ouvre dans l'écriture première de son standard, le latin pour le središñi, le cyrillique
-     pour l'istočni (ADR 2026-11-06-istocni-cyrillique.md), quelle que soit l'écriture de l'interface ;
-     seule la barre la change. La bascule Lat / Ћир de l'en-tête ne touche que l'interface. */
+     Le texte dans la langue de l'interface s'ouvre dans l'écriture de l'interface et suit la bascule
+     Lat / Ћир de l'en-tête (ADR 2026-12-28-constitution-ecriture-interface.md) ; un autre texte, dans
+     l'écriture première de son standard, latin pour le središñi, cyrillique pour l'istočni
+     (ADR 2026-11-06-istocni-cyrillique.md). La barre change l'écriture du texte seul. */
   const PRIMARY = { sre: 'lat', ist: 'cyr' };
-  const mode = l => PRIMARY[l] ? (l === S.text && S.tsc ? S.tsc : PRIMARY[l]) : 'lat';
+  const opens = l => (l === LANG && SCRIPTS[l]) || PRIMARY[l] || 'lat';
+  const mode = l => PRIMARY[l] ? (l === S.text && S.tsc ? S.tsc : opens(l)) : 'lat';
   const OPTS = [['en', 'en', 'lat'], ['zap', 'zap', 'lat'], ['sre', 'sre', 'lat'], ['sre-cyr', 'sre', 'cyr'],
     ['ist', 'ist', 'cyr'], ['ist-lat', 'ist', 'lat'], ['fr', 'fr', 'lat']];
   const optOf = id => OPTS.find(o => o[0] === id);
@@ -100,12 +102,12 @@ var CX = (function () {
   /* ---------------------------------------------------------------- colonnes et adresses */
   /* un seul texte à la fois (la lecture comparée est retirée) : celui de la langue de l'interface, ou
      un autre choisi dans la barre (dont le texte de travail français), porté par l'adresse avec son
-     écriture quand ce n'est pas la première (/sre-cyr, /ist-lat) */
+     écriture quand ce n'est pas celle de l'interface (/sre-cyr, /ist-lat) */
   function initCols() {
     if (S.text) return;
-    S.text = LANG; S.tsc = PRIMARY[LANG] || 'lat'; S.lang = LANG;
+    S.text = LANG; S.tsc = opens(LANG); S.lang = LANG; S.iscr = opens(LANG);
   }
-  const suffix = o => o && o !== optId(LANG, PRIMARY[LANG] || 'lat') ? '/' + o : '';
+  const suffix = o => o && o !== optId(LANG, opens(LANG)) ? '/' + o : '';
   function hashFor(id, cols) {
     cols = cols === undefined ? (S.text ? optNow() : null) : cols;
     if (id === 'home') return '#/constitution';
@@ -140,6 +142,8 @@ var CX = (function () {
 
   /* ---------------------------------------------------------------- préparation (données de la vue) */
   async function prepare(h) {
+    // langue ou écriture changée sur une autre page : le texte repart de l'interface
+    if (S.text && !$('cx') && (S.lang !== LANG || S.iscr !== opens(LANG))) S.text = null;
     initCols();
     const r = parse(h);
     if (r.text) { S.text = r.text; S.tsc = r.tsc; }
@@ -173,7 +177,7 @@ var CX = (function () {
     const cited = CORE.cited[id] || [], ins = INS[id], vo = VOTES_OF[id];
     if (cited.length || ins || vo) {
       const mg = `${cited.length ? `<div class="cx-cb"><span class="cx-k">${ui(L`In the Constitution`)}</span>${cited.map(c =>
-        `<a class="cx-rf" href="${hashFor(c)}" translate="no">${esc(artNum(c))}</a>`).join('')}</div>` : ''}${ins ? `<div class="cx-ins" data-ins="${ins}" data-art="${id}"></div>` : ''}${vo ? `<a class="cx-vo" href="#/votes/${vo}">${ui(L`Votes and majorities`)} →</a>` : ''}`;
+        `<a class="cx-rf" href="${hashFor(c)}">${ui(artNum(c))}</a>`).join('')}</div>` : ''}${ins ? `<div class="cx-ins" data-ins="${ins}" data-art="${id}"></div>` : ''}${vo ? `<a class="cx-vo" href="#/votes/${vo}">${ui(L`Votes and majorities`)} →</a>` : ''}`;
       h += `<aside class="cx-mg" style="grid-row:1 / span ${R + 1}"><div class="cx-mgi">${mg}</div></aside>`;
     }
     return h + '</section>';
@@ -560,12 +564,19 @@ var CX = (function () {
     const cx = $('cx'); if (!cx) return false;
     if (S.lang !== LANG) {
       const prev = S.lang; S.lang = LANG;
-      S.text = LANG; S.tsc = PRIMARY[LANG] || 'lat';   // le texte suit la langue de l'interface, dans son écriture première
+      S.text = LANG; S.tsc = S.iscr = opens(LANG);   // le texte suit la langue et l'écriture de l'interface
       remount(anchorNow());
       return true;
     }
-    // écriture de l'interface : libellés seulement, le texte garde l'écriture choisie dans la barre
+    // écriture de l'interface : les libellés, et le texte s'il est dans la langue de l'interface
     uiRefresh(cx); renderThread();
+    const scr = S.iscr = opens(LANG), was = mode(LANG);
+    if (S.text === LANG) S.tsc = scr;
+    syncChips();
+    if (was !== scr || S.text !== LANG) {
+      const cells = [...document.querySelectorAll(`#cx .cxl[data-l="${LANG}"]`)];
+      if (cells.length) switchScript(cells, LANG, scr, [...document.querySelectorAll('#cx .cxl')]);
+    }
     if (S.track) S.track();
     document.dispatchEvent(new CustomEvent('cx:script'));
     return true;

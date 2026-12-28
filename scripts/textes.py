@@ -331,9 +331,16 @@ _FOREIGN = "qwyäëöüéèêàâçşğıőűôõåøæßáíóúý"
 LAT_FOREIGN = re.compile("[" + _FOREIGN + "".join(c.upper() for c in _FOREIGN if len(c.upper()) == 1 and c.upper() != "I") + "]")
 
 
+# Suffixes d'articles (130 quater) ; même table que CYR_SUF dans le gabarit.
+CYR_SUF = {"quater": "кватер", "quinquies": "квинквиес", "sexies": "сексиес", "septies": "септиес",
+           "octies": "октиес"}
+
+
 def cyr_word(w, std):
     if re.search(r"\d", w):
         return w
+    if w in CYR_SUF:
+        return CYR_SUF[w]
     lo = w.lower().replace("lj", "ļ").replace("nj", "ñ").replace("dž", "x")
     out = []
     if std == "ist":
@@ -377,7 +384,7 @@ def to_cyr(s, std, keep=()):
     def plain(t):
         def tok(m):
             s = m.group(0)
-            if keep_latin(s, t[:m.start()]):
+            if s not in CYR_SUF and keep_latin(s, t[:m.start()]):
                 return s
             if re.search(r"\d", s):   # code : seule une fin en minuscules passe (49-te)
                 return re.sub(r"[^\W_]+", lambda w: cyr_word(w.group(0), std)
