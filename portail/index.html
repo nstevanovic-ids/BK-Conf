@@ -1841,8 +1841,11 @@ const CYR_SRE={a:'а',b:'б',c:'ц',č:'ч',ć:'ћ',d:'д',đ:'ђ',e:'е',ě:'е
   ļ:'љ',m:'м',n:'н',ñ:'њ',o:'о',p:'п',r:'р',s:'с',š:'ш',t:'т',u:'у',v:'в',x:'џ',z:'з',ž:'ж',ã:'ъ'};
 const CYR_IST={...CYR_SRE,ć:'ћ',đ:'ђ',x:'дж',j:'й',ļ:'ль',ñ:'нь'};
 const CYR_V='aeiouãě';
+/* Article suffixes (130 quater): Latin ordinals with letters or sounds the standards do not write as such. */
+const CYR_SUF={quater:'кватер',quinquies:'квинквиес',sexies:'сексиес',septies:'септиес',octies:'октиес'};
 function cyrWord(w,std){
   if(/\d/.test(w))return w;
+  if(CYR_SUF[w])return CYR_SUF[w];
   const lo=w.toLowerCase().replace(/lj/g,'ļ').replace(/nj/g,'ñ').replace(/dž/g,'x');
   let out='';
   if(std==='ist'){
@@ -1888,6 +1891,7 @@ function latRe(){
 const ROMAN=/^(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3})$/;
 function cyrPlain(t,std){
   return t.replace(/[\p{L}\p{M}\d]+(?:['’-][\p{L}\p{M}\d]+)*/gu,(tok,at,all)=>{
+    if(CYR_SUF[tok])return CYR_SUF[tok];
     if(LAT_FOREIGN.test(tok)||(ROMAN.test(tok)&&(tok.length>1||/(?:[\p{L}\d]|\b[IVXL]+,)\s+$/u.test(all.slice(0,at))))
       ||(/^[a-h]$/.test(tok)&&/\d\s+$/.test(all.slice(0,at))&&!(tok==='g'&&/(?:^|\D)\d{4}\s+$/.test(all.slice(0,at)))))return tok;
     if(/\d/.test(tok))return tok.replace(/[\p{L}\p{M}\d]+/gu,w=>/^[\p{Ll}\p{M}]+$/u.test(w)?cyrWord(w,std):w);

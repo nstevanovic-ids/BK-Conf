@@ -171,8 +171,9 @@ infrastructure numérique). Haute exigence de cohérence interne.
   (lecteur de la Constitution, repris de Codex : ouverture sur le préambule puis les onze titres, sans
   article mis en avant ; une seule sélection, un texte dans une seule écriture, parmi EN · ZAH · SRE ·
   СРЕ · ИЗТ · IZT · FR, par défaut la langue de l'interface ; pas de lecture comparée ni de double
-  ligne ; un texte s'ouvre toujours dans l'écriture première de son standard, sre latin, ist cyrillique,
-  la bascule Lat / Ћир de l'en-tête ne touche que l'interface ; renvois et aperçus, barre collante portant le
+  ligne ; le texte dans la langue de l'interface suit son écriture et la bascule Lat / Ћир de l'en-tête, un
+  autre texte s'ouvre dans l'écriture première de son standard, sre latin, ist cyrillique,
+  ADR 2026-12-28-constitution-ecriture-interface.md ; renvois et aperçus, barre collante portant le
   fil d'Ariane du portail, fil de lecture, j / k, bascule glyphe par glyphe ; gabarit commun du portail :
   `pagehead`, intitulés de section, préambule en panneau, titres en liste comme le Journal officiel, ni
   chiffres romains ni numéros d'articles géants, ADR 2026-12-19-constitution-gabarit-commun.md ; dans les

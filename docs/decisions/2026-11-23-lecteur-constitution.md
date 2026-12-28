@@ -23,6 +23,9 @@ au-dessus du cyrillique, istočni compris ; la clé est effacée au premier pass
 Voir aussi : ADR 2026-11-23-deploiement-lie.md (build lié, chargement par page) et
 2026-11-23-mouvement-lecteur.md (amendement du mouvement).
 
+**Amendé le 2026-12-28** : le texte dans la langue de l'interface suit aussi son écriture (décision 6,
+ADR 2026-12-28-constitution-ecriture-interface.md).
+
 ## Décision
 1. **Le lecteur est du code de page**, chargé avec la route : `portail/js/constitution.js` (lecteur),
    `portail/css/constitution.css`, puis à l'approche d'un instrument `portail/js/marges.js` et
